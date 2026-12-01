@@ -8,6 +8,8 @@ import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import IncludedInPackages from '../../components/vermietung/IncludedInPackages.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
+import AddonBadge from '../../components/vermietung/AddonBadge.astro';
+import { isAddon } from '../../lib/pricing';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
 import { serviceArea } from '../../data/jsonLd';
@@ -182,7 +184,7 @@ const stageBarPackages = [
   description="Miete LED-Scheinwerfer für deine Feier: 270W LED PAR Strahler, 4er LED PAR Sets, Akku-LED-PARs und die Showlight Stage Bar mit Sound-zu-Licht Steuerung."
   image="/img/vermietung/IMG_9129.webp"
   preloadImage="/img/vermietung/IMG_9129.webp"
-  pagefindMeta={{ price: "ab 15€", image: images[0], category: "Licht", label: "LED-Scheinwerfer" }}
+  pagefindMeta={{ price: "ab 50€", image: images[0], category: "Licht", label: "LED-Scheinwerfer" }}
   jsonLd={[serviceSchema, breadcrumbSchema, faqSchema]}
   breadcrumbSegments={breadcrumbSegments}
   products={categoryProducts}
@@ -195,7 +197,7 @@ const stageBarPackages = [
       <div class="max-w-6xl mx-auto">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Vermietung</span>
         <div class="flex flex-wrap gap-3 mt-3 mb-2">
-          <span class="price-badge">ab 15€ / Tag</span>
+          <span class="price-badge">ab 50€ / Tag</span>
           <span class="plug-badge-inline">
             <Icon name="check" class="w-3.5 h-3.5" />
             Inkl. Kabel & Einweisung
@@ -234,7 +236,7 @@ const stageBarPackages = [
           Die zwei kräftigsten Scheinwerfer im Verleih: 270W mit RGBW-Farbmischung und 18 x 15W LEDs. Per DMX programmierbar und ideal, wenn du helle, klar gerichtete Akzente setzen willst.
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{strahler.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{strahler.price}</span>{isAddon(strahler) && <AddonBadge />}</div>
       <BrandBadges brands={strahler.brands} class="justify-center" />
       <TechnicalSpecs specs={specsStrahler} />
       <RentalIncludes items={includesStrahler} />
@@ -252,7 +254,7 @@ const stageBarPackages = [
           Vier kompakte 36-LED RGB PAR Scheinwerfer mit Sound-zu-Licht und Automatikmodi. Das Set ist die unkomplizierte Wahl für stimmungsvolle Grundbeleuchtung und farbiges Uplighting.
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{lichter.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{lichter.price}</span>{isAddon(lichter) && <AddonBadge />}</div>
       <BrandBadges brands={lichter.brands} class="justify-center" />
       <TechnicalSpecs specs={specsLichter} />
       <RentalIncludes items={includesLichter} />
@@ -270,7 +272,7 @@ const stageBarPackages = [
           Zwei RGBW LED PAR Scheinwerfer mit integriertem, wiederaufladbarem Akku. Sie laufen mehrere Stunden pro Ladung – ganz ohne Kabel und Stromanschluss, ideal für Outdoor-Locations.
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{akku.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{akku.price}</span>{isAddon(akku) && <AddonBadge />}</div>
       <BrandBadges brands={akku.brands} class="justify-center" />
       <TechnicalSpecs specs={specsAkku} />
       <RentalIncludes items={includesAkku} />
@@ -288,7 +290,7 @@ const stageBarPackages = [
           Eine LED Stage Bar mit 216 LEDs, die Strobe, Auto Chaser und Farbwechsel in einem Gerät vereint. Mit Sound-zu-Licht bringt sie in Sekunden Bewegung und Effekte auf die Tanzfläche.
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{stageBar.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{stageBar.price}</span>{isAddon(stageBar) && <AddonBadge />}</div>
       <BrandBadges brands={stageBar.brands} class="justify-center" />
       <TechnicalSpecs specs={specsStageBar} />
       <RentalIncludes items={includesStageBar} />

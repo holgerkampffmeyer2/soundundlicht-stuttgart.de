@@ -180,6 +180,15 @@ box-shadow: 0 0 30px color-mix(in srgb, var(--color-primary) 30%, transparent);
 
 ---
 
+## Preise & Zusatzgeräte
+
+- **Einstiegspreis:** Landingpages, Kategorieseiten, Homepage-Teaser und Pagefind-Metadaten zeigen mindestens `ab 50€` – das ist der Mindestbestellwert (`MIN_ORDER_VALUE` in `src/lib/pricing.ts`).
+- **Gerätepreise:** Einzelgeräte behalten ihren echten Tagespreis im `price`-Feld. Geräte unter 50€ tragen zusätzlich `isAddon: true` im Produkt-YAML (`src/content.config.ts`).
+- **Darstellung:** `AddonBadge` (`variant="badge"` / `"inline"`) kennzeichnet Zusatzgeräte auf Kacheln und in Heros; Produktseiten zeigen unter dem Hero einen Hinweisblock mit Mindestbestellwert.
+- **Merkliste:** `WishlistDrawer` summiert `priceValue` der gemerkten Geräte und warnt unter 50€, blockiert die Anfrage aber nicht.
+
+---
+
 ## Barrierefreiheit
 
 - `prefers-reduced-motion` bei allen Animationen

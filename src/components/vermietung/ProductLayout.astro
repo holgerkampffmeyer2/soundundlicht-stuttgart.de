@@ -7,6 +7,7 @@ import Footer from '../../components/Footer.astro';
 import ProductGallery from './ProductGallery.astro';
 import ProductCTA from '../ProductCTA.astro';
 import StickyMerkliste from '../StickyMerkliste.astro';
+import { isAddon, MIN_ORDER_VALUE } from '../../lib/pricing';
 import type { ProductData, PagefindMeta, JsonLdItem, BreadcrumbSegment } from '@lib/types';
 
 interface Props {
@@ -29,10 +30,11 @@ const layoutTitle = title ?? pageTitle;
 const gallery = galleryImages ?? product.images ?? [];
 const productSlug = product.slug;
 const productTitle = product.title ?? pageTitle;
+const productIsAddon = isAddon(product);
 
 // Convert PagefindMeta to Record<string, string> for Layout
 const pagefindMetaRecord: Record<string, string> = {};
-if (pagefindMeta.price) pagefindMetaRecord.price = pagefindMeta.price;
+if (pagefindMeta.price) pagefindMetaRecord.price = productIsAddon ? `${pagefindMeta.price} (Zusatzgerät)` : pagefindMeta.price;
 if (pagefindMeta.image) pagefindMetaRecord.image = pagefindMeta.image;
 if (pagefindMeta.category) pagefindMetaRecord.category = pagefindMeta.category;
 if (pagefindMeta.label) pagefindMetaRecord.label = pagefindMeta.label;
@@ -51,6 +53,16 @@ if (pagefindMeta.label) pagefindMetaRecord.label = pagefindMeta.label;
   <Breadcrumb segments={breadcrumbSegments} />
   
   <slot name="hero" />
+  {productIsAddon && (
+    <section class="bg-[var(--color-surface)] border-y border-[var(--color-border)]">
+      <div class="max-w-4xl mx-auto px-4 py-4 flex items-start gap-3">
+        <Icon name="info" class="w-5 h-5 text-[var(--color-secondary)] shrink-0 mt-0.5" />
+        <p class="text-[var(--color-text-muted)] text-sm">
+          <strong class="text-[var(--color-text)]">Zusatzgerät:</strong> Dieses Gerät kostet {product.price}. Der Mindestbestellwert pro Mietvorgang liegt bei {MIN_ORDER_VALUE}€ – du kannst es zusammen mit weiterer Technik dazubuchen.
+        </p>
+      </div>
+    </section>
+  )}
   {gallery.length > 0 && (
     <ProductGallery images={gallery} title={pageTitle} />
   )}

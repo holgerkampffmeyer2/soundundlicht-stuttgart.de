@@ -16,6 +16,10 @@ Extrahiertes Utility für Formular-Integration:
 - `getCartData()` — Kombinierte Funktion (Read + Map + Format)
 - Textarea-Prefill: Merkliste-Items werden in "Weitere Informationen" des Kontaktformulars vorausgefüllt
 
+## Summe & Mindestbestellwert
+
+Der Drawer summiert `priceValue` der gemerkten Geräte und zeigt „Summe: ab X€ / Tag“. Unter 50€ erscheint ein Warnhinweis („Es fehlen noch X€ bis zum Mindestbestellwert“); der Anfrage-Button bleibt bewusst aktiv, weil die Anfrage unverbindlich ist. Zusatzgeräte (`isAddon: true`) sind im Drawer einzeln als „Zusatzgerät – Mindestbestellwert 50€“ gekennzeichnet.
+
 ## Komponenten
 
 - `WishlistIcon.astro` — Herz-Icon mit Badge in `Navbar.astro` (desktop + mobile)

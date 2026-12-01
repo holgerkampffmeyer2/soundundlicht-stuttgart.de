@@ -5,15 +5,22 @@ import { getFaqsForPage } from '../../lib/faqUtils';
 import { technicalLandingData } from '../../lib/technicalLanding';
 
 const allProducts = await getCollection('products');
-const slugs = ['partylicht-moving-head', 'led-par-lichter', 'beamz-mhl36', 'led-bossfx-nebelmaschine'];
+const slugs = [
+  'partylicht-moving-head',
+  'led-par-lichter',
+  'beamz-mhl36',
+  'led-bossfx-nebelmaschine',
+  'led-par-strahler',
+  'kls-laser-bar',
+];
 const products = slugs
   .map((slug) => allProducts.find((entry) => entry.data.slug === slug)?.data)
   .filter((product) => product !== undefined);
 
 const faqs = getFaqsForPage('partylicht');
-const priceValue = 20;
+const priceValue = 50;
 const title = 'Partylicht mieten in Stuttgart';
-const description = 'Moving Heads, PAR-Lichter und Nebel für Geburtstage und Vereinsfeiern. Lichtshow nach Raumgröße, persönlich eingewiesen, ab 20€ pro Tag.';
+const description = 'Moving Heads, PAR-Lichter und Nebel für Geburtstage und Vereinsfeiern. Lichtshow nach Raumgröße, persönlich eingewiesen, ab 50€ pro Tag.';
 const { breadcrumbSegments, jsonLd } = technicalLandingData({
   title,
   description,

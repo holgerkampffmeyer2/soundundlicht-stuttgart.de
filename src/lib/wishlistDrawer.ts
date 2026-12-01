@@ -1,5 +1,6 @@
 import { getCart, removeItem } from './merklisteStore';
 import { getThumbUrl } from './imageUtils';
+import { formatEuro, isAddon, MIN_ORDER_VALUE, missingToMinimum } from './pricing';
 import type { CatalogProduct } from './types';
 
 function getCatalog(): Record<string, CatalogProduct> {
@@ -38,6 +39,34 @@ function updateBadge(count: number): void {
   });
 }
 
+function renderSummary(items: { slug: string }[], catalog: Record<string, CatalogProduct>): void {
+  const summary = document.getElementById('merkliste-summary');
+  if (!summary) return;
+
+  if (items.length === 0) {
+    summary.innerHTML = '';
+    return;
+  }
+
+  const total = items.reduce((sum, item) => {
+    const product = catalog[item.slug];
+    return sum + (product?.priceValue ?? 0);
+  }, 0);
+  const missing = missingToMinimum(total);
+
+  let html = '<div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-sm">' +
+    '<p class="flex items-center justify-between gap-2"><span>Summe:</span><strong>ab ' + formatEuro(total) + ' / Tag</strong></p>';
+
+  if (missing > 0) {
+    html += '<p class="text-[var(--color-accent)] mt-1">Es fehlen noch ' + formatEuro(missing) + ' bis zum Mindestbestellwert von ' + formatEuro(MIN_ORDER_VALUE) + '.</p>';
+  } else {
+    html += '<p class="text-[var(--color-text-muted)] mt-1">Mindestbestellwert von ' + formatEuro(MIN_ORDER_VALUE) + ' erreicht.</p>';
+  }
+
+  html += '</div>';
+  summary.innerHTML = html;
+}
+
 function renderMerkliste(): void {
   const container = document.getElementById('merkliste-contents');
   const footer = document.getElementById('merkliste-footer');
@@ -50,11 +79,13 @@ function renderMerkliste(): void {
     if (items.length === 0) {
       container.innerHTML = '<p class="text-[var(--color-text-muted)] text-center">Ihre Merkliste ist leer.</p>';
       if (footer) footer.classList.add('hidden');
+      renderSummary([], {});
       updateBadge(0);
       return;
     }
 
     const catalog = getCatalog();
+    renderSummary(items, catalog);
     let html = '<div class="space-y-4">';
 
     for (let i = 0; i < items.length; i++) {
@@ -78,6 +109,9 @@ function renderMerkliste(): void {
         '<div class="flex-1 space-y-2">' +
         '<h3 class="font-play font-lg font-bold">' + title + '</h3>' +
         '<p class="text-[var(--color-text-muted)] text-sm">Preis: <span class="font-semibold">' + escapeHtml(priceStr) + '</span></p>' +
+        (product && isAddon(product)
+          ? '<p class="text-[var(--color-accent)] text-xs">Zusatzgerät – Mindestbestellwert ' + formatEuro(MIN_ORDER_VALUE) + '</p>'
+          : '') +
         '<div>' +
         '<button data-action="remove" data-slug="' + escapeHtml(item.slug) + '" class="text-[var(--color-accent)] hover:underline">Entfernen</button>' +
         '</div>' +

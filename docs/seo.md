@@ -10,6 +10,7 @@
 ## Regeln
 
 - **Preise**: immer `"ab XX€"` als Text, nie fester Betrag in `price`
+- **Einstiegspreise**: Landing-, Kategorie- und Teaser-Flächen sowie Pagefind-Metadaten zeigen mindestens `"ab 50€"` (`MIN_ORDER_VALUE` in `src/lib/pricing.ts`). Einzelgeräte unter 50€ behalten ihren Gerätepreis, tragen im YAML `isAddon: true` und werden sichtbar als „Zusatzgerät“ gekennzeichnet.
 - **FAQ-Helper**: `getFaqsForPage(pageId)` aus `lib/faqUtils` — filtert FAQs per `pages[]`-Array. FAQPage-JSON-LD wird manuell in jeder Seite gebaut.
 - **Slug-Convention**: City = `<stadt>.astro`, Produkt = `vermietung/<produkt-slug>.astro`
 - **Title-Pattern**: `"<Keyword> mieten in <Stadt> | Sound & Licht Stuttgart"`

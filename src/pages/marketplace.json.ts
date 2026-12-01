@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { MIN_ORDER_VALUE } from '../lib/pricing';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = (site?.toString() ?? 'https://soundundlicht-stuttgart.de').replace(/\/$/, '');
@@ -14,6 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
       category: product.category,
       price: product.price,
       priceValue: product.priceValue,
+      isAddon: product.isAddon ?? false,
       features: product.features,
       image: new URL(product.image, base).toString(),
       detailUrl: product.detailPage ? new URL(product.detailPage, base).toString() : null,
@@ -24,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
       {
         generatedAt: new Date().toISOString(),
         baseUrl: base,
+        minimumOrderValue: MIN_ORDER_VALUE,
         products: items,
       },
       null,

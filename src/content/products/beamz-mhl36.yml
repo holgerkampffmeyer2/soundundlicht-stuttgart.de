@@ -6,6 +6,7 @@ category: Licht
 order: 10
 price: "ab 20€ / Tag"
 priceValue: 20
+isAddon: true
 features:
   - "4x 9W 4-in-1 LEDs"
   - "RGBW Farbmischung"

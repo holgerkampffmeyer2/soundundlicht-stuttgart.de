@@ -5,7 +5,14 @@ import { getFaqsForPage } from '../../lib/faqUtils';
 import { technicalLandingData } from '../../lib/technicalLanding';
 
 const allProducts = await getCollection('products');
-const slugs = ['ld-maui-28g3', 'ld-icoa-top-paar', 'jbl-partybox-300-320', 'ld-icoa-12-a'];
+const slugs = [
+  'ld-maui-28g3',
+  'ld-icoa-top-paar',
+  'jbl-partybox-300-320',
+  'ld-icoa-club-paket',
+  'ld-icoa-party-paket',
+  'karaoke-paket',
+];
 const products = slugs
   .map((slug) => allProducts.find((entry) => entry.data.slug === slug)?.data)
   .filter((product) => product !== undefined);

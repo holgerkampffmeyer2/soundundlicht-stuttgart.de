@@ -12,6 +12,7 @@ const products = defineCollection({
     category: z.enum(['Paket', 'Sound', 'Licht']),
     price: z.string(),
     priceValue: z.number(),
+    isAddon: z.boolean().optional(),
     order: z.number().optional(),
     shortTitle: z.string().optional(),
     isNew: z.boolean().optional(),

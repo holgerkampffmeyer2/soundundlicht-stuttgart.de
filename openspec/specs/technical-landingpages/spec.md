@@ -24,11 +24,15 @@ Technical landingpages SHALL emit `Service`, `BreadcrumbList` and `FAQPage` JSON
 - **THEN** JSON-LD contains Service, BreadcrumbList and FAQPage and does not contain Product
 
 ### Requirement: [REQ-TECHLP-03] Preisdarstellung
-Visible prices SHALL use the text format `ab XX€`. Numeric values SHALL only be used in JSON-LD `priceSpecification`.
+Visible prices SHALL use the text format `ab XX€`. Numeric values SHALL only be used in JSON-LD `priceSpecification`. Entry prices on technical landingpages SHALL be at least 50€ (the minimum order value, `MIN_ORDER_VALUE`).
 
 #### Scenario: Price text on technical page
 - **WHEN** visiting `/vermietung/musikanlage`
 - **THEN** product prices are displayed as `ab XX€` and not as bare numbers
+
+#### Scenario: Entry price respects the minimum order value
+- **WHEN** visiting `/vermietung/partylicht`
+- **THEN** the hero shows at least `ab 50€` and every product below 50€ carries the `Zusatzgerät` badge
 
 ### Requirement: [REQ-TECHLP-04] Musikbox-Synonym
 The system SHALL NOT create a dedicated Musikbox URL. The phrase `Musikbox mieten` SHALL appear on `jbl-partybox-300-320` in title, intro and FAQ.

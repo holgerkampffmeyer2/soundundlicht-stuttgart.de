@@ -6,6 +6,7 @@ category: Licht
 order: 13
 price: "ab 30€ / Tag"
 priceValue: 30
+isAddon: true
 features:
   - "350W reine Sinuswelle"
   - "296Wh Kapazität (80.000mAh)"

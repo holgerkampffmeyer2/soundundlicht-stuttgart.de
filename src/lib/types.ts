@@ -12,4 +12,4 @@ export interface EventItem { title: string; description: string; personCount: st
 export interface PagefindMeta { type?: string; price?: string; image?: string; category?: string; label?: string; title?: string; }
 export interface JsonLdItem { '@context': string; '@type': string; [key: string]: unknown; }
 export interface BreadcrumbSegment { label: string; href?: string; }
-export type CatalogProduct = Pick<ProductData, 'slug' | 'title' | 'image' | 'price' | 'category' | 'description' | 'features' | 'detailPage'>;
+export type CatalogProduct = Pick<ProductData, 'slug' | 'title' | 'image' | 'price' | 'priceValue' | 'isAddon' | 'category' | 'description' | 'features' | 'detailPage'>;

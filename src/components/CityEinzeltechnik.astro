@@ -1,6 +1,8 @@
 ---
 import { getWebpUrl, getThumbUrl } from '../lib/imageUtils';
 import Icon from './Icon.astro';
+import AddonBadge from './vermietung/AddonBadge.astro';
+import { isAddon } from '../lib/pricing';
 import type { ProductData } from '../lib/types';
 
 interface Props {
@@ -56,6 +58,7 @@ const sectionDescription = description ?? `Einzelgeräte für deine Feier in ${c
           </div>
           <div class="flex items-center gap-1">
             <span class="price-badge">{item.price}</span>
+            {isAddon(item) && <AddonBadge class="ml-2" />}
             <span class="price-info-wrap">
               <svg class="price-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />

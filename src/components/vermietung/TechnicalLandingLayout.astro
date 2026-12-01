@@ -7,7 +7,9 @@ import FAQSection from '../../components/FAQSection.astro';
 import StickyMerkliste from '../../components/StickyMerkliste.astro';
 import Icon from '../../components/Icon.astro';
 import BrandBadges from '../vermietung/BrandBadges.astro';
+import AddonBadge from './AddonBadge.astro';
 import { getWebpUrl, getThumbUrl } from '../../lib/imageUtils';
+import { isAddon, MIN_ORDER_VALUE } from '../../lib/pricing';
 import type { BreadcrumbSegment, FaqEntry, JsonLdItem, ProductData } from '@lib/types';
 
 interface Props {
@@ -43,6 +45,8 @@ const {
   breadcrumbSegments,
   startingPrice,
 } = Astro.props;
+
+const hasAddons = products.some((product) => isAddon(product));
 ---
 
 <Layout
@@ -93,8 +97,13 @@ const {
 
   <section class="section-padding bg-[var(--color-bg)]">
     <div class="max-w-6xl mx-auto px-4">
-      <h2 class="font-play text-3xl md:text-4xl font-bold mb-8 text-center">Passende Angebote aus meinem Verleih</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <h2 class="font-play text-3xl md:text-4xl font-bold mb-4 text-center">Passende Angebote aus meinem Verleih</h2>
+      {hasAddons && (
+        <p class="text-[var(--color-text-muted)] text-sm text-center max-w-2xl mx-auto mb-8">
+          Geräte unter 50€ sind Zusatzgeräte: Der Mindestbestellwert liegt bei {MIN_ORDER_VALUE}€ pro Mietvorgang.
+        </p>
+      )}
+      <div class={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${hasAddons ? '' : 'mt-8'}`}>
         {products.map((product, index) => (
           <div class="card-base equipment-card min-w-0 flex flex-col" style={`animation-delay: ${index * 0.1}s`}>
             <div class="relative min-w-0">
@@ -115,7 +124,10 @@ const {
                 Inkl. Kabel &amp; Einweisung
               </span>
             </div>
-            <span class="price-badge">{product.price}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="price-badge">{product.price}</span>
+              {isAddon(product) && <AddonBadge />}
+            </div>
             <BrandBadges brands={product.brands} class="mt-2" />
             <h3 class="text-xl font-bold mt-2 mb-3 break-words">{product.title}</h3>
             <p class="text-[var(--color-text-muted)] text-sm mb-4 break-words">{product.description}</p>

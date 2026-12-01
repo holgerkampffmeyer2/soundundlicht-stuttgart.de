@@ -8,6 +8,8 @@ import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import IncludedInPackages from '../../components/vermietung/IncludedInPackages.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
+import AddonBadge from '../../components/vermietung/AddonBadge.astro';
+import { isAddon } from '../../lib/pricing';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
 import { serviceArea } from '../../data/jsonLd';
@@ -138,7 +140,7 @@ const af150Packages = [
   description="Miete Nebelmaschinen für deine Feier: die kompakte Stairville AF-150 mit 800W und die Uking 1200W mit hohem Nebelausstoß und 9 RGB LEDs. Inklusive Nebelfluid."
   image="/img/vermietung/uking_fogger-1200.webp"
   preloadImage="/img/vermietung/uking_fogger-1200.webp"
-  pagefindMeta={{ price: "ab 20€", image: images[0], category: "Licht", label: "Nebelmaschinen" }}
+  pagefindMeta={{ price: "ab 50€", image: images[0], category: "Licht", label: "Nebelmaschinen" }}
   jsonLd={[serviceSchema, breadcrumbSchema, faqSchema]}
   breadcrumbSegments={breadcrumbSegments}
   products={categoryProducts}
@@ -151,7 +153,7 @@ const af150Packages = [
       <div class="max-w-6xl mx-auto">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Vermietung</span>
         <div class="flex flex-wrap gap-3 mt-3 mb-2">
-          <span class="price-badge">ab 20€ / Tag</span>
+          <span class="price-badge">ab 50€ / Tag</span>
           <span class="plug-badge-inline">
             <Icon name="check" class="w-3.5 h-3.5" />
             Inkl. Nebelfluid & Einweisung
@@ -194,7 +196,7 @@ const af150Packages = [
           wenn du den Nebel fein dosieren oder in eine Lichtshow einbinden willst.
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{af150.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{af150.price}</span>{isAddon(af150) && <AddonBadge />}</div>
       <BrandBadges brands={af150.brands} class="justify-center" />
       <TechnicalSpecs specs={specsAf150} />
       <RentalIncludes items={includesAf150} />
@@ -214,7 +216,7 @@ const af150Packages = [
           brauchst (Steuerung per Funkfernbedienung: nur An/Aus).
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{nebel.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{nebel.price}</span>{isAddon(nebel) && <AddonBadge />}</div>
       <BrandBadges brands={nebel.brands} class="justify-center" />
       <TechnicalSpecs specs={specsNebel} />
       <RentalIncludes items={includesNebel} />

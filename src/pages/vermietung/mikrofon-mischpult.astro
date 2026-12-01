@@ -8,6 +8,8 @@ import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import IncludedInPackages from '../../components/vermietung/IncludedInPackages.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
+import AddonBadge from '../../components/vermietung/AddonBadge.astro';
+import { isAddon } from '../../lib/pricing';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
 import { serviceArea } from '../../data/jsonLd';
@@ -137,7 +139,7 @@ const mischpultPackages = [
   description="Miete Mikrofon und Yamaha MG06 Mischpult für Moderation, Gesang und Musikzuspielung. Flexibel kombinierbar mit Partyboxen und PA-Anlagen."
   image="/img/vermietung/mikrofon.webp"
   preloadImage="/img/vermietung/mikrofon.webp"
-  pagefindMeta={{ price: "ab 10€", image: images[0], category: "Sound", label: "Mikrofon & Mischpult" }}
+  pagefindMeta={{ price: "ab 50€", image: images[0], category: "Sound", label: "Mikrofon & Mischpult" }}
   jsonLd={[serviceSchema, breadcrumbSchema, faqSchema]}
   breadcrumbSegments={breadcrumbSegments}
   products={categoryProducts}
@@ -150,8 +152,8 @@ const mischpultPackages = [
       <div class="max-w-6xl mx-auto">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Vermietung</span>
         <div class="flex flex-wrap gap-3 mt-3 mb-2">
-          <span class="price-badge">{mikrofon.price}</span>
-          <span class="price-badge">{mischpult.price}</span>
+          <span class="price-badge">ab 50€ / Tag</span>
+          {isAddon(mikrofon) && <AddonBadge variant="inline" />}
           <span class="plug-badge-inline">
             <Icon name="check" class="w-3.5 h-3.5" />
             Inkl. Kabel & Einweisung
@@ -189,7 +191,7 @@ const mischpultPackages = [
           Ein robustes Gesangs- und Sprachmikrofon mit XLR-Anschluss. Das 10m XLR-Kabel ist bereits dabei, sodass du das Mikrofon frei auf der Tanzfläche oder am Rednerpult bewegen kannst.
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{mikrofon.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{mikrofon.price}</span>{isAddon(mikrofon) && <AddonBadge />}</div>
       <BrandBadges brands={mikrofon.brands} class="justify-center" />
       <TechnicalSpecs specs={specsMikrofon} />
       <RentalIncludes items={includesMikrofon} />
@@ -207,7 +209,7 @@ const mischpultPackages = [
           Ein 6-Kanal Mischpult für die Zuspielung und den Mix mehrerer Tonquellen. Zwei Mikrofoneingänge, zwei Stereo-Eingänge und XLR-Ausgänge machen es zum zuverlässigen Herzstück deines Aufbaus.
         </p>
       </div>
-      <div class="mb-8 text-center"><span class="price-badge">{mischpult.price}</span></div>
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-2"><span class="price-badge">{mischpult.price}</span>{isAddon(mischpult) && <AddonBadge />}</div>
       <BrandBadges brands={mischpult.brands} class="justify-center" />
       <TechnicalSpecs specs={specsMischpult} />
       <RentalIncludes items={includesMischpult} />

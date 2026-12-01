@@ -6,6 +6,7 @@ category: Licht
 order: 7
 price: "ab 30€ / Tag"
 priceValue: 30
+isAddon: true
 features:
   - "2 PAR 3x 3W 4-in-1-LEDs"
   - "2 Jelly Moon 4x 3W"

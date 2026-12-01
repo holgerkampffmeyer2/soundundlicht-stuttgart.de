@@ -14,6 +14,8 @@ import { getWebpUrl, getThumbUrl } from '../lib/imageUtils';
 import { offerCatalogJsonLd, serviceJsonLd, faqPageJsonLd, breadcrumbJsonLd } from '../data/jsonLd';
 import PackageCardGrid from '../components/PackageCardGrid.astro';
 import StickyMerkliste from '../components/StickyMerkliste.astro';
+import AddonBadge from '../components/vermietung/AddonBadge.astro';
+import { isAddon } from '../lib/pricing';
 
 const products = await getCollection('products');
 const rentalItems = products
@@ -34,7 +36,7 @@ const lichtEquipment = rentalItems.filter(i => i.category === 'Licht');
     label: "Vermietung",
     image: "/img/vermietung/licht2.webp",
     category: "Vermietung",
-    price: "ab 10€"
+    price: "ab 50€"
   }}
   jsonLd={[
     breadcrumbJsonLd([
@@ -45,7 +47,7 @@ const lichtEquipment = rentalItems.filter(i => i.category === 'Licht');
     serviceJsonLd({
       title: "Veranstaltungstechnik Vermietung",
       description: "Verleih von Musikanlagen, Partyboxen, Lichttechnik und DJ-Equipment im Großraum Stuttgart",
-      priceValue: 0,
+      priceValue: 50,
       features: []
     }, ["/img/vermietung/licht2.webp"]),
     offerCatalogJsonLd(rentalItems)
@@ -232,6 +234,7 @@ const lichtEquipment = rentalItems.filter(i => i.category === 'Licht');
       <div class="text-center mb-12">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Sound</span>
         <h2 class="font-play text-4xl md:text-5xl font-bold mt-4">PA-Anlagen & Lautsprecher</h2>
+        <p class="text-[var(--color-text-muted)] text-sm mt-3 max-w-2xl mx-auto">Geräte unter 50€ sind Zusatzgeräte – der Mindestbestellwert liegt bei 50€ pro Mietvorgang.</p>
         <div class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
           <a href="/vermietung/musikanlage" class="font-semibold text-[var(--color-secondary)] underline underline-offset-4 hover:text-[var(--color-accent)]">Musikanlage</a>
           <a href="/vermietung/lautsprecher" class="font-semibold text-[var(--color-secondary)] underline underline-offset-4 hover:text-[var(--color-accent)]">Lautsprecher</a>
@@ -262,7 +265,7 @@ const lichtEquipment = rentalItems.filter(i => i.category === 'Licht');
               </span>
             </div>
             <div class="flex items-center gap-1">
-              <span class="price-badge">{item.price}</span>
+              <span class="price-badge">{item.price}</span>{isAddon(item) && <AddonBadge class="ml-2" />}
               <span class="price-info-wrap">
                 <svg class="price-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
@@ -302,6 +305,7 @@ const lichtEquipment = rentalItems.filter(i => i.category === 'Licht');
         <div class="text-center mb-12">
           <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Licht</span>
           <h2 class="font-play text-4xl md:text-5xl font-bold mt-4">Lichttechnik & Effekte</h2>
+          <p class="text-[var(--color-text-muted)] text-sm mt-3 max-w-2xl mx-auto">Geräte unter 50€ sind Zusatzgeräte – der Mindestbestellwert liegt bei 50€ pro Mietvorgang.</p>
           <a href="/vermietung/partylicht" class="mt-4 inline-block text-sm font-semibold text-[var(--color-secondary)] underline underline-offset-4 hover:text-[var(--color-accent)]">Partylicht im Detail →</a>
         </div>
        
@@ -327,7 +331,7 @@ const lichtEquipment = rentalItems.filter(i => i.category === 'Licht');
                </span>
              </div>
               <div class="flex items-center gap-1">
-                <span class="price-badge">{item.price}</span>
+                <span class="price-badge">{item.price}</span>{isAddon(item) && <AddonBadge class="ml-2" />}
                 <span class="price-info-wrap">
                   <svg class="price-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />

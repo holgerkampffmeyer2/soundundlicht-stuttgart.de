@@ -30,6 +30,17 @@ The platform SHALL provide client-side wishlist management via `src/lib/merklist
 - **WHEN** a user adds, removes, or updates product quantities
 - **THEN** the store updates `localStorage`, expires after 24 hours of inactivity, updates badge counts across Navbar and StickyMerkliste, controls the WishlistDrawer modal, and prefills contact inquiries
 
+### Requirement: [REQ-PRICING-01] Mindestbestellwert und Zusatzgeräte
+Entry prices on landing pages, category pages and teasers SHALL be at least 50€ (`MIN_ORDER_VALUE` in `src/lib/pricing.ts`). Devices below 50€ SHALL keep their device price and SHALL be marked as `isAddon: true` in the product YAML and visibly as `Zusatzgerät`.
+
+#### Scenario: Entry price and addon labelling
+- **WHEN** a landing or category page contains devices below 50€
+- **THEN** the hero shows at least `ab 50€`, the cards show the device price with a `Zusatzgerät` badge, and the page explains the minimum order value
+
+#### Scenario: Wishlist below the minimum order value
+- **WHEN** the summed `priceValue` of the wishlist is below 50€
+- **THEN** the WishlistDrawer warns that the missing amount remains until the minimum order value and still allows the inquiry
+
 ### Requirement: [REQ-SEO-01] SEO and IndexNow Submission
 The platform SHALL provide robust SEO (JSON-LD per page type, price formatting as "ab XX€") and URL submission via IndexNow.
 

@@ -455,7 +455,7 @@
   {
     "id": "nebelmaschinen-auswahl",
     "question": "Welche Nebelmaschine passt zu meiner Feier?",
-    "answer": "Für private Feiern und Räume bis rund 100 Personen reicht die kompakte Stairville AF-150 mit 800W und 110 m³/min völlig aus. Für größere Räume, Bühnen und dichten Nebel auf großer Fläche empfehle ich die Uking 1200W mit deutlich höherem Ausstoß und 9 RGB LEDs. Beide sind ab 20€ pro Tag mietbar.",
+    "answer": "Für private Feiern und Räume bis rund 100 Personen reicht die kompakte Stairville AF-150 mit 800W und 110 m³/min völlig aus. Für größere Räume, Bühnen und dichten Nebel auf großer Fläche empfehle ich die Uking 1200W mit deutlich höherem Ausstoß und 9 RGB LEDs. Beide sind ab 20€ pro Tag mietbar; der Mindestbestellwert liegt bei 50€ pro Mietvorgang.",
     "tags": [
       "nebel"
     ],
@@ -466,7 +466,7 @@
   {
     "id": "nebelmaschinen-einzeln",
     "question": "Kann ich eine Nebelmaschine einzeln mieten?",
-    "answer": "Ja, sowohl die AF-150 als auch die 1200W Nebelmaschine kannst du einzeln mieten – ab 20€ pro Tag inklusive einer Tankfüllung Nebelfluid. Du musst nicht das komplette Licht-Set nehmen.",
+    "answer": "Ja, sowohl die AF-150 als auch die 1200W Nebelmaschine kannst du einzeln mieten – ab 20€ pro Tag inklusive einer Tankfüllung Nebelfluid. Du musst nicht das komplette Licht-Set nehmen. Der Mindestbestellwert liegt bei 50€ pro Mietvorgang.",
     "tags": [
       "nebel"
     ],

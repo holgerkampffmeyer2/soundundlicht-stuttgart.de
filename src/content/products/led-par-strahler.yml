@@ -6,6 +6,7 @@ category: Licht
 order: 1
 price: "ab 20€ / Tag"
 priceValue: 20
+isAddon: true
 features:
   - "270W LEDs 18 x 15 W"
   - "RGBW Farbmischung"

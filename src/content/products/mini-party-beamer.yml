@@ -6,6 +6,7 @@ category: Licht
 order: 8
 price: "ab 15€ / Tag"
 priceValue: 15
+isAddon: true
 features:
   - "7000 Lumen"
   - "HDMI, USB, VGA"

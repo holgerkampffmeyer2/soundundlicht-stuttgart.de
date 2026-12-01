@@ -6,6 +6,7 @@ category: Licht
 order: 2
 price: "ab 20€ / Tag"
 priceValue: 20
+isAddon: true
 features:
   - "Sound-zu-Licht Steuerung"
   - "Automatikmodi"

@@ -1,0 +1,23 @@
+---
+import Icon from '../Icon.astro';
+import { MIN_ORDER_VALUE } from '../../lib/pricing';
+
+interface Props {
+  variant?: 'badge' | 'inline';
+  class?: string;
+}
+
+const { variant = 'badge', class: className = '' } = Astro.props;
+---
+
+{variant === 'inline' ? (
+  <span class={`addon-hint ${className}`}>
+    <Icon name="info" class="w-3.5 h-3.5 shrink-0" />
+    Zusatzgerät – Mindestbestellwert {MIN_ORDER_VALUE}€
+  </span>
+) : (
+  <span class={`addon-badge ${className}`} title={`Zusatzgerät – Mindestbestellwert ${MIN_ORDER_VALUE}€`}>
+    <Icon name="info" class="w-3 h-3 shrink-0" />
+    Zusatzgerät
+  </span>
+)}
