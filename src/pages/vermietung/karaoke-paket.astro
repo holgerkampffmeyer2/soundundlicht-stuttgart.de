@@ -6,6 +6,7 @@ import PackageContents from '../../components/vermietung/PackageContents.astro';
 import RentalPricing from '../../components/vermietung/RentalPricing.astro';
 import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
 import Testimonials from '../../components/Testimonials.astro';
+import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
@@ -165,6 +166,14 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
 
   <!-- 4. Beispielanwendungen -->
   <ExampleEvents events={events} />
+
+  <RelatedLinks
+    items={[
+      { title: "JBL PartyBox Wireless Mic", url: "/vermietung/jbl-partybox-wireless-mic", text: "Zwei kabellose Funkmikrofone zum Dazubuchen – mit 6,3-mm-Klinke an Partybox, Mischpult oder ICOA." },
+      { title: "JBL Partybox 300/320", url: "/vermietung/jbl-partybox-300-320", text: "Die Partyboxen aus dem Karaoke-Paket im Detail – 240 W, Lightshow und Akku." },
+      { title: "Mikrofon & Mischpult", url: "/vermietung/mikrofon-mischpult", text: "Kabelgebundenes Mikrofon und Yamaha-Mischpult einzeln mieten." }
+    ]}
+  />
 
   <!-- FAQ -->
   <FAQSection faqs={faqs} />

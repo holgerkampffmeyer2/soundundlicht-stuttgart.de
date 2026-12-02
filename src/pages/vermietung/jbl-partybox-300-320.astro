@@ -6,6 +6,7 @@ import TechnicalSpecs from '../../components/vermietung/TechnicalSpecs.astro';
 import RentalIncludes from '../../components/vermietung/RentalIncludes.astro';
 import RentalPricing from '../../components/vermietung/RentalPricing.astro';
 import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
+import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
@@ -171,6 +172,14 @@ const events = [
   <TechnicalSpecs specs={specs} />
   <RentalIncludes items={rentalIncludes} />
   <ExampleEvents events={events} />
+
+  <RelatedLinks
+    items={[
+      { title: "JBL PartyBox Wireless Mic", url: "/vermietung/jbl-partybox-wireless-mic", text: "Zwei digitale Funkmikrofone mit Popfilter für die Partybox – Empfänger mit 6,3-mm-Klinke einstecken, kabellos singen und moderieren." },
+      { title: "Karaoke-Paket", url: "/vermietung/karaoke-paket", text: "Partyboxen, zwei Mikrofone und Yamaha-Mischpult als fertiges Set für den Karaoke-Abend." },
+      { title: "Akku-Party-Paket", url: "/vermietung/akku-party-paket", text: "Komplett akkubetrieben für Garten und Locations ohne Strom – inklusive Partyboxen und Licht." }
+    ]}
+  />
 
   <FAQSection faqs={faqs} />
 </ProductLayout>

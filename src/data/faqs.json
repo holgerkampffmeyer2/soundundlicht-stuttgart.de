@@ -1607,6 +1607,46 @@
     ]
   },
   {
+    "id": "jblmic-kompatibilitaet",
+    "question": "Woran schließe ich die Funkmikrofone an?",
+    "answer": "Der Funk-Empfänger (Dongle) hat einen 6,3-mm-Klinkenstecker und kommt direkt in den Mikrofoneingang der PartyBox – genauso passt er ins Yamaha-Mischpult und in die kombinierten XLR/Klinke-Eingänge der LD-ICOA-Lautsprecher. Dongle einstecken, Mikrofone einschalten, koppeln – fertig. Der Dongle hat einen eigenen Akku (bis 12 Std.) und wird per USB-C geladen. Ein Mischpult ist nur nötig, wenn du zusätzlich Musik oder weitere Mikrofone zusammenführen willst.",
+    "pages": [
+      "jbl-partybox-wireless-mic"
+    ]
+  },
+  {
+    "id": "jblmic-akku",
+    "question": "Wie lange halten die Akkus der Funkmikrofone?",
+    "answer": "Ein Mikrofon läuft bis zu 20 Stunden, der Empfänger bis zu 12 Stunden. Vollgeladen sind beide in unter 2,5 Stunden; 10 Minuten laden reichen für rund 2 Stunden Spielzeit. Geladen wird per USB-C, unterwegs auch über die Powerbank-Funktion der PartyBox.",
+    "pages": [
+      "jbl-partybox-wireless-mic"
+    ]
+  },
+  {
+    "id": "jblmic-reichweite",
+    "question": "Wie weit kann ich mich mit dem Mikrofon bewegen?",
+    "answer": "Bis zu 30 Meter von der PartyBox entfernt – bei freier Sicht zwischen Mikrofon und Box. Wände und dichte Menschenmengen verkürzen die Reichweite. Die Latenz liegt unter 12 ms, du hörst deine Stimme also ohne spürbare Verzögerung.",
+    "pages": [
+      "jbl-partybox-wireless-mic"
+    ]
+  },
+  {
+    "id": "jblmic-mischpult",
+    "question": "Brauche ich ein Mischpult für die Funkmikrofone?",
+    "answer": "Nur, wenn du neben dem Mikrofon weitere Tonquellen zusammenführen willst – etwa Musik vom Handy und ein zweites Mikrofon. Für Gesang oder Ansagen allein reicht der direkte Anschluss an PartyBox oder ICOA. Das Yamaha MG06 bietet dafür zwei Mikrofoneingänge und zwei Stereokanäle.",
+    "pages": [
+      "jbl-partybox-wireless-mic"
+    ]
+  },
+  {
+    "id": "jblmic-ohne-partybox",
+    "question": "Funktionieren die Mikrofone auch ohne PartyBox?",
+    "answer": "Ja. Der Empfänger mit 6,3-mm-Klinke lässt sich genauso an ein Mischpult oder an die Combo-Eingänge der ICOA-Lautsprecher anschließen. Du bist also nicht an eine PartyBox gebunden – die Abstimmung ist nur auf PartyBoxen optimiert.",
+    "pages": [
+      "jbl-partybox-wireless-mic"
+    ]
+  },
+  {
     "id": "ledscheinwerfer-unterschied",
     "question": "Worin unterscheiden sich die LED-Scheinwerfer?",
     "answer": "Die zwei 270W LED PAR Strahler sind die hellsten und per DMX programmierbar. Die 4er-Sets und die Stage Bar punkten mit Sound-zu-Licht und Automatikmodi, die Akku-PARs laufen ganz ohne Strom. So findest du für jede Situation den passenden Scheinwerfer.",

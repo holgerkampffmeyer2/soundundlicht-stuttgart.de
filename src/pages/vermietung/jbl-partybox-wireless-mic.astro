@@ -1,0 +1,212 @@
+---
+import ProductLayout from '../../components/vermietung/ProductLayout.astro';
+import Icon from '../../components/Icon.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import TechnicalSpecs from '../../components/vermietung/TechnicalSpecs.astro';
+import RentalIncludes from '../../components/vermietung/RentalIncludes.astro';
+import RentalPricing from '../../components/vermietung/RentalPricing.astro';
+import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
+import DecisionHelp from '../../components/vermietung/DecisionHelp.astro';
+import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
+import BrandBadges from '../../components/vermietung/BrandBadges.astro';
+import { getCollection } from 'astro:content';
+import { getFaqsForPage } from '../../lib/faqUtils';
+import { serviceArea } from '../../data/jsonLd';
+
+const products = await getCollection('products');
+const product = products.find(i => i.data.slug === 'jbl-partybox-wireless-mic')!.data;
+
+const breadcrumbSegments = [
+  { label: "Startseite", href: "/" },
+  { label: "Vermietung", href: "/vermietung" },
+  { label: "JBL PartyBox Wireless Mic" }
+];
+
+const pageTitle = "Funkmikrofon mieten: JBL PartyBox Wireless Mic in Stuttgart | Sound & Licht Stuttgart";
+
+const faqs = getFaqsForPage('jbl-partybox-wireless-mic');
+
+const images = [
+  "/img/vermietung/jbl-funkmikro-hero.webp",
+  "/img/vermietung/jbl-funkmikro-1.webp",
+  "/img/vermietung/jbl-funkmikro-2.webp",
+  "/img/vermietung/jbl-funkmikro-3.webp"
+];
+
+const siteUrl = "https://soundundlicht-stuttgart.de";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "JBL PartyBox Wireless Mic Vermietung",
+  "description": "Miete zwei digitale kabellose Mikrofone mit 6,3-mm-Klinke: an JBL PartyBoxen, Mischpult und LD-ICOA-Lautsprechern einsatzbereit. Popfilter gegen Atemgeräusche, 30 m Reichweite und bis zu 20 Stunden Akkulaufzeit.",
+  "image": images.map((image) => siteUrl + image),
+  "serviceType": "Veranstaltungstechnik-Vermietung",
+  "areaServed": serviceArea,
+  "provider": {
+    "@type": "LocalBusiness",
+    "@id": "https://soundundlicht-stuttgart.de/#business"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": product.priceValue,
+      "priceCurrency": "EUR",
+      "unitCode": "DAY"
+    }
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq: any) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://soundundlicht-stuttgart.de/"},
+    {"@type": "ListItem", "position": 2, "name": "Vermietung", "item": "https://soundundlicht-stuttgart.de/vermietung"},
+    {"@type": "ListItem", "position": 3, "name": "JBL PartyBox Wireless Mic", "item": "https://soundundlicht-stuttgart.de/vermietung/jbl-partybox-wireless-mic"}
+  ]
+};
+
+const specs = {
+  "Modell": "JBL PartyBox Wireless Mic (2er-Set)",
+  "Mikrofone": "2x digitales Handmikrofon, Niere (Cardioid)",
+  "Wandlerprinzip": "Kondensator, 16 mm ECM",
+  "Übertragung": "2,4 GHz (2404–2478 MHz), AES-128 verschlüsselt",
+  "Reichweite": "bis 30 m zum Empfänger",
+  "Latenz": "< 12 ms",
+  "Frequenzgang": "50 Hz – 15 kHz",
+  "Dynamik / Rauschabstand": "100 dB / 59 dBA",
+  "Akku Mikrofon": "bis zu 20 Std., 600 mAh",
+  "Akku Empfänger (Dongle)": "bis zu 12 Std., 700 mAh",
+  "Ladezeit": "< 2,5 Std.; 10 Min. laden = 2 Std. Spielzeit",
+  "Anschluss": "6,3-mm-Klinke am Empfänger (Dongle)",
+  "Ausgangspegel": "< 1 V RMS, Senderleistung < 10 dBm",
+  "Kompatibilität": "PartyBox, Mischpult, ICOA (XLR/Klinke-Combo)",
+  "Gewicht": "270 g pro Mikrofon, 43 g Empfänger"
+};
+
+const rentalIncludes = [
+  "2x JBL PartyBox Wireless Mic",
+  "1x Funk-Empfänger (Dongle) mit 6,3-mm-Klinke",
+  "1x USB-C-Ladekabel",
+  "Einweisung und Kopplung bei der Abholung"
+];
+
+const events = [
+  {
+    title: "Karaoke-Abend",
+    description: "Zwei kabellose Mikrofone für Duette und Gesangseinlagen – ohne Kabelgewirr zwischen Tanzfläche und Lautsprecher. Empfänger einstecken und lossingen, ob an der PartyBox oder am Mischpult.",
+    personCount: "bis 50 Personen"
+  },
+  {
+    title: "Geburtstagsfeier",
+    description: "Für Ansagen, Anstoßen und spontane Gesangseinlagen: Das Mikrofon wandert von Hand zu Hand, der Stoßschutz dämpft Geräusche bei der Übergabe.",
+    personCount: "bis 50 Personen"
+  },
+  {
+    title: "Firmenfeier",
+    description: "Moderation, Tombola und Reden bleiben dank Popfilter und Niere klar verständlich – auch wenn im Hintergrund Musik läuft.",
+    personCount: "bis 80 Personen"
+  }
+];
+---
+
+<ProductLayout
+  product={product}
+  pageTitle={pageTitle}
+  description="Miete das JBL PartyBox Wireless Mic Set: zwei digitale Funkmikrofone mit Popfilter und 6,3-mm-Klinke für PartyBox, Mischpult und ICOA. Der Empfänger (Dongle) steckt direkt im Mikrofoneingang – bis 30 m Reichweite, bis 20 Std. Akku, inklusive Einweisung in Echterdingen."
+  image="/img/vermietung/jbl-funkmikro-hero.webp"
+  preloadImage="/img/vermietung/jbl-funkmikro-hero.webp"
+  pagefindType="produkt"
+  pagefindMeta={{ price: product.price, image: images[0], category: "Sound", label: "JBL PartyBox Wireless Mic" }}
+  galleryImages={images}
+  jsonLd={[serviceSchema, breadcrumbSchema, faqSchema]}
+  breadcrumbSegments={breadcrumbSegments}
+>
+  <!-- Hero -->
+  <section slot="hero" class="relative min-h-[60vh] flex items-center overflow-hidden">
+    <img src="/img/vermietung/jbl-funkmikro-hero.webp" alt="" class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
+    <div class="hero-overlay-accent"></div>
+    <div class="relative z-10 w-full py-32 px-4">
+      <div class="max-w-6xl mx-auto">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Vermietung</span>
+        <div class="flex flex-wrap gap-3 mt-3 mb-2">
+          <span class="price-badge">{product.price}</span>
+          <span class="plug-badge-inline">
+            <Icon name="check" class="w-3.5 h-3.5" />
+            Inkl. Empfänger & Einweisung
+          </span>
+          <BrandBadges brands={product.brands} />
+        </div>
+        <h1 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-4 gradient-text">JBL PartyBox Wireless Mic mieten</h1>
+        <p class="text-[var(--color-text)] text-xl max-w-2xl">
+          Zwei digitale kabellose Mikrofone, die mit deiner PartyBox, dem Mischpult oder einer ICOA-PA zusammenspielen: Empfänger mit 6,3-mm-Klinke einstecken, Mikrofon einschalten, singen.
+          Der eingebaute Popfilter hält Atemgeräusche zurück, die Nierencharakteristik sorgt für klaren Gesang – und du bewegst dich bis zu 30 Meter weit ohne Kabel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preis & Kaution -->
+  <RentalPricing price={product.price} deposit={100} />
+
+  <!-- Technische Daten -->
+  <section class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Technische Daten</span>
+        <h2 class="font-play text-3xl md:text-4xl font-bold mt-4">JBL PartyBox Wireless Mic</h2>
+        <p class="text-[var(--color-text-muted)] mt-4 max-w-2xl mx-auto">
+          Herstellerangaben zum 2er-Set mit Funk-Empfänger. Die Mikrofone sind auf JBL PartyBoxen abgestimmt, der Empfänger mit 6,3-mm-Klinke passt aber genauso an Mischpulte und an die kombinierten XLR/Klinke-Eingänge der LD-ICOA-Lautsprecher.
+        </p>
+      </div>
+      <TechnicalSpecs specs={specs} />
+    </div>
+  </section>
+
+  <!-- Entscheidungshilfe -->
+  <DecisionHelp
+    heading="Wann lohnen sich die Funkmikrofone?"
+    intro="Die JBL PartyBox Wireless Mics sind die schnellste Lösung, wenn du kabellos singen oder moderieren willst – an der PartyBox, am Mischpult oder an einer ICOA-PA."
+    items={[
+      { title: "Karaoke & Duette", text: "Zwei Mikrofone sind im Set: Eines für dich, eines für den Gast, der beim Duett einsteigt. Beide laufen über denselben Empfänger." },
+      { title: "Moderation & Ansagen", text: "Reden, Anstoßen, Tombola: Die Niere bündelt die Stimme und blendet seitlichen Lärm ab, der Popfilter dämpft harte Atemgeräusche." },
+      { title: "Bewegung ohne Kabel", text: "Bis zu 30 Meter Abstand zum Empfänger, unter 12 ms Latenz – du merkst keine Verzögerung zwischen Stimme und Lautsprecher." },
+      { title: "Flexibel am Eingang", text: "Die 6,3-mm-Klinke passt in PartyBoxen, ins Yamaha-Mischpult und in die Combo-Eingänge der ICOA-Lautsprecher. Ein Mischpult brauchst du nur, wenn du zusätzlich Musik oder weitere Mikrofone zusammenführen willst." }
+    ]}
+  />
+
+  <!-- Lieferumfang -->
+  <RentalIncludes items={rentalIncludes} />
+
+  <!-- Beispielanwendungen -->
+  <ExampleEvents events={events} />
+
+  <!-- Dazu passend -->
+  <RelatedLinks
+    items={[
+      { title: "JBL Partybox 300/320", url: "/vermietung/jbl-partybox-300-320", text: "Das passende Paar Partyboxen für die Funkmikrofone – 240 W, Lightshow und bis zu 18 Stunden Akku." },
+      { title: "Karaoke-Paket", url: "/vermietung/karaoke-paket", text: "Partyboxen, zwei Mikrofone und Yamaha-Mischpult als fertiges Set für den Karaoke-Abend – die Funkmikros kannst du dort ebenfalls anschließen." },
+      { title: "Mikrofon & Mischpult", url: "/vermietung/mikrofon-mischpult", text: "Kabelgebundenes Mikrofon und Mischpult für PA-Anlagen mit mehreren Tonquellen." }
+    ]}
+  />
+
+  <!-- FAQ -->
+  <FAQSection faqs={faqs} />
+</ProductLayout>

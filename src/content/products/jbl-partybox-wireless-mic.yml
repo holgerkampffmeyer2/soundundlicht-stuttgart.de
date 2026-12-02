@@ -1,0 +1,17 @@
+slug: jbl-partybox-wireless-mic
+title: "JBL PartyBox Wireless Mic (2er-Set)"
+image: /img/vermietung/jbl-funkmikro-hero.webp
+description: "Zwei digitale kabellose Mikrofone mit 6,3-mm-Klinke (Dongle) – an PartyBox, Mischpult und ICOA. Inkl. Popfilter und bis zu 20 Stunden Akku."
+category: Sound
+order: 7
+price: "ab 20€ / Tag"
+priceValue: 20
+isAddon: true
+features:
+  - "2x digitales Funkmikrofon mit Popfilter"
+  - "Empfänger mit 6,3-mm-Klinke"
+  - "an PartyBox, Mischpult und ICOA"
+  - "bis 30 m Reichweite, bis 20 Std. Akku"
+detailPage: "/vermietung/jbl-partybox-wireless-mic"
+brands:
+  - JBL
