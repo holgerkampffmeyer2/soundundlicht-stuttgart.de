@@ -22,11 +22,12 @@ Astro 7.x SSG-Website für Veranstaltungstechnik-Verleih (PA-Anlagen, Partyboxen
 
 ## Build- & Test-Kommandos
 - `pnpm run dev` — Dev server
-- `pnpm run build` — Production build → dist/ (für tägliche Entwicklung)
-- `pnpm run build:full` — Build + RSS + urllist (für Deploy)
+- `pnpm run build` — Production build → dist/ inkl. JPEG-OG-Bildern (für tägliche Entwicklung)
+- `pnpm run build:full` — Build inkl. OG-JPEGs + RSS + urllist (für Deploy)
   - **Timeout:** Build braucht ~17–22s → Agent muss min. 60s Timeout setzen
 - `pnpm run build:images` — WebP-Optimierung via Sharp (JPG/PNG in `public/img/`)
-- `pnpm run build:full-with-images` — Images + Build + RSS + urllist
+- `pnpm run og:images` — 1200×630-JPEG-OG-Bilder erzeugen und `og:image`/`twitter:image` in `dist/` auf JPEG umschreiben
+- `pnpm run build:full-with-images` — Images + Build inkl. OG-JPEGs + RSS + urllist
 - `pnpm run preview` — Preview build
 - `pnpm run lint` — ESLint code linting (mit Cache, `.eslintcache`)
 - `pnpm run lint:agent` — ESLint kompakt (`--format unix --quiet --cache`), token-optimiert für LLM/Agent-Checks (bevorzugt)

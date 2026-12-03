@@ -7,6 +7,19 @@
 - City-Seite (`/<stadt>/`): `Service` mit `areaServed: { City: "<Stadt>" }` + `provider: LocalBusiness`
 - Produktseite (`/vermietung/<produkt>/`): `Service`, `FAQPage` (via `getFaqsForPage('<produkt-slug>')`) — bewusst **kein** `Product`
 
+## Open Graph & Twitter Cards
+
+Alle Seiten übergeben ihr Motiv als WebP an `Layout.astro`. Twitter/X und LinkedIn
+zeigen WebP in Link-Previews häufig nicht an. Deshalb erzeugt
+`scripts/generate-og-images.mjs` nach dem statischen Build für jedes eindeutige Motiv
+ein 1200×630-JPEG (Cover-Crop via Sharp) unter `dist/og/` und schreibt `og:image`
+sowie `twitter:image` in den gebauten HTML-Dateien auf die JPEG-URL um.
+
+Der Schritt läuft in `pnpm run build`, `build:full` und `build:full-with-images`;
+`pnpm run og:images` führt ihn einzeln aus. Neue Seiten brauchen keine Pflege: Der
+Generator liest die fertigen Meta-Tags und bricht ab, wenn ein Nicht-JPEG/PNG-Bild
+übrig bleibt.
+
 ## Regeln
 
 - **Preise**: immer `"ab XX€"` als Text, nie fester Betrag in `price`
