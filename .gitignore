@@ -30,6 +30,11 @@ playwright-report/
 .DS_Store
 Thumbs.db
 
+# HEIC/HEIF originals (WebP variants are committed)
+*.HEIC
+*.heic
+*.heif
+
 # Logs
 *.log
 npm-debug.log*
