@@ -4,6 +4,16 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  /* Site is dark-only: tell the browser so native UI (date picker, select
+     popup, autofill, scrollbars) renders dark and forced-dark mode does not
+     invert the brand colours. Background on html avoids a white overscroll
+     / paint flash behind the body. */
+  color-scheme: dark;
+  background-color: var(--color-bg);
+}
+
+:root {
+  accent-color: var(--color-secondary);
 }
 
 *:focus-visible {

@@ -39,6 +39,16 @@ Implementiert in `Layout.astro` via:
 - Die Alt-Theme-Vars liegen in `src/styles/theme-vars.css` unter `html[data-theme="<name>"] {}` (in `Layout.astro` importiert)
 - Läuft vor dem ersten Paint → kein FOUC
 
+## Browser-Dark-Mode
+
+Die Site ist bewusst dark-only. Damit der Browser das genauso behandelt, deklariert
+`html` in `global.css` `color-scheme: dark` und `Layout.astro` zusätzlich
+`<meta name="color-scheme" content="dark">`. Dadurch rendert native UI (Date-Picker,
+Select-Popup, Autofill, Scrollbars) dunkel, und Browser-„Forced Dark“ invertiert die
+Markenfarben nicht. `background-color: var(--color-bg)` auf `html` verhindert weiße
+Overscroll-/Paint-Flächen hinter dem Body; `accent-color` folgt der Theme-Sekundärfarbe.
+Das `theme-color`-Meta wird beim `?theme=`-Wechsel passend aktualisiert.
+
 ## Alle Themes im Überblick
 
 ### deep-bass (Default – Navy/Blau)

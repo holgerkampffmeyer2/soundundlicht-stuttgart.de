@@ -53,12 +53,21 @@ const pagefindMetaKeys = Object.keys(pagefindMerged);
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="theme-color" content="#050510" />
+    <!-- Declare dark-only early so UA chrome/native widgets stay dark before CSS loads -->
+    <meta name="color-scheme" content="dark" />
     <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow" } />
 
     <!-- Theme: set data-theme via ?theme=<name> before paint -->
     <script is:inline>
-      (function(){var m=window.location.search.match(/[?&]theme=(electric-night|deep-bass|golden-hour|arctic-frost)(&|$)/);if(m)document.documentElement.setAttribute('data-theme',m[1]);})();
+      (function(){
+        var m=window.location.search.match(/[?&]theme=(electric-night|deep-bass|golden-hour|arctic-frost)(&|$)/);
+        if(!m)return;
+        document.documentElement.setAttribute('data-theme',m[1]);
+        var bgs={'electric-night':'#0a0a0f','deep-bass':'#050510','golden-hour':'#0a0a0f','arctic-frost':'#080b12'};
+        var meta=document.querySelector('meta[name="theme-color"]');
+        if(meta)meta.setAttribute('content',bgs[m[1]]||'#050510');
+      })();
     </script>
 
     {preloadImage && <link rel="preload" as="image" fetchpriority="high" href={preloadImage} />}

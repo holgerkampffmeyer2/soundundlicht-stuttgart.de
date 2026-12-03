@@ -258,8 +258,9 @@
     resize: vertical;
   }
 
+  /* color-scheme: dark already renders the native picker indicator light; an
+     extra invert() would turn it black and invisible on the dark field. */
   input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1);
     cursor: pointer;
   }
 
