@@ -1,0 +1,17 @@
+slug: led-par-14leds
+title: "4 LED Par Lichter (14 LEDs) mit Tasche"
+image: /img/vermietung/parlight-14leds/parlight-14leds-1.webp
+description: "4er-Set UKING LED Par Scheinwerfer mit je 14x 6W RGBW LEDs, DMX512, Fernbedienung und Transporttasche."
+category: Licht
+order: 3
+price: "ab 20€ / Tag"
+priceValue: 20
+isAddon: true
+features:
+  - "4x 14x 6W RGBW 4-in-1 LEDs"
+  - "DMX512, Sound-zu-Licht & Automatik"
+  - "Fernbedienung inklusive"
+  - "Transporttasche inklusive"
+detailPage: "/vermietung/led-par-14leds"
+brands:
+  - UKING

@@ -17,9 +17,10 @@ import { serviceArea } from '../../data/jsonLd';
 const products = await getCollection('products');
 const strahler = products.find(i => i.data.slug === 'led-par-strahler')!.data;
 const lichter = products.find(i => i.data.slug === 'led-par-lichter')!.data;
+const par14 = products.find(i => i.data.slug === 'led-par-14leds')!.data;
 const akku = products.find(i => i.data.slug === 'akku-led-par')!.data;
 const stageBar = products.find(i => i.data.slug === 'showlight-stage-bar')!.data;
-const categoryProducts = [strahler, lichter, akku, stageBar];
+const categoryProducts = [strahler, lichter, par14, akku, stageBar];
 
 // Aggregierte Marken für Hero: nur Showlight (Stage Bar)
 const ledHeroBrands = [...new Set(categoryProducts.flatMap(p => p.brands ?? []))];
@@ -262,8 +263,33 @@ const stageBarPackages = [
     </div>
   </section>
 
+  <!-- Gerät: 4 LED Par Lichter (14 LEDs) mit Tasche -->
+  <section id="led-par-14leds" class="anchor-section section-padding bg-[var(--color-surface)]">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Gerät</span>
+      <h2 class="font-play text-3xl md:text-4xl font-bold mt-4">4 LED Par Lichter (14 LEDs) mit Tasche</h2>
+      <p class="text-[var(--color-text-muted)] mt-4 max-w-2xl mx-auto">
+        Vier kompakte UKING LED Par Scheinwerfer mit je 14x 6W RGBW LEDs, DMX512, Sound-zu-Licht und Fernbedienung.
+        Die gepolsterte Transporttasche ist im Set enthalten – ideal für Uplighting und farbige Akzente auf kleinen Bühnen.
+      </p>
+      <div class="my-8 flex flex-wrap items-center justify-center gap-2">
+        <span class="price-badge">{par14.price}</span>
+        {isAddon(par14) && <AddonBadge />}
+      </div>
+      <BrandBadges brands={par14.brands} class="justify-center" />
+      <ul class="text-[var(--color-text-muted)] space-y-1 mt-6">
+        {par14.features.map(feature => (
+          <li class="flex items-center justify-center gap-2">
+            <span class="text-[var(--color-secondary)]">•</span> {feature}
+          </li>
+        ))}
+      </ul>
+      <a href="/vermietung/led-par-14leds" class="btn-primary mt-8 inline-block">Alle Fotos & technischen Daten</a>
+    </div>
+  </section>
+
   <!-- Gerät: Akku LED PAR -->
-  <section id="akku-led-par" class="anchor-section section-padding bg-[var(--color-surface)]">
+  <section id="akku-led-par" class="anchor-section section-padding bg-[var(--color-bg)]">
     <div class="max-w-4xl mx-auto px-4">
       <div class="text-center mb-12">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Gerät</span>
@@ -281,7 +307,7 @@ const stageBarPackages = [
   </section>
 
   <!-- Gerät: Showlight Stage Bar -->
-  <section id="showlight-stage-bar" class="anchor-section section-padding bg-[var(--color-bg)]">
+  <section id="showlight-stage-bar" class="anchor-section section-padding bg-[var(--color-surface)]">
     <div class="max-w-4xl mx-auto px-4">
       <div class="text-center mb-12">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Gerät</span>

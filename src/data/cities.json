@@ -113,7 +113,7 @@
     "einzelItems": [
       "ld-maui-28g3",
       "led-bossfx-nebelmaschine",
-      "led-par-lichter"
+      "led-par-14leds"
     ],
     "einzelTitle": "Einzeltechnik: Maui-Säule, PAR-Lichter und Nebel für Esslingen",
     "einzelDescription": "Wenn Reden und Musik im selben Raum laufen, stelle ich in Esslingen Maui-Säule, PAR-Lichter und Nebel einzeln zusammen.",
@@ -422,7 +422,7 @@
     "travelTime": "25 Min.",
     "einzelItems": [
       "jbl-partybox-300-320",
-      "led-par-lichter",
+      "led-par-14leds",
       "nebel-maschine"
     ],
     "einzelTitle": "Einzeltechnik: Box, PAR-Lichter und Nebel für Kornwestheim",
@@ -638,11 +638,11 @@
     "travelTime": "20 Min.",
     "einzelItems": [
       "led-bossfx-nebelmaschine",
-      "led-par-strahler",
+      "led-par-14leds",
       "beamz-mhl36"
     ],
-    "einzelTitle": "Einzeltechnik: PAR-Strahler, Moving Heads und Nebel für Sindelfingen",
-    "einzelDescription": "Für Vereinsfeiern in Sindelfingen stelle ich PAR-Strahler, BeamZ Moving Heads und Nebel einzeln nach Raumgröße zusammen.",
+    "einzelTitle": "Einzeltechnik: PAR-Lichter, Moving Heads und Nebel für Sindelfingen",
+    "einzelDescription": "Für Vereinsfeiern in Sindelfingen stelle ich PAR-Lichter, BeamZ Moving Heads und Nebel einzeln nach Raumgröße zusammen.",
     "areas": [
       {
         "name": "Böblingen",
@@ -694,7 +694,7 @@
     "travelTime": "25 Min.",
     "einzelItems": [
       "jbl-partybox-300-320",
-      "led-par-lichter",
+      "led-par-14leds",
       "jbl-partybox-wireless-mic"
     ],
     "einzelTitle": "Einzeltechnik: Box, PAR-Lichter und Funkmikrofon für Leonberg",
@@ -981,7 +981,7 @@
     "travelTime": "30 Min.",
     "einzelItems": [
       "jbl-partybox-300-320",
-      "led-par-lichter",
+      "led-par-14leds",
       "nebel-maschine"
     ],
     "einzelTitle": "Einzeltechnik: Box, PAR-Lichter und Nebel für Kirchheim",
@@ -1288,7 +1288,7 @@
     "travelTime": "30 Min.",
     "einzelItems": [
       "jbl-partybox-300-320",
-      "led-par-lichter",
+      "led-par-14leds",
       "jbl-partybox-wireless-mic"
     ],
     "einzelTitle": "Einzeltechnik: Box, PAR-Lichter und Funkmikrofon für Winnenden",

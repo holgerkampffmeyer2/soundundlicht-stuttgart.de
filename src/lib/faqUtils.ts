@@ -16,6 +16,7 @@ const PAGE_TAGS: Record<string, string[]> = {
   'djpaket-fildern': ['ld'],
   'veranstaltungspaket-stuttgart': ['ld'],
   'led-scheinwerfer': ['licht'],
+  'led-par-14leds': ['licht'],
   'partylicht-moving-head': ['licht'],
   'max-party-bar': ['licht'],
   'led-bossfx-nebelmaschine': ['licht', 'nebel'],

@@ -53,7 +53,7 @@ src/
 │   ├── search.ts
 │   └── scroll-animations.ts
 ├── content/
-│   └── products/         # 27 Produkt-YAMLs
+│   └── products/         # 28 Produkt-YAMLs
 ├── lib/                  # Hilfsfunktionen
 │   ├── cartData.ts       # Cart-Daten (readRawCart, buildProductMap, formatCartItems, getCartData)
 │   ├── cartData.test.ts  # Unit-Tests
@@ -247,7 +247,7 @@ Wird `pagefindType="produkt"` gesetzt, bekommt die Seite automatisch `data-pagef
 
 ### Produkte auf `/vermietung/` (Katalog-Matching)
 
-27 Produkte sind als Content-Collection (`src/content/products/*.yml`) definiert und werden über `src/components/RentalCatalogData.astro` als `rentalItems` eingebettet. Produkt- und Kategorieseiten liegen in `src/pages/vermietung/` (mehrere Geräte-Detailseiten werden über Anker auf Kategorieseiten gebündelt, z. B. `/vermietung/led-scheinwerfer#led-par-lichter`). Alle Produkte tragen ein `detailPage` (Route oder Anker). Jede Produkt-YAML kann ein optionales `order`-Feld (Zahl, nach `category`) tragen: `/vermietung` und `RentalCatalogData.astro` sortieren danach und gruppieren so verwandte Geräte (z. B. beide Nebelmaschinen direkt beieinander).
+28 Produkte sind als Content-Collection (`src/content/products/*.yml`) definiert und werden über `src/components/RentalCatalogData.astro` als `rentalItems` eingebettet. Produkt- und Kategorieseiten liegen in `src/pages/vermietung/` (mehrere Geräte-Detailseiten werden über Anker auf Kategorieseiten gebündelt, z. B. `/vermietung/led-scheinwerfer#led-par-lichter`). Alle Produkte tragen ein `detailPage` (Route oder Anker). Jede Produkt-YAML kann ein optionales `order`-Feld (Zahl, nach `category`) tragen: `/vermietung` und `RentalCatalogData.astro` sortieren danach und gruppieren so verwandte Geräte (z. B. beide Nebelmaschinen direkt beieinander).
 
 Damit auch Zubehör/Anker-Geräte in der Suche gefunden werden:
 

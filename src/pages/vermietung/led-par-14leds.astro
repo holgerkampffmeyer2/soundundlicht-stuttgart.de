@@ -1,0 +1,214 @@
+---
+import ProductLayout from '../../components/vermietung/ProductLayout.astro';
+import Icon from '../../components/Icon.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import TechnicalSpecs from '../../components/vermietung/TechnicalSpecs.astro';
+import RentalIncludes from '../../components/vermietung/RentalIncludes.astro';
+import RentalPricing from '../../components/vermietung/RentalPricing.astro';
+import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
+import DecisionHelp from '../../components/vermietung/DecisionHelp.astro';
+import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
+import BrandBadges from '../../components/vermietung/BrandBadges.astro';
+import { getCollection } from 'astro:content';
+import { getFaqsForPage } from '../../lib/faqUtils';
+import { serviceArea } from '../../data/jsonLd';
+
+const products = await getCollection('products');
+const product = products.find(i => i.data.slug === 'led-par-14leds')!.data;
+
+const breadcrumbSegments = [
+  { label: "Startseite", href: "/" },
+  { label: "Vermietung", href: "/vermietung" },
+  { label: "4 LED Par Lichter (14 LEDs)" }
+];
+
+const pageTitle = "LED Par Lichter mieten in Stuttgart | Sound & Licht Stuttgart";
+
+const faqs = getFaqsForPage('led-par-14leds');
+
+const images = [
+  "/img/vermietung/parlight-14leds/parlight-14leds-1.webp",
+  "/img/vermietung/parlight-14leds/parlight-14leds-tasche.webp",
+  "/img/vermietung/parlight-14leds/parlight-14leds-2.webp",
+  "/img/vermietung/parlight-14leds/parlight-14leds-3.webp",
+  "/img/vermietung/parlight-14leds/parlight-14leds-4.webp"
+];
+
+const siteUrl = "https://soundundlicht-stuttgart.de";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "LED Par Lichter Vermietung",
+  "description": "Miete ein 4er-Set UKING LED Par Lichter mit je 14x 6W RGBW LEDs, DMX512, Sound-zu-Licht-Steuerung, Fernbedienung und Transporttasche.",
+  "image": [
+    siteUrl + images[0],
+    siteUrl + images[1]
+  ],
+  "serviceType": "Veranstaltungstechnik-Vermietung",
+  "areaServed": serviceArea,
+  "provider": {
+    "@type": "LocalBusiness",
+    "@id": "https://soundundlicht-stuttgart.de/#business"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": product.priceValue,
+      "priceCurrency": "EUR",
+      "unitCode": "DAY"
+    }
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq: any) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://soundundlicht-stuttgart.de/"},
+    {"@type": "ListItem", "position": 2, "name": "Vermietung", "item": "https://soundundlicht-stuttgart.de/vermietung"},
+    {"@type": "ListItem", "position": 3, "name": "4 LED Par Lichter (14 LEDs)", "item": "https://soundundlicht-stuttgart.de/vermietung/led-par-14leds"}
+  ]
+};
+
+const specs = {
+  "Modell": "UKING ZQ01424 (4er-Set)",
+  "Lichtquelle": "14x 6W RGBW 4-in-1 LEDs pro Scheinwerfer",
+  "Leistung": "80 W pro Scheinwerfer",
+  "Farbmischung": "RGBW, stufenlos dimmbar",
+  "Abstrahlwinkel": "25°",
+  "Steuerung": "DMX512, Sound-zu-Licht, Master-Slave, Automatik",
+  "DMX-Kanäle": "4 / 8 CH",
+  "Fernbedienung": "inklusive, Reichweite ca. 5–10 m",
+  "Maße & Gewicht": "22 × 9,6 × 20,8 cm, 1,15 kg pro Scheinwerfer",
+  "Besonderheiten": "Vier Geräte im Set inklusive Transporttasche"
+};
+
+const rentalIncludes = [
+  "4x UKING LED Par Scheinwerfer",
+  "1x Transporttasche für alle vier Geräte",
+  "4x Netzkabel",
+  "4x Fernbedienung inkl. Batterie",
+  "Montagebügel & Schrauben",
+  "Einweisung bei der Abholung"
+];
+
+const events = [
+  {
+    title: "Hochzeit",
+    description: "Vier PAR-Lichter tauchen Tanzfläche und Wände in die Farben deines Festes. Über DMX legst du eine ruhige Grundstimmung an, per Sound-zu-Licht wechselt die Farbe im Takt der Musik.",
+    personCount: "bis 60 Personen"
+  },
+  {
+    title: "Geburtstagsfeier",
+    description: "Für Partyraum, Wohnzimmer oder Garten bringt das 4er-Set Farbe in den Raum – ohne Lichtpult. Einfach aufstellen, Fernbedienung nehmen und den Automatikmodus starten.",
+    personCount: "bis 60 Personen"
+  },
+  {
+    title: "Firmenfeier",
+    description: "Als Uplighting an der Wand oder als Akzent auf der Bühne: Die kompakten LED PARs sind schnell verteilt und passen sich per RGBW-Mischung an euer Corporate Design an.",
+    personCount: "bis 80 Personen"
+  }
+];
+---
+
+<ProductLayout
+  product={product}
+  pageTitle={pageTitle}
+  description="Miete 4 LED Par Lichter mit 14x 6W RGBW LEDs, DMX512, Sound-zu-Licht, Fernbedienung und Transporttasche. Abholung in Leinfelden-Echterdingen mit persönlicher Einweisung."
+  image="/img/vermietung/parlight-14leds/parlight-14leds-1.webp"
+  preloadImage="/img/vermietung/parlight-14leds/parlight-14leds-1.webp"
+  pagefindType="produkt"
+  pagefindMeta={{ price: product.price, image: images[0], category: "Licht", label: "4 LED Par Lichter (14 LEDs) mit Tasche" }}
+  jsonLd={[serviceSchema, breadcrumbSchema, faqSchema]}
+  galleryImages={images}
+  breadcrumbSegments={breadcrumbSegments}
+>
+  <!-- Hero -->
+  <section slot="hero" class="relative min-h-[60vh] flex items-center overflow-hidden">
+    <img src="/img/vermietung/parlight-14leds/parlight-14leds-1.webp" alt="" class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
+    <div class="hero-overlay-accent"></div>
+    <div class="relative z-10 w-full py-32 px-4">
+      <div class="max-w-6xl mx-auto">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Vermietung</span>
+        <div class="flex flex-wrap gap-3 mt-3 mb-2">
+          <span class="price-badge">{product.price}</span>
+          <span class="plug-badge-inline">
+            <Icon name="check" class="w-3.5 h-3.5" />
+            Inkl. Kabel & Einweisung
+          </span>
+          <BrandBadges brands={product.brands} />
+        </div>
+        <h1 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-4 gradient-text">4 LED Par Lichter mieten</h1>
+        <p class="text-[var(--color-text)] text-xl max-w-2xl">
+          Vier kompakte UKING LED Par Scheinwerfer mit je 14x 6W RGBW LEDs, DMX512, Sound-zu-Licht und Fernbedienung.
+          Geliefert werden sie in einer gepolsterten Transporttasche – ideal für Uplighting, Tanzflächen und farbige Akzente auf kleinen Bühnen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preis & Kaution -->
+  <RentalPricing price={product.price} deposit={100} />
+
+  <!-- Technische Spezifikation -->
+  <section class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Technische Daten</span>
+        <h2 class="font-play text-3xl md:text-4xl font-bold mt-4">UKING LED Par 14x 6W RGBW</h2>
+        <p class="text-[var(--color-text-muted)] mt-4 max-w-2xl mx-auto">
+          Die Werte gelten pro Scheinwerfer. Alle vier Geräte sind baugleich und lassen sich gemeinsam per DMX oder Fernbedienung steuern.
+        </p>
+      </div>
+      <TechnicalSpecs specs={specs} />
+    </div>
+  </section>
+
+  <!-- Entscheidungshilfe -->
+  <DecisionHelp
+    heading="Wann passen die 4 LED Par Lichter zu dir?"
+    intro="Das Set ist die richtige Wahl, wenn du Farbe in den Raum bringen willst, ohne eine komplette Lichtanlage aufzubauen."
+    items={[
+      { title: "Farbiges Uplighting", text: "Vier Scheinwerfer reichen, um Wände, Säulen oder die Tanzfläche gleichmäßig in Farbe zu tauchen – zum Beispiel in euren Hochzeitsfarben." },
+      { title: "Ohne Lichtpult", text: "Dank Fernbedienung, Sound-zu-Licht und Automatikprogrammen brauchst du keine DMX-Kenntnisse, um loszulegen." },
+      { title: "DMX gewünscht", text: "Wenn du eine feste Lichtshow programmieren willst, steuerst du alle vier PARs über DMX512 mit 4 oder 8 Kanälen pro Gerät." },
+      { title: "Transport & Lagerung", text: "Die mitgelieferte Tasche schützt die vier Geräte beim Transport und lässt sich platzsparend verstauen." },
+      { title: "Mehr Licht nötig", text: "Für größere Räume oder helle Bühnenakzente kombinierst du das Set mit den 270W LED PAR Strahlern oder einem Moving Head." }
+    ]}
+  />
+
+  <!-- Lieferumfang -->
+  <RentalIncludes items={rentalIncludes} />
+
+  <!-- Beispielanwendungen -->
+  <ExampleEvents events={events} />
+
+  <!-- Dazu passend -->
+  <RelatedLinks
+    items={[
+      { title: "LED-Scheinwerfer", url: "/vermietung/led-scheinwerfer", text: "Alle LED PAR Strahler im Überblick – von hellen 270W-Modellen bis zum Akku-Set ohne Stromanschluss." },
+      { title: "Partylicht & Moving Head", url: "/vermietung/partylicht-moving-head", text: "Für programmierbare Lichtshows mit Moving Head und DMX-Controller – die nächste Ausbaustufe." },
+      { title: "Partypaket Stuttgart", url: "/vermietung/partypaket-stuttgart", text: "Sound und Licht als fertiges Komplettpaket für Feiern bis 50 Personen." }
+    ]}
+  />
+
+  <!-- FAQ -->
+  <FAQSection faqs={faqs} />
+</ProductLayout>
