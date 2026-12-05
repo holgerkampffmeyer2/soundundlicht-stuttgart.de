@@ -54,14 +54,14 @@ if (pagefindMeta.label) pagefindMetaRecord.label = pagefindMeta.label;
   
   <slot name="hero" />
   {productIsAddon && (
-    <section class="bg-[var(--color-surface)] border-y border-[var(--color-border)]">
+    <div class="bg-[var(--color-surface)] border-y border-[var(--color-border)]">
       <div class="max-w-4xl mx-auto px-4 py-4 flex items-start gap-3">
         <Icon name="info" class="w-5 h-5 text-[var(--color-secondary)] shrink-0 mt-0.5" />
         <p class="text-[var(--color-text-muted)] text-sm">
           <strong class="text-[var(--color-text)]">Zusatzgerät:</strong> Dieses Gerät kostet {product.price}. Der Mindestbestellwert pro Mietvorgang liegt bei {MIN_ORDER_VALUE}€ – du kannst es zusammen mit weiterer Technik dazubuchen.
         </p>
       </div>
-    </section>
+    </div>
   )}
   {gallery.length > 0 && (
     <ProductGallery images={gallery} title={pageTitle} />

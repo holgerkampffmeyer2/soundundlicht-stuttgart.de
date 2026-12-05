@@ -60,6 +60,7 @@ Build output: `dist/` (static HTML + sitemap), `dist/marketplace.json` (JSON-Pro
 ### Immer
 - Domain: `soundundlicht-stuttgart.de`
 - Preise als `"ab XX€"`-Text, nie fester Betrag
+- Jede `<section>` braucht eine `h1`–`h6`-Überschrift; ohne Überschrift `<div>` verwenden (abgesichert durch `src/lib/sectionHeadings.test.ts`)
 - Nach `build:full` für Deploy `indexnow-submit` ausführen
 - **Ich-Perspektive** im gesamten User-Facing-Text (Einzelunternehmer, persönlich). Nur `impressum.astro` bleibt "Wir" (juristischer Text)
 
