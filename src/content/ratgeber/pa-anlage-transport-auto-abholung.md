@@ -39,7 +39,7 @@ faqs:
 Auf Fotos sehen Lautsprecher oft handlicher aus, als sie in Wirklichkeit sind. Hier ein paar konkrete Richtwerte aus meinem Katalog:
 
 - **JBL PartyBox 300/320:** Kompakt, mit Tragegriff bzw. Rollen/Teleskopgriff (bei der 320) – lässt sich problemlos allein tragen und passt auf jeden Rücksitz oder in den Kofferraum.
-- **LD Systems MAUI 28 G3:** Besteht pro Seite aus einem handlichen 12"-Subwoofer und zwei schlanken Säulenelementen in einer gepolsterten Transporttasche. Kein schweres Heben auf hohe Stative nötig.
+- **LD Systems MAUI 28 G3:** Besteht pro Seite aus einem handlichen 12"-Subwoofer und zwei schlanken Säulenelementen. Kein schweres Heben auf hohe Stative nötig.
 - **LD Systems ICOA 12 A (Topteil):** Rund 20 kg mit vier ergonomischen Griffen – gut allein tragbar.
 - **LD Systems ICOA SUB 15 A (15"-Subwoofer):** Rund 32,5 kg aus 18-mm-Schichtholz mit vier gummierten Alu-Griffen – **zu zweit völlig entspannt zu verladen, allein aber unhandlich**.
 
