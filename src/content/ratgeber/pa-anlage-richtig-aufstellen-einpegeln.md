@@ -67,11 +67,11 @@ Pfeifende Rückkopplungen (Feedback) entstehen, wenn das Mikrofon den Ton aus de
 
 ## 5. Kurz-Checkliste für deinen Soundcheck vor der Party
 
-- [ ] **Stative & Sicherheit:** Stehen alle Stative breitbeinig, fest angezogen und nicht mitten in Laufwegen? Kabel sauber am Rand verlegt oder abgeklebt?
-- [ ] **Höhe geprüft:** Strahlen die Topteile über die Köpfe der Gäste hinweg?
-- [ ] **DSP-Preset kontrolliert:** Bei Kombination mit Subwoofer steht das Topteil auf **Satellit / Sub-Modus** (damit es keine tiefen Bässe doppelt spielt).
-- [ ] **Clip-LEDs im Blick:** Bei maximaler Partylautstärke blinkt die Limiter-Anzeige höchstens kurz bei Bass-Spitzen, leuchtet aber nicht dauerhaft rot.
-- [ ] **Mikrofon-Test gemacht:** Einmal aus der normalen Sprechposition im Raum besprochen – ohne Pfeifen und gut verständlich.
+- [ ] Stative & Sicherheit: Stehen alle Stative breitbeinig, fest angezogen und nicht mitten in Laufwegen? Kabel sauber am Rand verlegt oder abgeklebt?
+- [ ] Höhe geprüft: Strahlen die Topteile über die Köpfe der Gäste hinweg?
+- [ ] DSP-Preset kontrolliert: Bei Kombination mit Subwoofer steht das Topteil auf Satellit / Sub-Modus (damit es keine tiefen Bässe doppelt spielt).
+- [ ] Clip-LEDs im Blick: Bei maximaler Partylautstärke blinkt die Limiter-Anzeige höchstens kurz bei Bass-Spitzen, leuchtet aber nicht dauerhaft rot.
+- [ ] Mikrofon-Test gemacht: Einmal aus der normalen Sprechposition im Raum besprochen – ohne Pfeifen und gut verständlich.
 
 ## Persönliche Einweisung bei jeder Abholung in Leinfelden-Echterdingen
 
