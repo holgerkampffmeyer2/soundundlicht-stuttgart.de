@@ -49,6 +49,7 @@ draft: false                   # true = nicht gebaut und nicht gelistet
 - **GEMA/Lizenzen** bei öffentlichen Feiern ehrlich erwähnen, ohne Rechtsberatung.
 - **Markenaussagen** nur, wenn sie in den Produktdaten belegt sind (z. B. Nierencharakteristik nur bei den Wireless Mics).
 - **Anker** entstehen aus den H2-Texten. Das Inhaltsverzeichnis wird zur Build-Zeit aus denselben Headings erzeugt – H2-Texte nach Veröffentlichung nicht mehr umbenennen, sonst brechen Deeplinks.
+- **Kachel-Layout:** Jede H2-Sektion wird rein per CSS (`src/styles/article.css`) als Karte mit Akzentbalken gerendert. Autor:innen schreiben normales Markdown; für eine neue Kachel genügt eine weitere `##`-Überschrift.
 
 Markdown unterstützt GFM: Task-Listen (`- [ ]`), Tabellen und Blockquotes. Die Checkliste im Karaoke-Artikel nutzt Task-Listen.
 
