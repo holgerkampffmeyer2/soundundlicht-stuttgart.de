@@ -22,6 +22,7 @@ function collectSourceFiles() {
   }
   walk(path.join(ROOT_DIR, 'src/pages'));
   walk(path.join(ROOT_DIR, 'src/content/products'));
+  walk(path.join(ROOT_DIR, 'src/content/ratgeber'));
   for (const file of ['src/data/cities.json', 'src/data/faqs.json']) files.add(file);
   return [...files];
 }
@@ -84,6 +85,11 @@ function resolveSourceFiles(pagePath) {
   const trim = pagePath.replace(/^\/|\/$/g, '');
   if (!trim) return ['src/pages/index.astro'];
   if (trim === 'vermietung') return ['src/pages/vermietung.astro', 'src/data/faqs.json'];
+  if (trim === 'ratgeber') return ['src/pages/ratgeber.astro'];
+  if (trim.startsWith('ratgeber/')) {
+    const slug = trim.slice('ratgeber/'.length);
+    return [`src/content/ratgeber/${slug}.md`, 'src/pages/ratgeber/[slug].astro'];
+  }
   if (trim === 'thankyou') return ['src/pages/thankyou.astro'];
   if (trim === 'impressum') return ['src/pages/impressum.astro'];
   if (trim.startsWith('vermietung/')) {

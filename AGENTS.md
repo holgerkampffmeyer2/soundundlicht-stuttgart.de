@@ -19,6 +19,7 @@ Astro 7.x SSG-Website für Veranstaltungstechnik-Verleih (PA-Anlagen, Partyboxen
 - [docs/search.md](docs/search.md) — Suche (Pagefind) im Detail
 - [docs/seo.md](docs/seo.md) — SEO-Richtlinien & JSON-LD je Seitentyp
 - [docs/wishlist.md](docs/wishlist.md) — Merkliste (Wunschliste) im Detail
+- [docs/ratgeber.md](docs/ratgeber.md) — Ratgeber-Sektion: neue Artikel anlegen, Regeln, SEO
 
 ## Build- & Test-Kommandos
 - `pnpm run dev` — Dev server

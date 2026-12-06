@@ -1,0 +1,61 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  category: string;
+  date: Date;
+  readingTime: number;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { href, title, description, category, date, readingTime, image, imageAlt = '' } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('de-DE', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(date);
+---
+
+<a
+  href={href}
+  class="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-secondary)]"
+>
+  {image && (
+    <div class="aspect-[16/9] overflow-hidden bg-[var(--color-bg)]">
+      <img
+        src={image}
+        alt={imageAlt}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+  )}
+  <div class="flex flex-1 flex-col p-6">
+    <div class="mb-3 flex flex-wrap items-center gap-3 text-xs text-[var(--color-text-muted)]">
+      <span class="rounded-full bg-[var(--color-bg)] px-3 py-1 font-semibold uppercase tracking-wider text-[var(--color-secondary)]">
+        {category}
+      </span>
+      <span class="inline-flex items-center gap-1">
+        <Icon name="clock" class="h-3.5 w-3.5" />
+        {readingTime} Min. Lesezeit
+      </span>
+    </div>
+    <h3 class="font-play text-xl font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-secondary)]">
+      {title}
+    </h3>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">{description}</p>
+    <div class="mt-4 flex items-center justify-between text-sm">
+      <time datetime={date.toISOString()}>{formattedDate}</time>
+      <span class="inline-flex items-center gap-1 font-semibold text-[var(--color-secondary)]">
+        Lesen
+        <Icon name="chevron-right" class="h-4 w-4" />
+      </span>
+    </div>
+  </div>
+</a>

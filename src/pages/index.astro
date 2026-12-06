@@ -14,6 +14,7 @@ import BieteSection from "../components/BieteSection.astro";
 import PackageCardGrid from '../components/PackageCardGrid.astro';
 import StickyMerkliste from '../components/StickyMerkliste.astro';
 import CitySteps from '../components/CitySteps.astro';
+import RatgeberTeaser from '../components/RatgeberTeaser.astro';
 
 const products = await getCollection('products');
 const rentalItems = products.map(i => i.data);
@@ -114,10 +115,8 @@ const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
   <section id="services" class="section-padding bg-[var(--color-bg)]">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16 animate-on-scroll">
-        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">
-          Meine Leistungen
-        </span>
-        <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+        <span class="section-eyebrow">Meine Leistungen</span>
+        <h2 class="section-heading font-play text-4xl md:text-5xl font-bold mt-2 mb-6 justify-center">
           Was ich dir biete
         </h2>
         <p class="text-[var(--color-text-muted)] max-w-3xl mx-auto">
@@ -139,10 +138,8 @@ const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
   <section id="pakete" class="section-padding bg-[var(--color-surface)]">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16 animate-on-scroll">
-        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">
-          Pakete
-        </span>
-        <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+        <span class="section-eyebrow">Pakete</span>
+        <h2 class="section-heading font-play text-4xl md:text-5xl font-bold mt-2 mb-6 justify-center">
           Meine Komplettpakete
         </h2>
         <p class="text-[var(--color-text-muted)] max-w-3xl mx-auto">
@@ -171,10 +168,8 @@ const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
       <!-- Linke Spalte: Musik vom Handy -->
       <div class="animate-on-scroll">
-        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">
-          Plug &amp; Play
-        </span>
-        <h2 class="font-play text-3xl md:text-4xl font-bold mt-4 mb-4">
+        <span class="section-eyebrow">Plug &amp; Play</span>
+        <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4">
           Musik vom Handy? Kein Problem.
         </h2>
         <p class="text-[var(--color-text-muted)] text-lg mb-6">
@@ -201,10 +196,8 @@ const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
 
       <!-- Rechte Spalte: Für Einsteiger -->
       <div class="animate-on-scroll">
-        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">
-          Das erste Mal Technik mieten?
-        </span>
-        <h2 class="font-play text-3xl md:text-4xl font-bold mt-4 mb-4">
+        <span class="section-eyebrow">Das erste Mal Technik mieten?</span>
+        <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4">
           So einfach geht's.
         </h2>
         <p class="text-[var(--color-text-muted)] text-lg mb-6">
@@ -244,10 +237,8 @@ const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
   <section class="section-padding bg-[var(--color-bg)]">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-12 animate-on-scroll">
-        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">
-          Einzelgeräte
-        </span>
-        <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+        <span class="section-eyebrow">Einzelgeräte</span>
+        <h2 class="section-heading font-play text-4xl md:text-5xl font-bold mt-2 mb-6 justify-center">
           Auch einzeln mietbar
         </h2>
         <p class="text-[var(--color-text-muted)] max-w-3xl mx-auto">
@@ -345,16 +336,17 @@ const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
   <!-- City Grid Section -->
   <CityGrid />
 
+  <!-- Ratgeber Section -->
+  <RatgeberTeaser />
+
   <!-- FAQ Section -->
   <FAQSection faqs={indexFaqs} id="faq" />
 
   <!-- DJ Section -->
   <section class="section-padding bg-[var(--color-bg)]">
     <div class="max-w-4xl mx-auto text-center animate-on-scroll">
-      <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">
-        DJ Buchen
-      </span>
-      <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+      <span class="section-eyebrow">DJ Buchen</span>
+      <h2 class="section-heading font-play text-4xl md:text-5xl font-bold mt-2 mb-6 justify-center">
         Du brauchst einen DJ?
       </h2>
       <p class="text-[var(--color-text-muted)] text-lg mb-8 max-w-3xl mx-auto">

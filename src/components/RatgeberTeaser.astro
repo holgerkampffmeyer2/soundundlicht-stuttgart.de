@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import RatgeberCard from './ratgeber/RatgeberCard.astro';
+import Icon from './Icon.astro';
+import { readingTime } from '../lib/readingTime';
+
+const entries = (await getCollection('ratgeber', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+---
+
+{entries.length > 0 && (
+  <section id="ratgeber" class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Ratgeber</span>
+        <h2 class="font-play text-3xl md:text-4xl font-bold mt-4">Tipps für deine Party</h2>
+        <p class="text-[var(--color-text-muted)] mt-4 max-w-2xl mx-auto">
+          Technik, Ton und Planung verständlich erklärt – damit deine Feier vom ersten Ton an sitzt.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {entries.map((entry) => (
+          <RatgeberCard
+            href={`/ratgeber/${entry.id}`}
+            title={entry.data.headline}
+            description={entry.data.description}
+            category={entry.data.category}
+            date={entry.data.pubDate}
+            readingTime={readingTime(entry.body ?? '')}
+            image={entry.data.image}
+            imageAlt={entry.data.imageAlt}
+          />
+        ))}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a href="/ratgeber" class="inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)] transition-colors">
+          Alle Ratgeber ansehen
+          <Icon name="chevron-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+)}

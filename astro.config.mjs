@@ -37,6 +37,12 @@ export default defineConfig({
       } else if (path.startsWith('/vermietung/') || path === '/vermietung') {
         priority = 0.8;
         changefreq = 'weekly';
+      } else if (path === '/ratgeber') {
+        priority = 0.7;
+        changefreq = 'weekly';
+      } else if (path.startsWith('/ratgeber/')) {
+        priority = 0.7;
+        changefreq = 'monthly';
       } else if (path.match(/^\/[a-zäöüß-]+(\/)?$/)) {
         priority = 0.6;
         changefreq = 'monthly';

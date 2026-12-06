@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+
+interface Props {
+  slugs: string[];
+}
+
+const { slugs } = Astro.props;
+const products = slugs.length > 0 ? await getCollection('products') : [];
+
+const items = slugs
+  .map((slug) => products.find((product) => product.data.slug === slug))
+  .filter((product): product is NonNullable<typeof product> => Boolean(product?.data.detailPage));
+---
+
+{items.length > 0 && (
+  <section class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Passende Technik</span>
+        <h2 class="font-play text-3xl md:text-4xl font-bold mt-4">Miettechnik für deine Veranstaltung</h2>
+        <p class="text-[var(--color-text-muted)] mt-4 max-w-2xl mx-auto">
+          Diese Geräte und Pakete passen zu diesem Ratgeber. Alle Preise sind Tagespreise und verstehen sich als Mindestpreis.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {items.map((product) => (
+          <a
+            href={product.data.detailPage}
+            class="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-secondary)]"
+          >
+            <div class="aspect-[16/9] overflow-hidden bg-[var(--color-surface)]">
+              <img
+                src={product.data.image}
+                alt={product.data.title}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-play text-lg font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                {product.data.title}
+              </h3>
+              <p class="mt-2 flex-1 text-sm text-[var(--color-text-muted)]">{product.data.description}</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="price-badge">{product.data.price}</span>
+                <span class="inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-secondary)]">
+                  Details
+                  <Icon name="chevron-right" class="h-4 w-4" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a href="/vermietung/pakete" class="btn-secondary inline-flex items-center gap-2">
+          Alle Pakete ansehen
+          <Icon name="chevron-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+)}

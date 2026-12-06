@@ -11,7 +11,10 @@ const { price, deposit } = Astro.props;
 
 <section class="section-padding bg-[var(--color-bg)]" aria-labelledby="pricing-heading">
   <div class="max-w-4xl mx-auto px-4">
-    <h2 id="pricing-heading" class="sr-only">Preis und Kaution</h2>
+    <div class="text-center mb-10">
+      <span class="section-eyebrow">Preis</span>
+      <h2 id="pricing-heading" class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4 justify-center">Preis &amp; Kaution</h2>
+    </div>
     <div class="pricing-card">
       <div class="price-section">
         <span class="price-label">Mietpreis</span>

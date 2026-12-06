@@ -1,0 +1,138 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Footer from '../Footer.astro';
+import FAQSection from '../FAQSection.astro';
+import RatgeberTOC from './RatgeberTOC.astro';
+import RatgeberProductCTA from './RatgeberProductCTA.astro';
+import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '../../data/jsonLd';
+import { readingTime } from '../../lib/readingTime';
+import '../../styles/article.css';
+
+interface Props {
+  entry: CollectionEntry<'ratgeber'>;
+}
+
+const { entry } = Astro.props;
+const { data, body } = entry;
+
+const { Content, headings } = await render(entry);
+
+const slug = entry.id;
+const url = `/ratgeber/${slug}`;
+const minutes = readingTime(body ?? '');
+
+const formattedDate = new Intl.DateTimeFormat('de-DE', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(data.pubDate);
+
+const breadcrumbSegments = [
+  { label: 'Startseite', href: '/' },
+  { label: 'Ratgeber', href: '/ratgeber' },
+  { label: data.headline },
+];
+
+const jsonLd = [
+  articleJsonLd({
+    title: data.title,
+    headline: data.headline,
+    description: data.description,
+    image: data.image,
+    url,
+    datePublished: data.pubDate,
+    dateModified: data.updatedDate,
+    section: data.category,
+  }),
+  breadcrumbJsonLd(breadcrumbSegments),
+  ...(data.faqs.length > 0 ? [faqPageJsonLd(data.faqs)] : []),
+];
+---
+
+<Layout
+  title={data.title}
+  description={data.description}
+  image={data.image}
+  preloadImage={data.image}
+  pagefindType="ratgeber"
+  pagefindMeta={{ label: data.headline, category: data.category }}
+  jsonLd={jsonLd}
+>
+  <Navbar currentPage={Astro.url.pathname} />
+  <Breadcrumb segments={breadcrumbSegments} />
+
+  <!-- Hero -->
+  <section class="relative flex min-h-[52vh] items-center overflow-hidden">
+    <img
+      src={data.image}
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero-overlay-accent"></div>
+    <div class="relative z-10 w-full px-4 py-24">
+      <div class="mx-auto max-w-5xl">
+        <span class="text-lg uppercase tracking-widest text-[var(--color-secondary)]">
+          Ratgeber · {data.category}
+        </span>
+        <h1 class="gradient-text mt-4 mb-5 font-play text-4xl font-bold md:text-5xl">{data.headline}</h1>
+        <p class="mb-6 max-w-3xl text-lg text-[var(--color-text)] md:text-xl">{data.lead}</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--color-text-muted)]">
+          <span>Von Holger Kampffmeyer</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={data.pubDate.toISOString()}>{formattedDate}</time>
+          <span aria-hidden="true">·</span>
+          <span>{minutes} Min. Lesezeit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artikel -->
+  <div class="section-padding bg-[var(--color-bg)]">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
+      <article class="min-w-0">
+        <div class="mb-8 lg:hidden">
+          <RatgeberTOC headings={headings} variant="mobile" />
+        </div>
+        <div class="article-prose">
+          <Content />
+        </div>
+      </article>
+
+      <aside class="hidden lg:block">
+        <RatgeberTOC headings={headings} variant="desktop" />
+      </aside>
+    </div>
+  </div>
+
+  <!-- Autor -->
+  <section class="bg-[var(--color-surface)] py-12">
+    <div class="mx-auto flex max-w-4xl flex-col gap-4 px-4 sm:flex-row sm:items-center">
+      <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-bg)] font-play text-2xl font-bold text-[var(--color-secondary)]">
+        HK
+      </div>
+      <div>
+        <span class="section-eyebrow">Über mich</span>
+        <h2 class="section-heading font-play text-xl font-bold">Wer schreibt hier?</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Ich bin Holger Kampffmeyer, vermiete Party- und Veranstaltungstechnik in Leinfelden-Echterdingen und
+          schreibe hier auf, was bei Feiern im Großraum Stuttgart wirklich funktioniert – aus eigener Erfahrung
+          mit Aufbau, Ton und Licht.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <RatgeberProductCTA slugs={data.relatedProducts} />
+
+  {data.faqs.length > 0 && <FAQSection faqs={data.faqs} heading="Häufige Fragen zu diesem Ratgeber" />}
+
+  <Footer />
+</Layout>

@@ -45,6 +45,9 @@ src/
 │   │   ├── mikrofon-mischpult.astro
 │   │   └── led-scheinwerfer.astro
 │   └── [city].astro       # City Pages (21 Städte, dynamisch aus cities.json)
+│   ├── ratgeber.astro     # Ratgeber-Hub
+│   └── ratgeber/          # Ratgeber-Artikel, dynamisch aus der Collection
+│       └── [slug].astro
 ├── styles/
 │   ├── global.css
 │   ├── theme-vars.css    # Alt-Theme-Variablen (?theme=)
@@ -54,6 +57,7 @@ src/
 │   └── scroll-animations.ts
 ├── content/
 │   └── products/         # 28 Produkt-YAMLs
+│   └── ratgeber/         # Ratgeber-Artikel (Markdown, Dateiname = Slug)
 ├── lib/                  # Hilfsfunktionen
 │   ├── cartData.ts       # Cart-Daten (readRawCart, buildProductMap, formatCartItems, getCartData)
 │   ├── cartData.test.ts  # Unit-Tests
@@ -104,6 +108,8 @@ docs/
 | `/vermietung/nebelmaschinen/` | Nebelmaschinen (AF-150 & Uking 1200W) |
 | `/vermietung/partylicht-moving-head/` | Partylicht Moving Head |
 | 21 City Pages: `/stuttgart/`, `/esslingen/`, ... `/göppingen/` | City Pages |
+| `/ratgeber/` | Ratgeber-Hub (Markdown-Collection) |
+| `/ratgeber/<slug>/` | Ratgeber-Artikel, Detail siehe [ratgeber.md](ratgeber.md) |
 | Anker-gebündelte Geräte (z. B. `/vermietung/led-scheinwerfer#led-par-lichter`, `/vermietung/nebelmaschinen#af-150`) | Als Abschnitt auf Kategorieseite, kein eigener Link |
 
 > Hinweis: `/vermietung/ld-icoa-buehnen-paket/` leitet auf `/vermietung/ld-icoa-party-paket/` weiter. Die ICOA-Paketseiten sind per Breadcrumb unter `/vermietung/ld-systems-icoa-series/` eingeordnet.
