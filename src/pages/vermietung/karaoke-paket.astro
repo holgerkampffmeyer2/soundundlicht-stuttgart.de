@@ -135,16 +135,16 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
   <section class="section-padding bg-[var(--color-surface)]">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center mb-12">
-        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Highlights</span>
-        <h2 class="font-play text-3xl md:text-4xl font-bold mt-4">Die Besonderheiten des Karaoke-Pakets</h2>
+        <span class="section-eyebrow">Highlights</span>
+        <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4 justify-center">Die Besonderheiten des Karaoke-Pakets</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {packageFeatures.map((feature) => (
-          <div class="bg-[var(--color-bg)] p-6 rounded-xl border border-[var(--color-border)] hover:border-[var(--color-secondary)] transition-all duration-300">
-            <div class="flex items-start gap-3">
-              <span class="text-[var(--color-secondary)] text-2xl">✓</span>
-              <p class="text-[var(--color-text)]">{feature}</p>
+          <div class="feature-card">
+            <div class="feature-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
             </div>
+            <p class="feature-card-text">{feature}</p>
           </div>
         ))}
       </div>
@@ -155,8 +155,8 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
   <section class="section-padding bg-[var(--color-bg)]">
     <div class="max-w-4xl mx-auto px-4">
       <div class="text-center mb-8">
-        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Video</span>
-        <h2 class="font-play text-3xl font-bold mt-2">Sound-Check</h2>
+        <span class="section-eyebrow">Video</span>
+        <h2 class="section-heading font-play text-3xl font-bold mt-2 mb-4 justify-center">Sound-Check</h2>
         <p class="text-[var(--color-text-muted)] mt-2">Eindruck der JBL Partyboxen 300 und 320 in Aktion</p>
       </div>
        <div class="aspect-video rounded-xl overflow-hidden bg-[var(--color-bg)]">
@@ -178,14 +178,14 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
   <PackageContents title="Enthalten im Karaoke-Paket" items={packageItems} />
 
   <!-- Technischer Hinweis: Yamaha MG6 + JBL Wireless Mics -->
-  <section class="section-padding bg-[var(--color-bg)]">
+  <section class="section-padding bg-[var(--color-bg)]" aria-labelledby="tech-hint-heading">
     <div class="max-w-4xl mx-auto px-4">
-      <div class="bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/30 rounded-xl p-6 md:p-8">
-        <h3 class="font-bold text-[var(--color-accent)] mb-3 flex items-center gap-2">
+      <div class="info-box">
+        <h3 id="tech-hint-heading" class="info-box-title">
           <Icon name="info" class="w-5 h-5 shrink-0" />
           Technischer Hinweis: Yamaha MG6 + JBL Wireless Mics
         </h3>
-        <p class="text-[var(--color-text-muted)] leading-relaxed">
+        <p class="info-box-text">
           Der Empfänger der <strong>JBL PartyBox Wireless Mics</strong> nutzt einen <strong>6,3-mm-Klinkenstecker</strong> (Dongle) und hat einen eigenen Akku. 
           Am <strong>Yamaha MG6</strong> lässt sich das Signal problemlos einbinden – achte bei der Einweisung kurz auf <strong>Gain/Pad und Pegelstruktur</strong>, 
           damit das Funksignal sauber und rückkopplungsarm anliegt, besonders wenn mehrere Quellen (Zuspieler + Gesang) zusammenlaufen.
