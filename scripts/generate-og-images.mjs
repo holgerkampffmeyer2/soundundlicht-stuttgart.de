@@ -119,6 +119,14 @@ async function main() {
   const warnings = [];
   const referencedGenerated = new Set();
 
+  // Pre-scan existing generated JPEGs to avoid re-converting
+  const existingGenerated = new Set();
+  if (fs.existsSync(ogDir)) {
+    for (const entry of await fsp.readdir(ogDir)) {
+      if (GENERATED_NAME.test(entry)) existingGenerated.add(entry);
+    }
+  }
+
   for (const file of htmlFiles) {
     const html = await fsp.readFile(file, 'utf8');
     for (const url of extractOgImageUrls(html)) {
@@ -147,8 +155,17 @@ async function main() {
 
       const relativeSource = path.relative(root, source).split(path.sep).join('/');
       const name = ogFileName(relativeSource);
+      const targetPath = path.join(ogDir, name);
+      
+      // Skip if already generated (idempotent)
+      if (existingGenerated.has(name) && fs.existsSync(targetPath)) {
+        replacements.set(url, new URL(`/og/${name}`, url).href);
+        referencedGenerated.add(name);
+        continue;
+      }
+      
       replacements.set(url, new URL(`/og/${name}`, url).href);
-      jobs.push({ source, target: path.join(ogDir, name), name });
+      jobs.push({ source, target: targetPath, name });
     }
   }
 

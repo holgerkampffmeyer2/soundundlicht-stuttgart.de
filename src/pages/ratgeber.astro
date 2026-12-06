@@ -13,6 +13,11 @@ const entries = (await getCollection('ratgeber', ({ data }) => !data.draft)).sor
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
 
+// Eindeutige Kategorien sortieren: "Planung" zuerst, dann alphabetisch
+const categories = ['Alle', ...Array.from(new Set(entries.map(e => e.data.category))).sort((a, b) => 
+  a === 'Planung' ? -1 : b === 'Planung' ? 1 : a.localeCompare(b, 'de')
+)];
+
 const pageTitle = 'Ratgeber: Partytechnik & Veranstaltungstipps';
 const description =
   'Praxis-Tipps rund um Ton, Licht und Partytechnik: Ich erkläre, was du für Karaoke, Feiern und Veranstaltungen wirklich brauchst – und welche Fehler du vermeidest.';
@@ -70,23 +75,51 @@ const jsonLd = [
 
   <section class="section-padding bg-[var(--color-surface)]">
     <div class="mx-auto max-w-6xl px-4">
-      <h2 class="mb-10 text-center font-play text-3xl font-bold md:text-4xl">Alle Artikel</h2>
+      <h2 class="mb-6 text-center font-play text-3xl font-bold md:text-4xl">Alle Artikel</h2>
+
+      <!-- Kategorie-Filter -->
+      <div class="mb-8 flex flex-wrap justify-center gap-2" id="category-filter" role="tablist" aria-label="Artikel nach Kategorie filtern">
+        {categories.map((cat, i) => (
+          <button
+            role="tab"
+            aria-selected={i === 0}
+            aria-controls={`panel-${cat}`}
+            id={`tab-${cat}`}
+            data-category={cat}
+            class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200
+              {i === 0
+                ? 'bg-[var(--color-secondary)] text-white shadow-md'
+                : 'bg-[var(--color-bg)] text-[var(--color-text)] hover:bg-[var(--color-border)]'}"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
 
       {entries.length === 0 ? (
         <p class="text-center text-[var(--color-text-muted)]">Der erste Artikel erscheint in Kürze.</p>
       ) : (
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" id="articles-grid">
           {entries.map((entry) => (
-            <RatgeberCard
-              href={`/ratgeber/${entry.id}`}
-              title={entry.data.headline}
-              description={entry.data.description}
-              category={entry.data.category}
-              date={entry.data.pubDate}
-              readingTime={readingTime(entry.body ?? '')}
-              image={entry.data.image}
-              imageAlt={entry.data.imageAlt}
-            />
+            <article
+              data-category={entry.data.category}
+              role="tabpanel"
+              id={`panel-${entry.data.category}`}
+              aria-labelledby={`tab-${entry.data.category}`}
+              hidden={false}
+              class="ratgeber-article"
+            >
+              <RatgeberCard
+                href={`/ratgeber/${entry.id}`}
+                title={entry.data.headline}
+                description={entry.data.description}
+                category={entry.data.category}
+                date={entry.data.pubDate}
+                readingTime={readingTime(entry.body ?? '')}
+                image={entry.data.image}
+                imageAlt={entry.data.imageAlt}
+              />
+            </article>
           ))}
         </div>
       )}
@@ -110,3 +143,66 @@ const jsonLd = [
 
   <Footer />
 </Layout>
+
+<script>
+  // Client-seitiger Kategorie-Filter
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#category-filter button[role="tab"]'));
+  const articles = Array.from(document.querySelectorAll<HTMLElement>('#articles-grid .ratgeber-article'));
+  const categories = tabs.map(t => t.dataset.category ?? '').filter(Boolean);
+
+  function showCategory(category: string) {
+    tabs.forEach(tab => {
+      const isActive = tab.dataset.category === category;
+      tab.setAttribute('aria-selected', String(isActive));
+      tab.classList.toggle('bg-[var(--color-secondary)]', isActive);
+      tab.classList.toggle('text-white', isActive);
+      tab.classList.toggle('shadow-md', isActive);
+      tab.classList.toggle('bg-[var(--color-bg)]', !isActive);
+      tab.classList.toggle('text-[var(--color-text)]', !isActive);
+      tab.classList.toggle('hover:bg-[var(--color-border)]', !isActive);
+    });
+
+    articles.forEach(article => {
+      const match = category === 'Alle' || article.dataset.category === category;
+      article.hidden = !match;
+      if (match) {
+        article.style.animation = 'fadeIn 0.3s ease-out';
+      }
+    });
+
+    // URL-Hash aktualisieren (ohne Reload)
+    history.replaceState(null, '', category === 'Alle' ? '/ratgeber' : `/ratgeber#${encodeURIComponent(category)}`);
+  }
+
+  // Initial aus Hash laden
+  const initialHash = decodeURIComponent(window.location.hash.slice(1));
+  if (initialHash && categories.includes(initialHash)) {
+    showCategory(initialHash);
+  } else {
+    showCategory('Alle');
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => showCategory(tab.dataset.category ?? ''));
+  });
+
+  // Tastaturnavigation
+  tabs.forEach(tab => {
+    tab.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const index = tabs.indexOf(tab);
+        const next = e.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
+        tabs[next].focus();
+        showCategory(tabs[next].dataset.category ?? '');
+      }
+    });
+  });
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
