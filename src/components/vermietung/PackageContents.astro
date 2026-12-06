@@ -1,7 +1,17 @@
 ---
+interface PackageItemVariant {
+  label: string;
+  value: string;
+  included: boolean;
+  price: number;
+  slug: string;
+  upgrade?: boolean;
+}
+
 interface PackageItem {
   name: string;
   detailPage?: string;
+  variants?: PackageItemVariant[];
 }
 
 interface Props {
@@ -34,6 +44,38 @@ const { title, items } = Astro.props;
                   </a>
                 ) : (
                   item.name
+                )}
+                {item.variants && item.variants.length > 0 && (
+                  <div class="package-variants mt-3 space-y-2" data-variant-group={item.name}>
+                    {item.variants.map((variant, vIndex) => (
+                      <label class="package-variant-label flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 cursor-pointer 
+                        {variant.included 
+                          ? 'border-[var(--color-secondary)] bg-[var(--color-secondary)]/10' 
+                          : 'border-[var(--color-border)] hover:border-[var(--color-accent)]/50'}">
+                        <input 
+                          type="radio" 
+                          name={`variant-${item.name}`}
+                          value={variant.value}
+                          checked={variant.included}
+                          class="variant-radio w-4 h-4 text-[var(--color-secondary)] border-[var(--color-border)] focus:ring-[var(--color-secondary)]"
+                          data-slug={variant.slug}
+                          data-price={variant.price}
+                          data-upgrade={variant.upgrade ? 'true' : 'false'}
+                        />
+                        <div class="flex-1 flex flex-col gap-0.5">
+                          <span class="font-medium text-[var(--color-text)]">{variant.label}</span>
+                          <span class="text-sm text-[var(--color-text-muted)]">
+                            {variant.included ? 'Im Paket enthalten' : variant.upgrade ? `Upgrade +${variant.price}€/Tag` : `${variant.price}€/Tag`}
+                          </span>
+                        </div>
+                        {variant.upgrade && (
+                          <span class="upgrade-tag bg-[var(--color-secondary)] text-white text-xs px-2 py-0.5 rounded-full font-medium">
+                            Upgrade
+                          </span>
+                        )}
+                      </label>
+                    ))}
+                  </div>
                 )}
               </td>
               <td class="package-item-arrow">
@@ -99,4 +141,124 @@ const { title, items } = Astro.props;
       font-size: 0.875rem;
     }
   }
+
+  .package-variants {
+    padding-left: 0.5rem;
+  }
+
+  .package-variant-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .variant-radio {
+    flex-shrink: 0;
+    accent-color: var(--color-secondary);
+  }
+
+  .upgrade-tag {
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
 </style>
+
+<script>
+  import { addItem, removeItem, hasItem } from '../../lib/merklisteStore';
+
+  function updateWishlistForVariant(slug: string, selected: boolean) {
+    if (selected) {
+      addItem(slug);
+    } else {
+      removeItem(slug);
+    }
+    document.dispatchEvent(new CustomEvent('toggle-merkliste'));
+  }
+
+  function updateMerklisteButtons() {
+    document.querySelectorAll<HTMLElement>('[data-action="add-to-wishlist"]').forEach(btn => {
+      const slug = btn.dataset.slug;
+      if (slug) {
+        const inList = hasItem(slug);
+        btn.setAttribute('aria-pressed', String(inList));
+        const label = btn.querySelector('.merk-label');
+        if (label) label.textContent = inList ? 'Gemerkt' : 'Merken';
+        btn.classList.toggle('btn-primary', !inList);
+        btn.classList.toggle('btn-secondary', inList);
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Initialize variant radio buttons
+    document.querySelectorAll<HTMLInputElement>('.variant-radio').forEach(radio => {
+      const slug = radio.dataset.slug;
+      const isUpgrade = radio.dataset.upgrade === 'true';
+      const price = parseInt(radio.dataset.price || '0', 10);
+      
+      // Set initial checked state based on included prop
+      if (radio.checked && slug) {
+        // Ensure base package is in wishlist
+        if (!isUpgrade && !hasItem(slug)) {
+          addItem(slug);
+        }
+      }
+
+      radio.addEventListener('change', (e) => {
+        const target = e.target as HTMLInputElement;
+        if (!target.checked) return;
+        
+        const selectedSlug = target.dataset.slug;
+        const selectedIsUpgrade = target.dataset.upgrade === 'true';
+        const selectedPrice = parseInt(target.dataset.price || '0', 10);
+        
+        // Find all radios in the same group
+        const groupName = target.name;
+        const allRadios = document.querySelectorAll<HTMLInputElement>(`input[name="${groupName}"]`);
+        
+        allRadios.forEach(r => {
+          const rSlug = r.dataset.slug;
+          const rIsUpgrade = r.dataset.upgrade === 'true';
+          
+          if (r === target) {
+            // Selected variant
+            r.parentElement?.classList.add('border-[var(--color-secondary)]', 'bg-[var(--color-secondary)]/10');
+            r.parentElement?.classList.remove('border-[var(--color-border)]', 'hover:border-[var(--color-accent)]/50');
+            if (rSlug) updateWishlistForVariant(rSlug, true);
+          } else {
+            // Deselected variant
+            r.parentElement?.classList.remove('border-[var(--color-secondary)]', 'bg-[var(--color-secondary)]/10');
+            r.parentElement?.classList.add('border-[var(--color-border)]', 'hover:border-[var(--color-accent)]/50');
+            if (rSlug) updateWishlistForVariant(rSlug, false);
+          }
+        });
+        
+        // Update merkliste buttons
+        updateMerklisteButtons();
+        
+        // Dispatch custom event for price update if needed
+        document.dispatchEvent(new CustomEvent('variant-changed', { 
+          detail: { 
+            group: groupName, 
+            slug: selectedSlug, 
+            price: selectedPrice,
+            isUpgrade: selectedIsUpgrade
+          } 
+        }));
+      });
+    });
+
+    // Initial button state
+    updateMerklisteButtons();
+  });
+
+  // Re-initialize on astro:page-load for SPA navigation
+  document.addEventListener('astro:page-load', () => {
+    updateMerklisteButtons();
+  });
+</script>

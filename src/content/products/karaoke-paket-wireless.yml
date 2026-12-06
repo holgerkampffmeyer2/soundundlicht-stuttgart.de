@@ -1,0 +1,25 @@
+slug: karaoke-paket-wireless
+title: "Karaoke-Paket Wireless"
+image: /img/vermietung/karaoke-paket-hero.webp
+description: "2 Lautsprecher, 2 Funkmikrofone, Mischpult – kabelfrei singen & tanzen."
+category: Paket
+order: 6
+price: "ab 150€ / Tag"
+priceValue: 150
+features:
+  - "2x JBL Partyboxen (240W)"
+  - "2x JBL PartyBox Wireless Mics (Funk, 6,3-mm-Klinke)"
+  - "Yamaha Mischpult MG6"
+  - "Computer-/Bluetooth-Zuspielung"
+  - "Alle Kabel inklusive"
+detailPage: "/vermietung/karaoke-paket"
+audienceTag: "Empfohlen für Karaoke"
+audienceDescription: "Für Karaoke-Abende – kabellos & bewegungsfrei"
+personRange: "10–50 Personen"
+setupTime: "~15 Min."
+spotifyReady: true
+micIncluded: true
+lightIncluded: false
+brands:
+  - JBL
+  - Yamaha

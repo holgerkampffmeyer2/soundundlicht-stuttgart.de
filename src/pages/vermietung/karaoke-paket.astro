@@ -14,6 +14,7 @@ import { serviceJsonLd, videoJsonLd, videoPublisherJsonLd, faqPageJsonLd, breadc
 
 const products = await getCollection('products');
 const product = products.find(i => i.data.slug === 'karaoke-paket')!.data;
+const wirelessMicProduct = products.find(i => i.data.slug === 'jbl-partybox-wireless-mic')!.data;
 
 const breadcrumbSegments = [
   { label: "Startseite", href: "/" },
@@ -32,9 +33,17 @@ const images = [
   "/img/vermietung/Yamaha-mischpult.webp"
 ];
 
+// Package items with variant support for microphones
 const packageItems = [
   { name: "2x JBL Partyboxen", detailPage: "/vermietung/jbl-partybox-300-320" },
-  { name: "2x Mikrofon inkl. XLR-Kabel", detailPage: "/vermietung/mikrofon-mischpult#mikrofon" },
+  { 
+    name: "2x Mikrofon (wahlweise)", 
+    detailPage: "/vermietung/mikrofon-mischpult#mikrofon",
+    variants: [
+      { label: "Kabelmikrofone (Standard)", value: "cable", included: true, price: 0, slug: "karaoke-paket" },
+      { label: "JBL PartyBox Wireless Mics (Funk)", value: "wireless", included: false, price: 20, slug: "jbl-partybox-wireless-mic", upgrade: true }
+    ]
+  },
   { name: "Yamaha MG06X Mischpult", detailPage: "/vermietung/mikrofon-mischpult#yamaha-mischpult" },
   { name: "Verbindungskabel (Computer, AUX, Strom)" }
 ];
@@ -59,7 +68,7 @@ const events = [
 
 const packageFeatures = [
   "2x JBL Partyboxen mit kraftvollem 240W Sound",
-  "2x Mikrofon für Duette und Gesangseinlagen",
+  "2x Mikrofon für Duette und Gesangseinlagen (Kabel oder Wireless)",
   "Yamaha MG06 Mischpult für professionelle Audiosteuerung",
   "Musik-Zuspielung über Bluetooth vom Smartphone",
   "Computer-Anschluss über beigelegtes Verbindungskabel",
@@ -85,7 +94,7 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
 <ProductLayout 
   product={product}
   pageTitle={pageTitle}
-  description="Miete das Karaoke-Paket für deine Party in Stuttgart und Umgebung. 2x JBL Partyboxen, 2x Mikrofone und Yamaha Mischpult für unvergessliche Karaoke-Abende. Inklusive aller Kabel."
+  description="Miete das Karaoke-Paket für deine Party in Stuttgart und Umgebung. 2x JBL Partyboxen, 2x Mikrofone (Kabel oder Wireless) und Yamaha Mischpult für unvergessliche Karaoke-Abende. Inklusive aller Kabel."
   image="/img/vermietung/karaoke-paket-hero.webp"
   preloadImage="/img/vermietung/karaoke-paket-hero.webp"
   pagefindType="produkt"
@@ -106,6 +115,10 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
             <span class="plug-badge-inline">
               <Icon name="check" class="w-3.5 h-3.5" />
               Inkl. Kabel & Einweisung
+            </span>
+            <span class="upgrade-badge-inline bg-[var(--color-secondary)]/10 border border-[var(--color-secondary)]/30 text-[var(--color-secondary)] px-3 py-1 rounded-full text-sm font-medium">
+              <Icon name="volume-up" class="w-3.5 h-3.5 inline-block mr-1" />
+              Wireless-Upgrade +20€/Tag
             </span>
             <BrandBadges brands={product.brands} />
           </div>
@@ -164,12 +177,29 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
   <!-- 3. Enthalten im Paket -->
   <PackageContents title="Enthalten im Karaoke-Paket" items={packageItems} />
 
+  <!-- Technischer Hinweis: Yamaha MG6 + JBL Wireless Mics -->
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/30 rounded-xl p-6 md:p-8">
+        <h3 class="font-bold text-[var(--color-accent)] mb-3 flex items-center gap-2">
+          <Icon name="info" class="w-5 h-5 shrink-0" />
+          Technischer Hinweis: Yamaha MG6 + JBL Wireless Mics
+        </h3>
+        <p class="text-[var(--color-text-muted)] leading-relaxed">
+          Der Empfänger der <strong>JBL PartyBox Wireless Mics</strong> nutzt einen <strong>6,3-mm-Klinkenstecker</strong> (Dongle) und hat einen eigenen Akku. 
+          Am <strong>Yamaha MG6</strong> lässt sich das Signal problemlos einbinden – achte bei der Einweisung kurz auf <strong>Gain/Pad und Pegelstruktur</strong>, 
+          damit das Funksignal sauber und rückkopplungsarm anliegt, besonders wenn mehrere Quellen (Zuspieler + Gesang) zusammenlaufen.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. Beispielanwendungen -->
   <ExampleEvents events={events} />
 
   <RelatedLinks
     items={[
-      { title: "JBL PartyBox Wireless Mic", url: "/vermietung/jbl-partybox-wireless-mic", text: "Zwei kabellose Funkmikrofone zum Dazubuchen – mit 6,3-mm-Klinke an Partybox, Mischpult oder ICOA." },
+      { title: "JBL PartyBox Wireless Mic", url: "/vermietung/jbl-partybox-wireless-mic", text: "Zwei digitale Funkmikrofone mit Popfilter für das Upgrade – Empfänger mit 6,3-mm-Klinke an Mischpult oder Partybox." },
       { title: "JBL Partybox 300/320", url: "/vermietung/jbl-partybox-300-320", text: "Die Partyboxen aus dem Karaoke-Paket im Detail – 240 W, Lightshow und Akku." },
       { title: "Mikrofon & Mischpult", url: "/vermietung/mikrofon-mischpult", text: "Kabelgebundenes Mikrofon und Yamaha-Mischpult einzeln mieten." }
     ]}
