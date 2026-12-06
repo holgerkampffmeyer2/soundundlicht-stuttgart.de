@@ -1,9 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import logo from '@assets/logo/djhulk_logo.webp';
 import Icon from './Icon.astro';
 const currentYear = new Date().getFullYear();
 const linkClass = 'text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors';
+const ratgeberEntries = (await getCollection('ratgeber', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
 const technikGroups = [
   {
     label: 'Pakete',
@@ -68,6 +72,18 @@ const technikGroups = [
           Magellanstraße 4<br>
           70771 Echterdingen
         </p>
+
+        {ratgeberEntries.length > 0 && (
+          <div class="mt-6">
+            <h3 class="font-play font-bold text-lg mb-4">Ratgeber</h3>
+            <ul class="space-y-2">
+              {ratgeberEntries.map((entry) => (
+                <li><a href={`/ratgeber/${entry.id}`} class={linkClass}>{entry.data.headline}</a></li>
+              ))}
+              <li><a href="/ratgeber" class={`${linkClass} font-semibold`}>Alle Ratgeber →</a></li>
+            </ul>
+          </div>
+        )}
 
         <div class="mt-6">
           <h3 class="font-play font-bold text-lg mb-4">Externe Links</h3>

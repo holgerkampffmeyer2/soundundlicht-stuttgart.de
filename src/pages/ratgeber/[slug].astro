@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import RatgeberArticle from '../../components/ratgeber/RatgeberArticle.astro';
+
+export const getStaticPaths = (async () => {
+  const entries = await getCollection('ratgeber', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<RatgeberArticle entry={entry} />

@@ -18,7 +18,15 @@ const vermietungEntries = [
   { href: '/vermietung#licht', label: 'Lichttechnik' },
 ];
 
+const infosEntries = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#ablauf', label: 'Ablauf' },
+  { href: '/#bewertungen', label: 'Bewertungen' },
+];
+
 const isVermietungActive = normalizedCurrentPage.startsWith('/vermietung');
+const isRatgeberActive = normalizedCurrentPage.startsWith('/ratgeber');
+const isHome = normalizedCurrentPage === '/' || normalizedCurrentPage === 'home';
 ---
 
 <nav data-pagefind-ignore class="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/90 backdrop-blur-md border-b border-[var(--color-border)]" aria-label="Main navigation">
@@ -29,21 +37,21 @@ const isVermietungActive = normalizedCurrentPage.startsWith('/vermietung');
         <Picture src={logo} formats={['avif', 'webp', 'jpeg']} alt="Sound und Licht Stuttgart Logo" width={48} height={48} loading="eager" class="h-12" />
         <span class="font-play text-xl font-bold hidden sm:block">Sound & Licht Stuttgart</span>
       </a>
-      
-      <!-- Desktop Menu -->
-      <div class="desktop-menu hidden md:flex items-center space-x-6">
-        <a href="/" class:list={["nav-link", { active: normalizedCurrentPage === '/' || normalizedCurrentPage === 'home' }]}>Home</a>
-        
+
+      <!-- Desktop Menu (ab 1024 px) -->
+      <div class="desktop-menu hidden lg:flex items-center space-x-5">
+        <a href="/" class:list={["nav-link", { active: isHome }]}>Home</a>
+
         <!-- Vermietung Dropdown -->
         <div class="relative group">
-          <a 
-            href="/vermietung" 
+          <a
+            href="/vermietung"
             class:list={["nav-link flex items-center gap-1", { active: isVermietungActive }]}
           >
             Vermietung
             <Icon name="chevron-down" class="h-4 w-4" />
           </a>
-          <div data-vermietung-dropdown class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-2">
+          <div data-vermietung-dropdown class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50 py-2">
             {vermietungEntries.map(entry => (
               <a
                 href={entry.href}
@@ -58,31 +66,53 @@ const isVermietungActive = normalizedCurrentPage.startsWith('/vermietung');
             ))}
           </div>
         </div>
-        <a href="/#services" class="nav-link">Services</a>
-        <a href="/#pakete" class="nav-link">Pakete</a>
-        <a href="/#ablauf" class="nav-link">Ablauf</a>
-        <a href="/#bewertungen" class="nav-link">Bewertungen</a>
-<a href="/#kontakt" class="nav-link">Kontakt</a>
-         <WishlistIcon class="ml-4" />
-       </div>
-      
+
+        <!-- Infos Dropdown -->
+        <div class="relative group">
+          <a
+            href="/#services"
+            data-infos-trigger
+            class="nav-link flex items-center gap-1"
+          >
+            Infos
+            <Icon name="chevron-down" class="h-4 w-4" />
+          </a>
+          <div data-infos-dropdown class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50 py-2">
+            {infosEntries.map(entry => (
+              <a
+                href={entry.href}
+                class="block px-4 py-2 text-sm text-[var(--color-text)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-bg)]"
+              >
+                {entry.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <a href="/ratgeber" class:list={["nav-link", { active: isRatgeberActive }]}>Ratgeber</a>
+        <a href="/#kontakt" class="nav-link">Kontakt</a>
+        <WishlistIcon class="ml-2" />
+      </div>
+
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-[var(--color-text)] p-2" aria-label="Toggle mobile menu">
+      <button id="mobile-menu-btn" class="lg:hidden text-[var(--color-text)] p-2" aria-label="Toggle mobile menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
     </div>
   </div>
-  
+
   <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden bg-[var(--color-surface)] border-t border-[var(--color-border)]">
+  <div id="mobile-menu" class="hidden lg:hidden bg-[var(--color-surface)] border-t border-[var(--color-border)]">
     <div class="px-4 py-4 space-y-3">
-      <a href="/" class:list={["block nav-link py-2", { active: normalizedCurrentPage === '/' || normalizedCurrentPage === 'home' }]}>Home</a>
+      <a href="/" class:list={["block nav-link py-2", { active: isHome }]}>Home</a>
+
       <div>
         <button
           type="button"
           id="mobile-vermietung-btn"
+          data-mobile-group-btn="mobile-vermietung-sub"
           class="flex w-full items-center justify-between nav-link py-2"
           aria-expanded="false"
           aria-controls="mobile-vermietung-sub"
@@ -105,10 +135,27 @@ const isVermietungActive = normalizedCurrentPage.startsWith('/vermietung');
           ))}
         </div>
       </div>
-      <a href="/#services" class="block nav-link py-2">Services</a>
-      <a href="/#pakete" class="block nav-link py-2">Pakete</a>
-      <a href="/#ablauf" class="block nav-link py-2">Ablauf</a>
-      <a href="/#bewertungen" class="block nav-link py-2">Bewertungen</a>
+
+      <div>
+        <button
+          type="button"
+          id="mobile-infos-btn"
+          data-mobile-group-btn="mobile-infos-sub"
+          class="flex w-full items-center justify-between nav-link py-2"
+          aria-expanded="false"
+          aria-controls="mobile-infos-sub"
+        >
+          <span>Infos</span>
+          <Icon name="chevron-down" class="h-4 w-4 transition-transform duration-200" />
+        </button>
+        <div id="mobile-infos-sub" class="hidden pl-4 ml-1 border-l border-[var(--color-border)] space-y-0.5">
+          {infosEntries.map(entry => (
+            <a href={entry.href} class="block nav-link py-2 text-sm">{entry.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <a href="/ratgeber" class:list={["block nav-link py-2", { active: isRatgeberActive }]}>Ratgeber</a>
       <a href="/#kontakt" class="block nav-link py-2">Kontakt</a>
       <div class="pt-2 border-t border-[var(--color-border)]">
         <WishlistIcon class="block" />
@@ -124,38 +171,42 @@ const isVermietungActive = normalizedCurrentPage.startsWith('/vermietung');
   const sectionJumpLinks = document.querySelectorAll<HTMLAnchorElement>('.section-jump-link');
   const sections = document.querySelectorAll('section[id]') as NodeListOf<HTMLElement>;
   const isVermietungHub = window.location.pathname.replace(/\/$/, '') === '/vermietung';
+  const isRatgeberPage = window.location.pathname.startsWith('/ratgeber');
   const scrollSpyLinks = isVermietungHub ? sectionJumpLinks : navLinks;
-  
+  const infosTrigger = document.querySelector<HTMLElement>('[data-infos-trigger]');
+
   menuBtn?.addEventListener('click', () => {
     mobileMenu?.classList.toggle('hidden');
   });
 
-  const vermietungBtn = document.getElementById('mobile-vermietung-btn');
-  const vermietungSub = document.getElementById('mobile-vermietung-sub');
-  vermietungBtn?.addEventListener('click', () => {
-    const isOpen = !vermietungSub?.classList.contains('hidden');
-    vermietungSub?.classList.toggle('hidden', isOpen);
-    vermietungBtn.setAttribute('aria-expanded', String(!isOpen));
-    vermietungBtn.querySelector('svg')?.classList.toggle('rotate-180', !isOpen);
+  document.querySelectorAll<HTMLButtonElement>('[data-mobile-group-btn]').forEach((btn) => {
+    const targetId = btn.dataset.mobileGroupBtn;
+    const target = targetId ? document.getElementById(targetId) : null;
+    btn.addEventListener('click', () => {
+      const isOpen = !target?.classList.contains('hidden');
+      target?.classList.toggle('hidden', isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.querySelector('svg')?.classList.toggle('rotate-180', !isOpen);
+    });
   });
-  
+
   mobileMenu?.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.add('hidden');
     });
   });
-  
+
   let ticking = false;
   function updateActiveLink() {
     const scrollPos = window.scrollY + 100;
     let currentSection: string | null = null;
-    
+
     sections.forEach(section => {
       const sectionEl = section as HTMLElement;
       const sectionTop = sectionEl.offsetTop;
       const sectionHeight = sectionEl.offsetHeight;
       const sectionId = section.getAttribute('id');
-      
+
       if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
         currentSection = sectionId;
       }
@@ -164,27 +215,38 @@ const isVermietungActive = normalizedCurrentPage.startsWith('/vermietung');
     scrollSpyLinks.forEach(link => {
       link.classList.remove('active');
       const href = link.getAttribute('href') || '';
-      
+
       if (href === '/' && currentSection === 'home') {
         link.classList.add('active');
       }
-      
+
       if (href === '/vermietung' && window.location.pathname.startsWith('/vermietung')) {
+        link.classList.add('active');
+      }
+
+      if (href === '/ratgeber' && isRatgeberPage) {
         link.classList.add('active');
       }
 
       if (href === window.location.pathname) {
         link.classList.add('active');
       }
-      
+
       const hash = href.split('#')[1];
       if (hash && currentSection === hash) {
         link.classList.add('active');
       }
     });
+
+    const infosChildActive = currentSection !== null && ['services', 'ablauf', 'bewertungen'].includes(currentSection);
+
+    if (infosTrigger) {
+      infosTrigger.classList.toggle('active', infosChildActive);
+    }
+
     ticking = false;
   }
-  
+
   window.addEventListener('scroll', () => {
     if (!ticking) {
       requestAnimationFrame(() => updateActiveLink());

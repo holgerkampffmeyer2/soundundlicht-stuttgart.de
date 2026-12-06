@@ -77,4 +77,29 @@ const cities = defineCollection({
   }),
 });
 
-export const collections = { products, faqs, cities };
+const ratgeber = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: 'src/content/ratgeber' }),
+  schema: z.object({
+    title: z.string(),
+    headline: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    category: z.enum(['Karaoke', 'Ton & Aufbau', 'Licht', 'Planung']),
+    image: z.string().default('/img/vermietung/karaoke-paket-hero.webp'),
+    imageAlt: z.string(),
+    lead: z.string(),
+    relatedProducts: z.array(z.string()).default([]),
+    faqs: z
+      .array(
+        z.object({
+          question: z.string(),
+          answer: z.string(),
+        })
+      )
+      .default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { products, faqs, cities, ratgeber };

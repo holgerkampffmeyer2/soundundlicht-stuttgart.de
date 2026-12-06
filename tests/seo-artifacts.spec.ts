@@ -19,6 +19,8 @@ const TECHNICAL_PAGES = [
   '/vermietung/partylicht',
 ];
 
+const RATGEBER_PAGES = ['/ratgeber', '/ratgeber/karaoke-party-planen'];
+
 test.describe('SEO-Build-Artefakte', () => {
   test('[REQ-SEO-01] sitemap-index und sitemap-0 enthalten nur öffentliche Seiten', async ({ request }) => {
     const indexResponse = await request.get('/sitemap-index.xml');
@@ -35,6 +37,9 @@ test.describe('SEO-Build-Artefakte', () => {
     expect(sitemapXml).toContain(`${BASE_URL}/stuttgart`);
     expect(sitemapXml).toContain(`${BASE_URL}/vermietung/ld-maui-28g3`);
     for (const path of TECHNICAL_PAGES) {
+      expect(sitemapXml).toContain(`${BASE_URL}${path}`);
+    }
+    for (const path of RATGEBER_PAGES) {
       expect(sitemapXml).toContain(`${BASE_URL}${path}`);
     }
     expect(sitemapXml).not.toContain('/impressum');
@@ -57,6 +62,9 @@ test.describe('SEO-Build-Artefakte', () => {
     for (const path of TECHNICAL_PAGES) {
       expect(urls).toContain(`${BASE_URL}${path}`);
     }
+    for (const path of RATGEBER_PAGES) {
+      expect(urls).toContain(`${BASE_URL}${path}`);
+    }
   });
 
   test('[REQ-SEO-01] rss.xml ist gültiger RSS-2.0-Feed', async ({ request }) => {
@@ -69,6 +77,9 @@ test.describe('SEO-Build-Artefakte', () => {
     expect(xml).toContain('<atom:link');
     expect(xml.match(/<item>/g)?.length).toBeGreaterThan(20);
     for (const path of TECHNICAL_PAGES) {
+      expect(xml).toContain(`${BASE_URL}${path}`);
+    }
+    for (const path of RATGEBER_PAGES) {
       expect(xml).toContain(`${BASE_URL}${path}`);
     }
     expect(xml).not.toContain('/thankyou');

@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Footer from '../components/Footer.astro';
+import RatgeberCard from '../components/ratgeber/RatgeberCard.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbJsonLd, absoluteUrl } from '../data/jsonLd';
+import { readingTime } from '../lib/readingTime';
+
+const entries = (await getCollection('ratgeber', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const pageTitle = 'Ratgeber: Partytechnik & Veranstaltungstipps';
+const description =
+  'Praxis-Tipps rund um Ton, Licht und Partytechnik: Ich erkläre, was du für Karaoke, Feiern und Veranstaltungen wirklich brauchst – und welche Fehler du vermeidest.';
+
+const breadcrumbSegments = [
+  { label: 'Startseite', href: '/' },
+  { label: 'Ratgeber' },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd(breadcrumbSegments),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    'name': pageTitle,
+    'description': description,
+    'url': absoluteUrl('/ratgeber'),
+    'inLanguage': 'de-DE',
+    'mainEntity': {
+      '@type': 'ItemList',
+      'itemListElement': entries.map((entry, index) => ({
+        '@type': 'ListItem',
+        'position': index + 1,
+        'url': absoluteUrl(`/ratgeber/${entry.id}`),
+        'name': entry.data.headline,
+      })),
+    },
+  },
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={description}
+  image="/img/vermietung/karaoke-paket-hero.webp"
+  pagefindType="ratgeber"
+  pagefindMeta={{ label: 'Ratgeber', category: 'Übersicht' }}
+  jsonLd={jsonLd}
+>
+  <Navbar currentPage={Astro.url.pathname} />
+  <Breadcrumb segments={breadcrumbSegments} />
+
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="mx-auto max-w-4xl px-4 text-center">
+      <span class="text-lg uppercase tracking-widest text-[var(--color-secondary)]">Ratgeber</span>
+      <h1 class="gradient-text mt-4 mb-6 font-play text-4xl font-bold md:text-5xl">
+        Technik-Tipps für deine Feier
+      </h1>
+      <p class="mx-auto max-w-3xl text-lg text-[var(--color-text-muted)]">
+        Karaoke, Ton und Licht selbst planen? Hier schreibe ich auf, was ich in der Praxis gelernt habe – ehrlich,
+        verständlich und ohne Fachchinesisch. Damit deine Feier nicht an einem Kabel oder einer Rückkopplung scheitert.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-[var(--color-surface)]">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="mb-10 text-center font-play text-3xl font-bold md:text-4xl">Alle Artikel</h2>
+
+      {entries.length === 0 ? (
+        <p class="text-center text-[var(--color-text-muted)]">Der erste Artikel erscheint in Kürze.</p>
+      ) : (
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {entries.map((entry) => (
+            <RatgeberCard
+              href={`/ratgeber/${entry.id}`}
+              title={entry.data.headline}
+              description={entry.data.description}
+              category={entry.data.category}
+              date={entry.data.pubDate}
+              readingTime={readingTime(entry.body ?? '')}
+              image={entry.data.image}
+              imageAlt={entry.data.imageAlt}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="mx-auto max-w-3xl px-4 text-center">
+      <h2 class="font-play text-3xl font-bold md:text-4xl">Lieber fertig mieten statt selbst basteln?</h2>
+      <p class="mt-4 mb-8 text-[var(--color-text-muted)]">
+        Du willst dir den Aufbau sparen? Ich vermiete fertige Pakete inklusive Kabel, Einweisung und Funktionstest –
+        abholbereit in Leinfelden-Echterdingen.
+      </p>
+      <a href="/vermietung/pakete" class="btn-primary inline-flex items-center gap-2">
+        Pakete ansehen
+        <Icon name="chevron-right" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

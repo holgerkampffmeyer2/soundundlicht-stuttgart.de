@@ -119,7 +119,7 @@ function generateRss() {
 
   for (const item of items) {
     const pubDate = formatRssDate(item.pubDate);
-    const category = '[Seite]';
+    const category = item.path === '/ratgeber' || item.path.startsWith('/ratgeber/') ? '[Ratgeber]' : '[Seite]';
     const link = `${site}${encodeURI(item.path)}`;
     xml += `    <item>
       <guid isPermaLink="true">${escapeXml(link)}</guid>

@@ -43,6 +43,17 @@ describe('scripts/lastmod.mjs', () => {
       expect(resolveSourceFiles('/impressum/')).toEqual(['src/pages/impressum.astro']);
     });
 
+    it('maps the ratgeber hub', () => {
+      expect(resolveSourceFiles('/ratgeber/')).toEqual(['src/pages/ratgeber.astro']);
+    });
+
+    it('maps a ratgeber article to its markdown file and template', () => {
+      expect(resolveSourceFiles('/ratgeber/karaoke-party-planen/')).toEqual([
+        'src/content/ratgeber/karaoke-party-planen.md',
+        'src/pages/ratgeber/[slug].astro',
+      ]);
+    });
+
     it('handles sitemap paths without trailing slash', () => {
       expect(resolveSourceFiles('/stuttgart')).toEqual(resolveSourceFiles('/stuttgart/'));
     });

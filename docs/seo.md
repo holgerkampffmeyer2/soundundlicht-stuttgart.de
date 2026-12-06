@@ -6,6 +6,8 @@
 - Vermietung (`/vermietung/`): `Service`, `FAQPage` (manuell)
 - City-Seite (`/<stadt>/`): `Service` mit `areaServed: { City: "<Stadt>" }` + `provider: LocalBusiness`
 - Produktseite (`/vermietung/<produkt>/`): `Service`, `FAQPage` (via `getFaqsForPage('<produkt-slug>')`) — bewusst **kein** `Product`
+- Ratgeber-Artikel (`/ratgeber/<slug>/`): `Article` (via `articleJsonLd`), `BreadcrumbList`, `FAQPage` aus den Frontmatter-FAQs — bewusst **kein** `Product`
+- Ratgeber-Hub (`/ratgeber/`): `BreadcrumbList`, `CollectionPage` mit `ItemList` der Artikel
 
 ## Open Graph & Twitter Cards
 
@@ -25,8 +27,8 @@ Generator liest die fertigen Meta-Tags und bricht ab, wenn ein Nicht-JPEG/PNG-Bi
 - **Preise**: immer `"ab XX€"` als Text, nie fester Betrag in `price`
 - **Einstiegspreise**: Landing-, Kategorie- und Teaser-Flächen sowie Pagefind-Metadaten zeigen mindestens `"ab 50€"` (`MIN_ORDER_VALUE` in `src/lib/pricing.ts`). Einzelgeräte unter 50€ behalten ihren Gerätepreis, tragen im YAML `isAddon: true` und werden sichtbar als „Zusatzgerät“ gekennzeichnet.
 - **FAQ-Helper**: `getFaqsForPage(pageId)` aus `lib/faqUtils` — filtert FAQs per `pages[]`-Array. FAQPage-JSON-LD wird manuell in jeder Seite gebaut.
-- **Slug-Convention**: City = `<stadt>.astro`, Produkt = `vermietung/<produkt-slug>.astro`
-- **Title-Pattern**: `"<Keyword> mieten in <Stadt> | Sound & Licht Stuttgart"`
+- **Slug-Convention**: City = `<stadt>.astro`, Produkt = `vermietung/<produkt-slug>.astro`, Ratgeber = `src/content/ratgeber/<slug>.md`
+- **Title-Pattern**: `"<Keyword> mieten in <Stadt> | Sound & Licht Stuttgart"`; Ratgeber-Titel kurz ohne Brand-Suffix (Brand kommt über `og:site_name`)
 - **Datenquellen**: Produktdaten aus `src/content/products/*.yml`, FAQs aus `src/data/faqs.json`
 - **Ich-Perspektive** in allem User-Facing-Text («du … bei mir»), nur `impressum.astro` bleibt «Wir»
 

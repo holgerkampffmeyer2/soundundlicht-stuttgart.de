@@ -1,0 +1,65 @@
+---
+import Icon from '../Icon.astro';
+
+export interface TocHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: TocHeading[];
+  variant?: 'all' | 'desktop' | 'mobile';
+}
+
+const { headings, variant = 'all' } = Astro.props;
+const entries = headings.filter((heading) => heading.depth === 2);
+const showDesktop = variant !== 'mobile';
+const showMobile = variant !== 'desktop';
+---
+
+{entries.length > 0 && (
+  <nav aria-label="Inhaltsverzeichnis" class="ratgeber-toc">
+    {showDesktop && (
+      <div class="hidden lg:block sticky top-28">
+        <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-[var(--color-secondary)] mb-4">
+          <Icon name="list" class="h-4 w-4" />
+          Inhalt
+        </p>
+        <ol class="space-y-2 border-l border-[var(--color-border)] pl-4">
+          {entries.map((entry) => (
+            <li>
+              <a
+                href={`#${entry.slug}`}
+                class="block text-sm text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
+              >
+                {entry.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+
+    {showMobile && (
+      <details class="lg:hidden bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl">
+        <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between font-semibold text-[var(--color-text)]">
+          <span class="flex items-center gap-2">
+            <Icon name="list" class="h-4 w-4 text-[var(--color-secondary)]" />
+            Inhaltsverzeichnis
+          </span>
+          <Icon name="chevron-down" class="h-4 w-4" />
+        </summary>
+        <ol class="px-4 pb-4 space-y-2">
+          {entries.map((entry) => (
+            <li>
+              <a href={`#${entry.slug}`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]">
+                {entry.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
+  </nav>
+)}

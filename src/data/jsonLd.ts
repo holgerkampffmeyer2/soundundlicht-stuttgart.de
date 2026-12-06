@@ -1,5 +1,5 @@
 import googleReviews from './google-reviews.json';
-import type { ProductData, BreadcrumbSegment, JsonLdItem, FaqEntry } from '../lib/types';
+import type { ProductData, BreadcrumbSegment, JsonLdItem } from '../lib/types';
 
 export const SITE_URL = "https://soundundlicht-stuttgart.de";
 
@@ -93,26 +93,20 @@ export const siteNavigationJsonLd = {
     {
       "@type": "SiteNavigationElement",
       "position": 2,
-      "name": "Pakete",
-      "url": "https://soundundlicht-stuttgart.de/#pakete"
+      "name": "Vermietung",
+      "url": "https://soundundlicht-stuttgart.de/vermietung"
     },
     {
       "@type": "SiteNavigationElement",
       "position": 3,
-      "name": "Miettechnik",
-      "url": "https://soundundlicht-stuttgart.de/#services"
+      "name": "Ratgeber",
+      "url": "https://soundundlicht-stuttgart.de/ratgeber"
     },
     {
       "@type": "SiteNavigationElement",
       "position": 4,
-      "name": "FAQ",
-      "url": "https://soundundlicht-stuttgart.de/#faq"
-    },
-    {
-      "@type": "SiteNavigationElement",
-      "position": 5,
-      "name": "Bewertungen",
-      "url": "https://soundundlicht-stuttgart.de/#bewertungen"
+      "name": "Kontakt",
+      "url": "https://soundundlicht-stuttgart.de/#kontakt"
     }
   ]
 };
@@ -173,7 +167,7 @@ export function videoJsonLd(
   };
 }
 
-export function faqPageJsonLd(faqs: FaqEntry[]): JsonLdItem {
+export function faqPageJsonLd(faqs: { question: string; answer: string }[]): JsonLdItem {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -185,6 +179,38 @@ export function faqPageJsonLd(faqs: FaqEntry[]): JsonLdItem {
         "text": faq.answer
       }
     }))
+  };
+}
+
+export function articleJsonLd(article: {
+  title: string;
+  headline: string;
+  description: string;
+  image: string;
+  url: string;
+  datePublished: Date;
+  dateModified?: Date;
+  section: string;
+}): JsonLdItem {
+  const dateModified = article.dateModified ?? article.datePublished;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": article.headline,
+    "name": article.title,
+    "description": article.description,
+    "image": [absoluteUrl(article.image)],
+    "url": absoluteUrl(article.url),
+    "datePublished": article.datePublished.toISOString(),
+    "dateModified": dateModified.toISOString(),
+    "inLanguage": "de-DE",
+    "articleSection": article.section,
+    "author": { "@id": "https://soundundlicht-stuttgart.de/#person" },
+    "publisher": { "@id": "https://soundundlicht-stuttgart.de/#organization" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": absoluteUrl(article.url)
+    }
   };
 }
 
