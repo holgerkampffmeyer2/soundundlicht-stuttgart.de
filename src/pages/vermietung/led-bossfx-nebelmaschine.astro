@@ -84,16 +84,17 @@ const events = [
   }
 ];
 
-const serviceJsonLdData = JSON.parse(JSON.stringify(serviceJsonLd(product, images)));
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
-const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
+const serviceJsonLdData = structuredClone(serviceJsonLd(product, images));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
+const videoJsonLdData = structuredClone(videoJsonLd(
   "MzCgO9gkBzQ",
   "LED BossFX & Nebelmaschine Demo",
   "Demo der LED BossFX-2 Pro Partylichtanlage mit AF-150 Nebelmaschine in Aktion",
   "/img/vermietung/LED-BossFX2-Pro-Nebel-AI.webp",
   videoPublisherJsonLd
-)));
+)
+);
 ---
 
 <ProductLayout 

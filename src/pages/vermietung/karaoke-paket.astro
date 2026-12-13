@@ -14,7 +14,6 @@ import { serviceJsonLd, videoJsonLd, videoPublisherJsonLd, faqPageJsonLd, breadc
 
 const products = await getCollection('products');
 const product = products.find(i => i.data.slug === 'karaoke-paket')!.data;
-const wirelessMicProduct = products.find(i => i.data.slug === 'jbl-partybox-wireless-mic')!.data;
 
 const breadcrumbSegments = [
   { label: "Startseite", href: "/" },
@@ -78,17 +77,18 @@ const packageFeatures = [
   "Perfekt für Karaoke-Abende, Geburtstage und Feiern"
 ];
 
-const serviceJsonLdData = JSON.parse(JSON.stringify(serviceJsonLd(product, images)));
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
-const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
+const serviceJsonLdData = structuredClone(serviceJsonLd(product, images));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
+const videoJsonLdData = structuredClone(videoJsonLd(
   "Ivch0DqKkW0",
   "Karaoke-Paket Stuttgart Demo",
   "Demo des Karaoke-Pakets Stuttgart - JBL Partyboxen 300 und 320 in Aktion",
   "/img/vermietung/karaoke-paket-hero.webp",
   videoPublisherJsonLd,
   { uploadDate: "2024-01-20T00:00:00+00:00", duration: "PT1M30S" }
-)));
+)
+);
 ---
 
 <ProductLayout 

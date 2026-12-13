@@ -76,17 +76,18 @@ const packageFeatures = [
   "Passt in einen Kombi oder Kleinwagen mit umgeklappter Rückbank"
 ];
 
-const serviceJsonLdData = JSON.parse(JSON.stringify(serviceJsonLd(product, images)));
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
-const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
+const serviceJsonLdData = structuredClone(serviceJsonLd(product, images));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
+const videoJsonLdData = structuredClone(videoJsonLd(
   "Ivch0DqKkW0",
   "Partypaket Stuttgart Demo",
   "Demo des Partypakets Stuttgart - JBL Partyboxen, LED Licht und Nebelmaschine",
   "/img/vermietung/partypaket.webp",
   videoPublisherJsonLd,
   { uploadDate: "2024-01-20T00:00:00+00:00", duration: "PT1M30S" }
-)));
+)
+);
 ---
 
 <ProductLayout 

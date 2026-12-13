@@ -12,6 +12,7 @@ import { offerCatalogJsonLd, serviceJsonLd, faqPageJsonLd } from '../data/jsonLd
 import HeroSlider from "../components/HeroSlider.astro";
 import BieteSection from "../components/BieteSection.astro";
 import PackageCardGrid from '../components/PackageCardGrid.astro';
+import ProductCardGrid from '../components/ProductCardGrid.astro';
 import StickyMerkliste from '../components/StickyMerkliste.astro';
 import CitySteps from '../components/CitySteps.astro';
 import RatgeberTeaser from '../components/RatgeberTeaser.astro';
@@ -21,6 +22,20 @@ const rentalItems = products.map(i => i.data);
 const indexFaqs = getFaqsForPage('index');
 
 const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
+
+// Individual equipment for the "Auch einzeln mietbar" section - specific featured products
+const featuredEquipmentSlugs = [
+  'jbl-partybox-300-320',
+  'ld-maui-28g3',
+  'partylicht-moving-head',
+  'led-par-lichter',
+  'mikrofon',
+  'yamaha-mischpult',
+  'nebel-maschine',
+];
+const featuredEquipment = featuredEquipmentSlugs
+  .map(slug => rentalItems.find(i => i.slug === slug))
+  .filter(Boolean) as typeof rentalItems;
 ---
 
 <Layout
@@ -246,84 +261,7 @@ const komplettPakete = rentalItems.filter(i => i.category === 'Paket');
         </p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <a href="/vermietung#sound" class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll">
-          <div class="text-[var(--color-secondary)] mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M9 10a1 1 0 011-1h1a1 1 0 011 1v4a1 1 0 01-1 1h-1a1 1 0 01-1-1v-4z" />
-            </svg>
-          </div>
-          <h3 class="font-play text-lg font-bold group-hover:text-[var(--color-secondary)] transition-colors duration-200">JBL Partyboxen</h3>
-          <p class="text-[var(--color-text-muted)] text-sm mt-1">ab 80€ / Tag</p>
-        </a>
-
-        <a href="/vermietung#sound" class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll">
-          <div class="text-[var(--color-secondary)] mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
-            </svg>
-          </div>
-          <h3 class="font-play text-lg font-bold group-hover:text-[var(--color-secondary)] transition-colors duration-200">Säulensystem</h3>
-          <p class="text-[var(--color-text-muted)] text-sm mt-1">ab 120€ / Tag</p>
-        </a>
-
-        <a href="/vermietung#licht" class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll">
-          <div class="text-[var(--color-secondary)] mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-            </svg>
-          </div>
-          <h3 class="font-play text-lg font-bold group-hover:text-[var(--color-secondary)] transition-colors duration-200">Moving Heads</h3>
-          <p class="text-[var(--color-text-muted)] text-sm mt-1">ab 50€ / Tag</p>
-        </a>
-
-        <a href="/vermietung#licht" class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll">
-          <div class="text-[var(--color-secondary)] mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <h3 class="font-play text-lg font-bold group-hover:text-[var(--color-secondary)] transition-colors duration-200">LED Par & Party Bar</h3>
-          <p class="text-[var(--color-text-muted)] text-sm mt-1">ab 50€ / Tag</p>
-        </a>
-
-        <a href="/vermietung#sound" class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll">
-          <div class="text-[var(--color-secondary)] mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-            </svg>
-          </div>
-          <h3 class="font-play text-lg font-bold group-hover:text-[var(--color-secondary)] transition-colors duration-200">Mikrofon</h3>
-          <p class="text-[var(--color-text-muted)] text-sm mt-1">ab 50€ / Tag</p>
-        </a>
-
-        <a href="/vermietung#sound" class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll">
-          <div class="text-[var(--color-secondary)] mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-            </svg>
-          </div>
-          <h3 class="font-play text-lg font-bold group-hover:text-[var(--color-secondary)] transition-colors duration-200">Mischpult</h3>
-          <p class="text-[var(--color-text-muted)] text-sm mt-1">ab 50€ / Tag</p>
-        </a>
-
-        <a href="/vermietung/nebelmaschinen" class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll">
-          <div class="text-[var(--color-secondary)] mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
-            </svg>
-          </div>
-          <h3 class="font-play text-lg font-bold group-hover:text-[var(--color-secondary)] transition-colors duration-200">Nebelmaschine</h3>
-          <p class="text-[var(--color-text-muted)] text-sm mt-1">ab 50€ / Tag</p>
-        </a>
-
-        <div class="flex items-center justify-center animate-on-scroll">
-          <a href="/vermietung" class="text-[var(--color-secondary)] hover:text-[var(--color-text)] font-semibold transition-colors duration-200 text-center">
-            Alle Geräte ansehen →
-          </a>
-        </div>
-      </div>
+      <ProductCardGrid products={featuredEquipment} maxItems={8} />
     </div>
   </section>
 

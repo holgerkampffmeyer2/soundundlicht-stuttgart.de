@@ -75,9 +75,9 @@ const packageFeatures = [
   "Alle Kabel und Verbindungen inklusive"
 ];
 
-const serviceJsonLdData = JSON.parse(JSON.stringify(serviceJsonLd(product, images)));
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
+const serviceJsonLdData = structuredClone(serviceJsonLd(product, images));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
 ---
 
 <ProductLayout 

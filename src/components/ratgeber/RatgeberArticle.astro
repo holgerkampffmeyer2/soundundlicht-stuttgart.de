@@ -31,6 +31,14 @@ const formattedDate = new Intl.DateTimeFormat('de-DE', {
   year: 'numeric',
 }).format(data.pubDate);
 
+const formattedUpdatedDate = data.updatedDate
+  ? new Intl.DateTimeFormat('de-DE', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(data.updatedDate)
+  : null;
+
 const breadcrumbSegments = [
   { label: 'Startseite', href: '/' },
   { label: 'Ratgeber', href: '/ratgeber' },
@@ -87,6 +95,14 @@ const jsonLd = [
           <span>Von Holger Kampffmeyer</span>
           <span aria-hidden="true">·</span>
           <time datetime={data.pubDate.toISOString()}>{formattedDate}</time>
+          {formattedUpdatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <time datetime={data.updatedDate!.toISOString()} class="text-[var(--color-secondary)]">
+                Aktualisiert: {formattedUpdatedDate}
+              </time>
+            </>
+          )}
           <span aria-hidden="true">·</span>
           <span>{minutes} Min. Lesezeit</span>
         </div>

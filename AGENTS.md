@@ -11,6 +11,7 @@ Astro 7.x SSG-Website für Veranstaltungstechnik-Verleih (PA-Anlagen, Partyboxen
 - **Package-Manager:** pnpm
 - **Tests:** Vitest (Unit) + Playwright (E2E)
 - **Deploy:** GitHub Pages (static)
+- **TypeScript:** 5.9.x (stable)
 
 ## Schnellstart / Docs
 - [docs/DESIGN.md](docs/DESIGN.md) — Projektstruktur, Farbsystem, Komponenten, Animationen

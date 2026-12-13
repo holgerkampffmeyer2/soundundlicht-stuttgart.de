@@ -44,6 +44,11 @@ const einzelItems = (cityDataRaw?.einzelItems ?? [])
   .map(slug => productsBySlug[slug])
   .filter(Boolean);
 
+// Filter packages for CityPackages component
+const packages = allProducts
+  .map(p => p.data)
+  .filter(p => p.category === 'Paket');
+
 // Defaults for optional prose fields
 const seoTitle = cityData.seoTitle || cityData.title || `PA-Anlage & Partybox mieten in ${cityName} | Sound & Licht Stuttgart`;
 const metaDescription = cityData.metaDescription || cityData.description || `Partytechnik mieten in ${cityName}: PA-Anlagen, Partyboxen, Lichttechnik und Komplettpakete für deine Feier.`;
@@ -89,7 +94,7 @@ const faqPageJsonLdData = faqPageJsonLd(cityFaqs);
     details={heroDetails}
   />
 
-  <CityPackages />
+  <CityPackages packages={packages} />
   <CityIcoaPackages cityName={cityName} title={cityData.icoaTitle} intro={cityData.icoaIntro} eyebrow={cityData.icoaEyebrow} />
   {einzelItems.length > 0 && (
     <CityEinzeltechnik

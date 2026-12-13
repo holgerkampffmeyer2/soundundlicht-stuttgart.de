@@ -28,28 +28,31 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.6",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "7.4.13",
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "7.5.1",
     "astro-pagefind": "^2.0.1",
-    "sharp": "^0.35.5",
-    "tailwindcss": "^4.3.3",
-    "vite": "^8.3.4"
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.64.0",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@playwright/test": "^1.66.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "astro-eslint-parser": "^3.2.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-formatter-unix": "^9.0.1",
-    "eslint-plugin-astro": "^3.2.1",
-    "globals": "^17.13.0",
-    "jsdom": "^30.1.2",
-    "playwright": "^1.64.0",
-    "typescript": "^6.0.3",
-    "vitest": "^5.0.3"
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "jsdom": "^31.2.0",
+    "playwright": "^1.66.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.23.0"
+  "overrides": {
+    "css-what": "^8.1.0"
+  },
+  "packageManager": "pnpm@12.29.0"
 }

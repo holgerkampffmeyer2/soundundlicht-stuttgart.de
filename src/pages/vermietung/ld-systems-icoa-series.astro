@@ -109,8 +109,8 @@ const serviceJsonLdData = {
   }))
 };
 
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
 
 // Aggregierte Marken für Hero: LD Systems + Gravity (aus Paketen)
 const icoaHeroBrands = [...new Set([...(top.brands ?? []), ...(sub.brands ?? []), 'Gravity'])];

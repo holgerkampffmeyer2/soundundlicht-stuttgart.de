@@ -22,6 +22,11 @@ const pageTitle = 'Ratgeber: Partytechnik & Veranstaltungstipps';
 const description =
   'Praxis-Tipps rund um Ton, Licht und Partytechnik: Ich erkläre, was du für Karaoke, Feiern und Veranstaltungen wirklich brauchst – und welche Fehler du vermeidest.';
 
+// Dynamic og:image: use first article's image or fallback
+const ogImage = entries.length > 0 && entries[0].data.image
+  ? entries[0].data.image
+  : '/img/vermietung/karaoke-paket-hero.webp';
+
 const breadcrumbSegments = [
   { label: 'Startseite', href: '/' },
   { label: 'Ratgeber' },
@@ -52,7 +57,7 @@ const jsonLd = [
 <Layout
   title={pageTitle}
   description={description}
-  image="/img/vermietung/karaoke-paket-hero.webp"
+  image={ogImage}
   pagefindType="ratgeber"
   pagefindMeta={{ label: 'Ratgeber', category: 'Übersicht' }}
   jsonLd={jsonLd}

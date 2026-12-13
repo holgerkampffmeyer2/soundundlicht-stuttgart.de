@@ -92,16 +92,17 @@ const packageFeatures = [
   "Passt in einen Kombi oder Kleinwagen mit umgeklappter Rückbank"
 ];
 
-const serviceJsonLdData = JSON.parse(JSON.stringify(serviceJsonLd(product, images)));
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
-const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
+const serviceJsonLdData = structuredClone(serviceJsonLd(product, images));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
+const videoJsonLdData = structuredClone(videoJsonLd(
   "vE5PQ7IUdrg",
   "Veranstaltungspaket Stuttgart Sound-Check",
   "Sound-Check der LD Maui 28 G3 PA Anlage - Teil des Veranstaltungspakets Stuttgart mit professionellem Säulensystem und 2060W Peak-Leistung",
   "/img/vermietung/ldmaui3.webp",
   videoPublisherJsonLd
-)));
+)
+);
 ---
 
 <ProductLayout 

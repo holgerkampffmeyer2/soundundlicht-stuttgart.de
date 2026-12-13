@@ -203,7 +203,6 @@ const variantLabelClass = (variant: PackageItemVariant) =>
     document.querySelectorAll<HTMLInputElement>('.variant-radio').forEach(radio => {
       const slug = radio.dataset.slug;
       const isUpgrade = radio.dataset.upgrade === 'true';
-      const price = parseInt(radio.dataset.price || '0', 10);
       
       // Set initial checked state based on included prop
       if (radio.checked && slug) {
@@ -225,6 +224,30 @@ const variantLabelClass = (variant: PackageItemVariant) =>
         const groupName = target.name;
         const allRadios = document.querySelectorAll<HTMLInputElement>(`input[name="${groupName}"]`);
         
+        // Find base (non-upgrade) slug in this group
+        let baseSlug: string | null = null;
+        allRadios.forEach(r => {
+          if (r.dataset.upgrade !== 'true' && r.dataset.slug) {
+            baseSlug = r.dataset.slug;
+          }
+        });
+        
+        // Determine which variant is the base (non-upgrade) and which is upgrade
+        const baseRadio = Array.from(allRadios).find(r => r.dataset.upgrade !== 'true');
+        const upgradeRadio = Array.from(allRadios).find(r => r.dataset.upgrade === 'true');
+        
+        // Handle selection
+        if (selectedIsUpgrade) {
+          // Upgrade selected: add upgrade, ensure base stays
+          if (selectedSlug) updateWishlistForVariant(selectedSlug, true);
+          if (baseSlug) updateWishlistForVariant(baseSlug, true);
+        } else {
+          // Base selected: add base, remove upgrade
+          if (selectedSlug) updateWishlistForVariant(selectedSlug, true);
+          if (upgradeRadio?.dataset.slug) updateWishlistForVariant(upgradeRadio.dataset.slug, false);
+        }
+        
+        // Visual updates for all radios
         allRadios.forEach(r => {
           const rSlug = r.dataset.slug;
           const rIsUpgrade = r.dataset.upgrade === 'true';
@@ -233,15 +256,14 @@ const variantLabelClass = (variant: PackageItemVariant) =>
             // Selected variant
             r.parentElement?.classList.add('border-[var(--color-secondary)]', 'bg-[var(--color-secondary)]/10');
             r.parentElement?.classList.remove('border-[var(--color-border)]', 'hover:border-[var(--color-accent)]/50');
-            if (rSlug) updateWishlistForVariant(rSlug, true);
           } else {
             // Deselected variant
             r.parentElement?.classList.remove('border-[var(--color-secondary)]', 'bg-[var(--color-secondary)]/10');
             r.parentElement?.classList.add('border-[var(--color-border)]', 'hover:border-[var(--color-accent)]/50');
-            if (rSlug) updateWishlistForVariant(rSlug, false);
           }
         });
         
+            
         // Update merkliste buttons
         updateMerklisteButtons();
         

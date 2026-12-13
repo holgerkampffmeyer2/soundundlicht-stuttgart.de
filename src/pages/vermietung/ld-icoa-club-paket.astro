@@ -85,18 +85,19 @@ const packageFeatures = [
   "Persönliche Einweisung bei der Abholung"
 ];
 
-const serviceJsonLdData = JSON.parse(JSON.stringify(serviceJsonLd(product, images)));
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
+const serviceJsonLdData = structuredClone(serviceJsonLd(product, images));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
 
-const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
+const videoJsonLdData = structuredClone(videoJsonLd(
   "j5Fz4n10jyI",
   "Showcase LD Systems Icoa Bundle: 2 15Inch Subs and 2 12Inch Satellites",
   "Kurzes Produktvideo zum LD Systems ICOA System: 12-Zoll-Topteile und 15-Zoll-Subwoofer im Einsatz.",
   images[0],
   videoPublisherJsonLd,
   { uploadDate: "2026-11-17T18:56:18+00:00", duration: "PT42S" }
-)));
+)
+);
 ---
 
 <ProductLayout

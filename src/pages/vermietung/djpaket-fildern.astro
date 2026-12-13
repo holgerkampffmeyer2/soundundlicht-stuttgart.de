@@ -88,16 +88,17 @@ const packageFeatures = [
 ];
 
 
-const serviceJsonLdData = JSON.parse(JSON.stringify(serviceJsonLd(product, images)));
-const breadcrumbJsonLdData = JSON.parse(JSON.stringify(breadcrumbJsonLd(breadcrumbSegments)));
-const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
-const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
+const serviceJsonLdData = structuredClone(serviceJsonLd(product, images));
+const breadcrumbJsonLdData = structuredClone(breadcrumbJsonLd(breadcrumbSegments));
+const faqPageJsonLdData = structuredClone(faqPageJsonLd(faqs));
+const videoJsonLdData = structuredClone(videoJsonLd(
   "vE5PQ7IUdrg",
   "DJ-Paket Fildern Demo",
   "Demo des DJ-Paket Fildern - komplette Eventtechnik mit LD Maui, LED Licht und Nebelmaschine",
   "/img/vermietung/ldmaui3.webp",
   videoPublisherJsonLd
-)));
+)
+);
 ---
 
 <ProductLayout 
