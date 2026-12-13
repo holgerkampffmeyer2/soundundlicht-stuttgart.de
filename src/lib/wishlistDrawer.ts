@@ -44,7 +44,7 @@ function renderSummary(items: { slug: string }[], catalog: Record<string, Catalo
   if (!summary) return;
 
   if (items.length === 0) {
-    summary.innerHTML = '';
+    summary.replaceChildren();
     return;
   }
 
@@ -54,17 +54,27 @@ function renderSummary(items: { slug: string }[], catalog: Record<string, Catalo
   }, 0);
   const missing = missingToMinimum(total);
 
-  let html = '<div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-sm">' +
-    '<p class="flex items-center justify-between gap-2"><span>Summe:</span><strong>ab ' + formatEuro(total) + ' / Tag</strong></p>';
+  const box = document.createElement('div');
+  box.className = 'rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-sm';
 
-  if (missing > 0) {
-    html += '<p class="text-[var(--color-accent)] mt-1">Es fehlen noch ' + formatEuro(missing) + ' bis zum Mindestbestellwert von ' + formatEuro(MIN_ORDER_VALUE) + '.</p>';
-  } else {
-    html += '<p class="text-[var(--color-text-muted)] mt-1">Mindestbestellwert von ' + formatEuro(MIN_ORDER_VALUE) + ' erreicht.</p>';
-  }
+  const totalRow = document.createElement('p');
+  totalRow.className = 'flex items-center justify-between gap-2';
+  const totalLabel = document.createElement('span');
+  totalLabel.textContent = 'Summe:';
+  const totalValue = document.createElement('strong');
+  totalValue.textContent = `ab ${formatEuro(total)} / Tag`;
+  totalRow.append(totalLabel, totalValue);
 
-  html += '</div>';
-  summary.innerHTML = html;
+  const hint = document.createElement('p');
+  hint.className = missing > 0
+    ? 'text-[var(--color-accent)] mt-1'
+    : 'text-[var(--color-text-muted)] mt-1';
+  hint.textContent = missing > 0
+    ? `Es fehlen noch ${formatEuro(missing)} bis zum Mindestbestellwert von ${formatEuro(MIN_ORDER_VALUE)}.`
+    : `Mindestbestellwert von ${formatEuro(MIN_ORDER_VALUE)} erreicht.`;
+
+  box.append(totalRow, hint);
+  summary.replaceChildren(box);
 }
 
 function renderMerkliste(): void {

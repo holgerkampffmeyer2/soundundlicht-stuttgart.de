@@ -16,11 +16,46 @@ function collectAstroFiles(dir: string): string[] {
 }
 
 /** Entfernt Frontmatter, Scripts und Styles, behält aber die Zeilennummern bei. */
+function blank(text: string): string {
+  return text.replace(/[^\n]/g, '');
+}
+
+/**
+ * Leert alle Blöcke eines Tags (`<script>`/`<style>`), inklusive Inhalt.
+ * Bewusst ohne Tag-Regex, damit auch Varianten wie `</script >` sauber enden.
+ */
+function blankTagBlocks(source: string, tag: 'script' | 'style'): string {
+  const lower = source.toLowerCase();
+  const openToken = `<${tag}`;
+  const closeToken = `</${tag}`;
+  let result = '';
+  let index = 0;
+
+  for (;;) {
+    const open = lower.indexOf(openToken, index);
+    if (open === -1) break;
+
+    const openEnd = lower.indexOf('>', open);
+    if (openEnd === -1) break;
+
+    const close = lower.indexOf(closeToken, openEnd);
+    if (close === -1) {
+      // Unvollständiger Block: Rest bis Dateiende bleibt Code-Kontext.
+      return result + source.slice(index, open) + blank(source.slice(open));
+    }
+
+    const closeEnd = lower.indexOf('>', close);
+    const blockEnd = closeEnd === -1 ? source.length : closeEnd + 1;
+    result += source.slice(index, open) + blank(source.slice(open, blockEnd));
+    index = blockEnd;
+  }
+
+  return result + source.slice(index);
+}
+
 function stripNonMarkup(source: string): string {
-  return source
-    .replace(/^---[\s\S]*?\n---/, (block) => block.replace(/[^\n]/g, ''))
-    .replace(/<script[\s\S]*?<\/script>/gi, (block) => block.replace(/[^\n]/g, ''))
-    .replace(/<style[\s\S]*?<\/style>/gi, (block) => block.replace(/[^\n]/g, ''));
+  const withoutFrontmatter = source.replace(/^---[\s\S]*?\n---/, (block) => blank(block));
+  return blankTagBlocks(blankTagBlocks(withoutFrontmatter, 'script'), 'style');
 }
 
 function checkFile(file: string): string[] {
