@@ -53,3 +53,4 @@ pnpm run indexnow-submit  # an Bing, Yandex, Naver, Seznam, Yep senden
 ## Domain
 
 https://soundundlicht-stuttgart.de
+# Build trigger
