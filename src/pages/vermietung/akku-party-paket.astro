@@ -5,6 +5,7 @@ import FAQSection from '../../components/FAQSection.astro';
 import PackageContents from '../../components/vermietung/PackageContents.astro';
 import RentalPricing from '../../components/vermietung/RentalPricing.astro';
 import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
+import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
 import { getCollection } from 'astro:content';
@@ -146,6 +147,14 @@ const faqPageJsonLdData = JSON.parse(JSON.stringify(faqPageJsonLd(faqs)));
 
   <!-- 4. Beispielanwendungen -->
   <ExampleEvents events={events} />
+
+  <RelatedLinks
+    items={[
+      { title: "Ratgeber: Transport im eigenen Auto", url: "/ratgeber/pa-anlage-transport-auto-abholung", text: "Das Akku-Party-Paket passt samt Powerstation in einen Kleinwagen – Packtipps für die Abholung." },
+      { title: "Powerstation mieten", url: "/vermietung/powerstation", text: "Strom ohne Steckdose für Garten, Hütte oder Festplatz – einzeln mieten." },
+      { title: "Ratgeber: Feiern ohne Steckdose", url: "/ratgeber/akku-musikanlage-gartenparty-ohne-strom", text: "Akku-Lautsprecher oder Powerstation – was hält die ganze Nacht durch?" }
+    ]}
+  />
 
   <!-- FAQ -->
   <FAQSection faqs={faqs} />

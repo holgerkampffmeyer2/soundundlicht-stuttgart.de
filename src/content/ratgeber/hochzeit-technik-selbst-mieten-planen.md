@@ -108,6 +108,8 @@ Du möchtest eure Hochzeitstechnik unkompliziert selbst organisieren und dabei s
 
 Bei der Abholung in Leinfelden-Echterdingen (Magellanstraße 4) baue ich die Komponenten gemeinsam kurz auf, prüfe die Mikrofone und gehe alle Anschlüsse in Ruhe durch, damit am großen Tag alles reibungslos läuft.
 
+Ob das Set ins Auto der Trauzeugen passt (Kleinwagen, Kombi oder Transporter), klärt vorab der Ratgeber [Hochzeits- und Partytechnik im eigenen Auto transportieren](/ratgeber/pa-anlage-transport-auto-abholung).
+
 [LD Systems MAUI 28 G3 (ideal für Hochzeiten)](/vermietung/ld-maui-28g3)
 
 [Veranstaltungspaket (Sound, Mischpult & Licht)](/vermietung/veranstaltungspaket-stuttgart)

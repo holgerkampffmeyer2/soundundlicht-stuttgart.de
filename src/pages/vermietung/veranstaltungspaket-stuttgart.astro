@@ -5,6 +5,7 @@ import FAQSection from '../../components/FAQSection.astro';
 import PackageContents from '../../components/vermietung/PackageContents.astro';
 import RentalPricing from '../../components/vermietung/RentalPricing.astro';
 import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
+import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
 import { getCollection } from 'astro:content';
@@ -187,6 +188,14 @@ const videoJsonLdData = JSON.parse(JSON.stringify(videoJsonLd(
 
   <!-- 4. Beispielanwendungen -->
   <ExampleEvents events={events} />
+
+  <RelatedLinks
+    items={[
+      { title: "Ratgeber: Transport im eigenen Auto", url: "/ratgeber/pa-anlage-transport-auto-abholung", text: "Passt das Veranstaltungspaket in dein Auto? Fahrzeug-Übersicht für Kleinwagen, Kombi und Transporter." },
+      { title: "Partypaket mieten", url: "/vermietung/partypaket-stuttgart", text: "Die kompaktere Variante für Feiern bis etwa 50 Personen – mit Licht und Partyboxen." },
+      { title: "Alle Pakete im Überblick", url: "/vermietung/pakete", text: "Akku-, DJ-, Karaoke- und ICOA-Pakete im direkten Vergleich." }
+    ]}
+  />
 
   <!-- FAQ -->
   <FAQSection faqs={faqs} />

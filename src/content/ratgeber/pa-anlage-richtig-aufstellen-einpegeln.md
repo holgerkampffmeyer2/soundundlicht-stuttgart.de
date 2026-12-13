@@ -83,4 +83,6 @@ Du musst kein Tontechniker sein, um meine Anlagen sauber aufzubauen: Bei der Abh
 
 [LD Systems ICOA PA-Systeme (mit DSP & Cardioid-Funktion)](/vermietung/ld-systems-icoa-series)
 
+[Transport im eigenen Auto: Was passt in Kleinwagen, Kombi oder Transporter?](/ratgeber/pa-anlage-transport-auto-abholung)
+
 [Häufige Fragen zum Aufbau & Ablauf (FAQ)](/faq)

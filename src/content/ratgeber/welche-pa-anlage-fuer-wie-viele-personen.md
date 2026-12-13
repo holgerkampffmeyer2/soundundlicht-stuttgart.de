@@ -78,6 +78,8 @@ Wenn viele Menschen im Raum sind, schlucken Körper und Kleidung spürbar Schall
 | 50–120 Pers. (bassstark) | DJ-Party, Bandprobe, Geburtstag | LD ICOA Partypaket XL (2 Tops + 1 Sub) | Kombi |
 | 120–200 Pers. / Outdoor | Rave, Club-Party, Stadtteilfest | LD ICOA Club-Paket (2 Tops + 2 Subs) | Kombi oder kleiner Transporter |
 
+Welches Set in welches Auto passt – vom Kleinwagen bis zum Kombi – und wie du beim Verladen Zeit sparst, steht im Ratgeber [Musikanlage & Licht im eigenen Auto transportieren](/ratgeber/pa-anlage-transport-auto-abholung).
+
 ## 4. Checkliste für deine Anfrage (damit ich sofort das richtige Set treffe)
 
 Wenn du dir noch unsicher bist, schreib mir bei deiner Anfrage einfach diese 4 Eckdaten – dann empfehle ich dir genau die Anlage, die **weder unterdimensioniert noch unnötig teuer** ist:
