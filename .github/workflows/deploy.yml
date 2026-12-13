@@ -32,14 +32,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup pnpm
+        uses: actions/setup-pnpm@v6
+        with:
+          version: '12.29.0'
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
-
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
 
       - name: Install system dependencies (sharp)
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
@@ -63,14 +66,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: actions/setup-pnpm@v6
+        with:
+          version: '12.29.0'
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
-
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
 
       - name: Install system dependencies (sharp)
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
@@ -90,14 +96,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: actions/setup-pnpm@v6
+        with:
+          version: '12.29.0'
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
-
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
 
       - name: Install system dependencies (sharp)
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
@@ -117,14 +126,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: actions/setup-pnpm@v6
+        with:
+          version: '12.29.0'
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
-
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
 
       - name: Install system dependencies (sharp)
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
@@ -146,14 +158,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: actions/setup-pnpm@v6
+        with:
+          version: '12.29.0'
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
-
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
 
       - name: Install system dependencies (sharp)
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
