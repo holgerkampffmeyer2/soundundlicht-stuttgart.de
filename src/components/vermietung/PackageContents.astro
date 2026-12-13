@@ -20,6 +20,13 @@ interface Props {
 }
 
 const { title, items } = Astro.props;
+
+const variantLabelClass = (variant: PackageItemVariant) =>
+  `package-variant-label flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 cursor-pointer ${
+    variant.included
+      ? 'border-[var(--color-secondary)] bg-[var(--color-secondary)]/10'
+      : 'border-[var(--color-border)] hover:border-[var(--color-accent)]/50'
+  }`;
 ---
 
 <section class="section-padding bg-[var(--color-bg)]">
@@ -47,11 +54,8 @@ const { title, items } = Astro.props;
                 )}
                 {item.variants && item.variants.length > 0 && (
                   <div class="package-variants mt-3 space-y-2" data-variant-group={item.name}>
-                    {item.variants.map((variant, vIndex) => (
-                      <label class="package-variant-label flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 cursor-pointer 
-                        {variant.included 
-                          ? 'border-[var(--color-secondary)] bg-[var(--color-secondary)]/10' 
-                          : 'border-[var(--color-border)] hover:border-[var(--color-accent)]/50'}">
+                    {item.variants.map(variant => (
+                      <label class={variantLabelClass(variant)}>
                         <input 
                           type="radio" 
                           name={`variant-${item.name}`}
@@ -62,12 +66,12 @@ const { title, items } = Astro.props;
                           data-price={variant.price}
                           data-upgrade={variant.upgrade ? 'true' : 'false'}
                         />
-                        <div class="flex-1 flex flex-col gap-0.5">
+                        <span class="flex-1 flex flex-col gap-0.5">
                           <span class="font-medium text-[var(--color-text)]">{variant.label}</span>
                           <span class="text-sm text-[var(--color-text-muted)]">
                             {variant.included ? 'Im Paket enthalten' : variant.upgrade ? `Upgrade +${variant.price}€/Tag` : `${variant.price}€/Tag`}
                           </span>
-                        </div>
+                        </span>
                         {variant.upgrade && (
                           <span class="upgrade-tag bg-[var(--color-secondary)] text-white text-xs px-2 py-0.5 rounded-full font-medium">
                             Upgrade
