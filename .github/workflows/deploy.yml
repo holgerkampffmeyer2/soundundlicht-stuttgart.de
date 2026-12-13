@@ -32,20 +32,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare $(node -p "require('./package.json').packageManager") --activate
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
 
+      - name: Setup pnpm
+        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
+
+      - name: Install system dependencies (sharp)
+        run: sudo apt-get update && sudo apt-get install -y libvips-dev
+
       - name: Approve build scripts
         run: pnpm approve-builds esbuild
 
       - name: Install dependencies
-        run: pnpm install --ignore-scripts=false
+        run: pnpm install --frozen-lockfile
 
       - name: Build Astro site
         run: pnpm run build:full
@@ -60,20 +63,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare $(node -p "require('./package.json').packageManager") --activate
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
 
+      - name: Setup pnpm
+        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
+
+      - name: Install system dependencies (sharp)
+        run: sudo apt-get update && sudo apt-get install -y libvips-dev
+
       - name: Approve build scripts
         run: pnpm approve-builds esbuild
 
       - name: Install dependencies
-        run: pnpm install --ignore-scripts=false
+        run: pnpm install --frozen-lockfile
 
       - name: Run ESLint
         run: pnpm run lint
@@ -84,20 +90,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare $(node -p "require('./package.json').packageManager") --activate
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
 
+      - name: Setup pnpm
+        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
+
+      - name: Install system dependencies (sharp)
+        run: sudo apt-get update && sudo apt-get install -y libvips-dev
+
       - name: Approve build scripts
         run: pnpm approve-builds esbuild
 
       - name: Install dependencies
-        run: pnpm install --ignore-scripts=false
+        run: pnpm install --frozen-lockfile
 
       - name: Run Astro check
         run: pnpm run check
@@ -108,20 +117,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare $(node -p "require('./package.json').packageManager") --activate
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
 
+      - name: Setup pnpm
+        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
+
+      - name: Install system dependencies (sharp)
+        run: sudo apt-get update && sudo apt-get install -y libvips-dev
+
       - name: Approve build scripts
         run: pnpm approve-builds esbuild
 
       - name: Install dependencies
-        run: pnpm install --ignore-scripts=false
+        run: pnpm install --frozen-lockfile
 
       - name: Unit tests
         run: pnpm test
@@ -134,20 +146,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare $(node -p "require('./package.json').packageManager") --activate
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
 
+      - name: Setup pnpm
+        run: corepack enable && corepack prepare pnpm@12.29.0 --activate
+
+      - name: Install system dependencies (sharp)
+        run: sudo apt-get update && sudo apt-get install -y libvips-dev
+
       - name: Approve build scripts
         run: pnpm approve-builds esbuild
 
       - name: Install dependencies
-        run: pnpm install --ignore-scripts=false
+        run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
@@ -172,4 +187,4 @@ jobs:
     needs: [build, lint, check, test]
     steps:
       - uses: actions/deploy-pages@v5
-        id: deployment// trigger workflow
+        id: deployment
