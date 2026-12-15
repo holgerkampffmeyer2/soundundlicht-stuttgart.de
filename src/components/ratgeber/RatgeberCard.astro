@@ -21,41 +21,74 @@ const formattedDate = new Intl.DateTimeFormat('de-DE', {
 }).format(date);
 ---
 
-<a
-  href={href}
-  class="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-secondary)]"
->
+<a href={href} class="card-base equipment-card ratgeber-card group flex h-full flex-col">
   {image && (
-    <div class="aspect-[16/9] overflow-hidden bg-[var(--color-bg)]">
+    <div class="relative mb-4 overflow-hidden rounded-xl bg-[var(--color-surface)]">
       <img
         src={image}
         alt={imageAlt}
+        width="400"
+        height="256"
         loading="lazy"
         decoding="async"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
-    </div>
-  )}
-  <div class="flex flex-1 flex-col p-6">
-    <div class="mb-3 flex flex-wrap items-center gap-3 text-xs text-[var(--color-text-muted)]">
-      <span class="rounded-full bg-[var(--color-bg)] px-3 py-1 font-semibold uppercase tracking-wider text-[var(--color-secondary)]">
+      <span class="ratgeber-card-badge">
+        <Icon name="info" class="h-3 w-3" />
         {category}
       </span>
+    </div>
+  )}
+  <div class="flex flex-1 flex-col">
+    {!image && (
+      <span class="price-badge mb-3 self-start">{category}</span>
+    )}
+    <div class="mb-3 flex flex-wrap items-center gap-3 text-xs text-[var(--color-text-muted)]">
       <span class="inline-flex items-center gap-1">
         <Icon name="clock" class="h-3.5 w-3.5" />
         {readingTime} Min. Lesezeit
       </span>
+      <time datetime={date.toISOString()} class="inline-flex items-center gap-1">
+        {formattedDate}
+      </time>
     </div>
-    <h3 class="font-play text-xl font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-secondary)]">
+    <h3 class="text-xl font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-secondary)]">
       {title}
     </h3>
-    <p class="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">{description}</p>
-    <div class="mt-4 flex items-center justify-between text-sm">
-      <time datetime={date.toISOString()}>{formattedDate}</time>
-      <span class="inline-flex items-center gap-1 font-semibold text-[var(--color-secondary)]">
-        Lesen
-        <Icon name="chevron-right" class="h-4 w-4" />
-      </span>
-    </div>
+    <p class="mt-2 mb-4 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">{description}</p>
+    <span class="btn-secondary mt-auto inline-flex w-full items-center justify-center gap-2 text-center">
+      Lesen
+      <Icon name="chevron-right" class="h-4 w-4" />
+    </span>
   </div>
 </a>
+
+<style>
+  .ratgeber-card {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .ratgeber-card-badge {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 45%, var(--color-border));
+    color: var(--color-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+
+  .ratgeber-card-badge :global(svg) {
+    color: var(--color-secondary);
+  }
+</style>

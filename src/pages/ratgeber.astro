@@ -65,46 +65,50 @@ const jsonLd = [
   <Navbar currentPage={Astro.url.pathname} />
   <Breadcrumb segments={breadcrumbSegments} />
 
-  <section class="section-padding bg-[var(--color-bg)]">
-    <div class="mx-auto max-w-4xl px-4 text-center">
-      <span class="text-lg uppercase tracking-widest text-[var(--color-secondary)]">Ratgeber</span>
-      <h1 class="gradient-text mt-4 mb-6 font-play text-4xl font-bold md:text-5xl">
+  <section class="ratgeber-hero hero-gradient pt-40 pb-20 md:pt-48 md:pb-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="ratgeber-eyebrow">
+        <Icon name="info" />
+        {entries.length} Artikel
+      </span>
+      <h1 class="font-play text-5xl md:text-7xl mb-6 gradient-text">
         Technik-Tipps für deine Feier
       </h1>
-      <p class="mx-auto max-w-3xl text-lg text-[var(--color-text-muted)]">
-        Karaoke, Ton und Licht selbst planen? Hier schreibe ich auf, was ich in der Praxis gelernt habe – ehrlich,
-        verständlich und ohne Fachchinesisch. Damit deine Feier nicht an einem Kabel oder einer Rückkopplung scheitert.
+      <p class="ratgeber-subtitle text-xl md:text-2xl max-w-2xl mx-auto">
+        Praxiswissen rund um Ton, Licht und Partytechnik – ehrlich, verständlich und ohne Fachchinesisch.
       </p>
     </div>
   </section>
 
-  <section class="section-padding bg-[var(--color-surface)]">
+  <section class="section-padding ratgeber-listing">
     <div class="mx-auto max-w-6xl px-4">
-      <h2 class="mb-6 text-center font-play text-3xl font-bold md:text-4xl">Alle Artikel</h2>
+      <div class="mb-10 text-center">
+        <span class="section-eyebrow">Ratgeber</span>
+        <h2 class="section-heading font-play text-4xl md:text-5xl font-bold mt-2 mb-4 justify-center">Alle Artikel</h2>
+      </div>
 
       <!-- Kategorie-Filter -->
-      <div class="mb-8 flex flex-wrap justify-center gap-2" id="category-filter" role="tablist" aria-label="Artikel nach Kategorie filtern">
-        {categories.map((cat, i) => (
-          <button
-            role="tab"
-            aria-selected={i === 0}
-            aria-controls={`panel-${cat}`}
-            id={`tab-${cat}`}
-            data-category={cat}
-            class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200
-              {i === 0
-                ? 'bg-[var(--color-secondary)] text-white shadow-md'
-                : 'bg-[var(--color-bg)] text-[var(--color-text)] hover:bg-[var(--color-border)]'}"
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+      <nav class="mb-10" aria-label="Artikel nach Kategorie filtern">
+        <div class="flex flex-wrap justify-center gap-2" id="category-filter" role="tablist">
+          {categories.map((cat, i) => (
+            <button
+              role="tab"
+              aria-selected={i === 0}
+              aria-controls={`panel-${cat}`}
+              id={`tab-${cat}`}
+              data-category={cat}
+              class:list={['category-chip', i === 0 && 'is-active']}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </nav>
 
       {entries.length === 0 ? (
         <p class="text-center text-[var(--color-text-muted)]">Der erste Artikel erscheint in Kürze.</p>
       ) : (
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" id="articles-grid">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3" id="articles-grid">
           {entries.map((entry) => (
             <article
               data-category={entry.data.category}
@@ -159,12 +163,7 @@ const jsonLd = [
     tabs.forEach(tab => {
       const isActive = tab.dataset.category === category;
       tab.setAttribute('aria-selected', String(isActive));
-      tab.classList.toggle('bg-[var(--color-secondary)]', isActive);
-      tab.classList.toggle('text-white', isActive);
-      tab.classList.toggle('shadow-md', isActive);
-      tab.classList.toggle('bg-[var(--color-bg)]', !isActive);
-      tab.classList.toggle('text-[var(--color-text)]', !isActive);
-      tab.classList.toggle('hover:bg-[var(--color-border)]', !isActive);
+      tab.classList.toggle('is-active', isActive);
     });
 
     articles.forEach(article => {
@@ -206,8 +205,98 @@ const jsonLd = [
 </script>
 
 <style>
+  .ratgeber-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ratgeber-hero > div {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ratgeber-hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 20% -35% 20%;
+    height: 18rem;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-accent) 18%, transparent),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  .ratgeber-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    margin-bottom: 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .ratgeber-eyebrow :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .ratgeber-subtitle {
+    color: color-mix(in srgb, var(--color-text) 85%, var(--color-text-muted));
+  }
+
+  .ratgeber-listing {
+    background: color-mix(in srgb, var(--color-surface) 85%, var(--color-bg));
+    border-block: 1px solid var(--color-border);
+  }
+
+  .category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 35%, var(--color-border));
+    background: color-mix(in srgb, var(--color-surface) 90%, var(--color-bg));
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .category-chip:hover {
+    border-color: var(--color-secondary);
+    background: color-mix(in srgb, var(--color-secondary) 14%, var(--color-surface));
+    transform: translateY(-1px);
+  }
+
+  .category-chip.is-active {
+    border-color: var(--color-secondary);
+    background: color-mix(in srgb, var(--color-secondary) 20%, var(--color-surface));
+    color: var(--color-text);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-secondary) 25%, transparent);
+  }
+
+  .category-chip:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category-chip {
+      transition: none;
+    }
   }
 </style>
