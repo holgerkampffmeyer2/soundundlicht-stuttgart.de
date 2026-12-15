@@ -5,6 +5,7 @@ import FAQSection from '../../components/FAQSection.astro';
 import PackageContents from '../../components/vermietung/PackageContents.astro';
 import RentalPricing from '../../components/vermietung/RentalPricing.astro';
 import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
+import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
 import { getCollection } from 'astro:content';
@@ -185,6 +186,14 @@ const videoJsonLdData = structuredClone(videoJsonLd(
 
   <!-- 4. Beispielanwendungen -->
   <ExampleEvents events={events} />
+
+  <RelatedLinks
+    items={[
+      { title: "Ratgeber: DJ-Equipment mieten & anschließen", url: "/ratgeber/dj-equipment-mieten-anschliessen", text: "Signalweg, Pegel und typische DJ-Fehler – damit dein Set sauber und druckvoll klingt." },
+      { title: "LD ICOA Club-Paket", url: "/vermietung/ld-icoa-club-paket", text: "Noch mehr Schalldruck mit 2 Tops und 2 Subs für Club-Feeling und große Tanzflächen." },
+      { title: "LD Systems MAUI 28 G3", url: "/vermietung/ld-maui-28g3", text: "Die Säulen-PA aus dem DJ-Paket im Detail – kompakt, druckvoll und schnell aufgebaut." }
+    ]}
+  />
 
   <!-- FAQ -->
   <FAQSection faqs={faqs} />

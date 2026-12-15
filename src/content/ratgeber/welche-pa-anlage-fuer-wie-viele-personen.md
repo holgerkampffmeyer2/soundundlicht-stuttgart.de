@@ -80,6 +80,8 @@ Wenn viele Menschen im Raum sind, schlucken Körper und Kleidung spürbar Schall
 
 Welches Set in welches Auto passt – vom Kleinwagen bis zum Kombi – und wie du beim Verladen Zeit sparst, steht im Ratgeber [Musikanlage & Licht im eigenen Auto transportieren](/ratgeber/pa-anlage-transport-auto-abholung).
 
+Wenn du nach der Auswahl noch Hilfe beim Aufbau brauchst, schau in den Ratgeber [PA-Anlage richtig aufstellen & einpegeln](/ratgeber/pa-anlage-richtig-aufstellen-einpegeln).
+
 ## 4. Checkliste für deine Anfrage (damit ich sofort das richtige Set treffe)
 
 Wenn du dir noch unsicher bist, schreib mir bei deiner Anfrage einfach diese 4 Eckdaten – dann empfehle ich dir genau die Anlage, die **weder unterdimensioniert noch unnötig teuer** ist:

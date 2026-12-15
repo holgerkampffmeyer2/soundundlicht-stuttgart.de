@@ -110,6 +110,8 @@ Bei der Abholung in Leinfelden-Echterdingen (Magellanstraße 4) baue ich die Kom
 
 Ob das Set ins Auto der Trauzeugen passt (Kleinwagen, Kombi oder Transporter), klärt vorab der Ratgeber [Hochzeits- und Partytechnik im eigenen Auto transportieren](/ratgeber/pa-anlage-transport-auto-abholung).
 
+Wenn du bei Mikrofonen zwischen Kabel und Funk abwägst, hilft dir der Ratgeber [Kabelmikrofon vs. Funkmikrofon](/ratgeber/funkmikrofon-oder-kabelmikrofon-mieten).
+
 [LD Systems MAUI 28 G3 (ideal für Hochzeiten)](/vermietung/ld-maui-28g3)
 
 [Veranstaltungspaket (Sound, Mischpult & Licht)](/vermietung/veranstaltungspaket-stuttgart)

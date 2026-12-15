@@ -83,6 +83,8 @@ Falls du gar keinen Fernseher in der Location hast, kannst du für kleinere Rund
 
 **Lösung:** Für sitzende oder ruhige Runden reichen Kabelmikrofone völlig aus. Sobald getanzt wird oder Duette quer durch den Raum gesungen werden, lohnt sich das Upgrade auf Funkmikrofone.
 
+Mehr zur Entscheidung zwischen Kabel und Funk findest du im Ratgeber [Kabelmikrofon vs. Funkmikrofon](/ratgeber/funkmikrofon-oder-kabelmikrofon-mieten).
+
 ### Problem 5: WLAN bricht mitten im Refrain ab
 
 **Ursache:** Schlechter Empfang im Partykeller oder ein überlastetes Gäste-WLAN beim Streamen von YouTube-Videos.

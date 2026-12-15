@@ -53,6 +53,8 @@ Damit Technik und Auto unbeschadet ankommen, beachte bei der Fahrt bitte diese f
 - **Stehend oder auf den vorgesehenen Gummifüßen transportieren:** Lautsprecher und Nebelmaschinen (wenn bereits Fluid im Tank ist!) immer aufrecht transportieren, damit nichts ausläuft oder verkratzt.
 - **Trocken ein- und ausladen:** Elektronik mag keinen Regen. Bei schlechtem Wetter Deckel erst schließen, wenn alles trocken im Fahrzeug steht.
 
+Wenn du dir bei der Anlagengröße noch unsicher bist, lies vorher den Ratgeber [Welche PA-Anlage für wie viele Personen?](/ratgeber/welche-pa-anlage-fuer-wie-viele-personen).
+
 ## 4. Mein Vorteil bei der Abholung in Leinfelden-Echterdingen
 
 Im Gegensatz zu anonymen Versandverleihern, bei denen du Tage vorher auf riesige Speditions-Kartons warten musst (und danach wieder alles verpacken und zur Post schleppen darfst), läuft die Abholung bei mir direkt und unkompliziert:

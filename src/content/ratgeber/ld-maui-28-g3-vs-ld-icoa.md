@@ -48,7 +48,7 @@ Bei einer Hochzeit, einem runden Geburtstag im Restaurant oder einer Firmenfeier
 
 Durch den kompakten 12-Zoll-Subwoofer spielt die MAUI zwar sauber und rund bis in den Bassbereich hinein, liefert aber **weder den physischen Tiefbass-Druck eines 15\"-Subwoofers noch die gebündelte Durchsetzungskraft für laute Live-Bands oder weitläufige Open-Air-Flächen**.
 
-👉 [LD Systems MAUI 28 G3 im Detail ansehen](/vermietung/ld-maui-28g3) (oder als komplettes Veranstaltungspaket mit Licht & Mischpult)
+- [LD Systems MAUI 28 G3 im Detail ansehen](/vermietung/ld-maui-28g3) (oder als komplettes Veranstaltungspaket mit Licht & Mischpult)
 
 ## Wann das LD Systems ICOA-System gewinnt (Rave, Bandprobe, Stadtteilfest & Outdoor)
 
@@ -70,7 +70,7 @@ Sobald mehr akustischer Druck, höhere Pegel-Reserven oder Durchsetzungsfähigke
 
 Ein 15\"-Subwoofer wiegt rund 32,5 kg und braucht zusammen mit zwei Topteilen und Distanzstangen entsprechend Platz im Kombi oder Transporter. Außerdem ist der Aufbau mit Stativen und XLR-Verkabelung etwas technischer als bei der MAUI – dafür bekommst du bei mir vor Ort natürlich eine vollständige Einweisung.
 
-👉 [Alle LD ICOA Pakete & Einzelgeräte ansehen](/vermietung/ld-systems-icoa-series)
+- [Alle LD ICOA Pakete & Einzelgeräte ansehen](/vermietung/ld-systems-icoa-series)
 
 ## Entscheidungshilfe: Welche Anlage solltest du mieten?
 
@@ -87,6 +87,8 @@ Ein 15\"-Subwoofer wiegt rund 32,5 kg und braucht zusammen mit zwei Topteilen un
 - … du eine Bandprobe oder einen Live-Auftritt beschallen willst (inkl. Monitor-Option).
 - … deine Veranstaltung draußen stattfindet (z. B. Stadtteilfest, Vereinsfest, Sportturnier oder Open Air) und du mehr Reichweite und Druck brauchst.
 - … du einen Kombi oder Transporter für die Abholung zur Verfügung hast.
+
+Mehr zur passenden Größe nach Personenzahl findest du im Ratgeber [Welche PA-Anlage für wie viele Personen?](/ratgeber/welche-pa-anlage-fuer-wie-viele-personen). Wenn du wissen willst, wie das Set ins Auto passt, hilft dir der Ratgeber [PA-Anlage im eigenen Auto transportieren](/ratgeber/pa-anlage-transport-auto-abholung).
 
 ## Unsicher bei Raumgröße oder Akustik?
 

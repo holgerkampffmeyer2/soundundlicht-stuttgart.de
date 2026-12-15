@@ -73,6 +73,8 @@ Pfeifende Rückkopplungen (Feedback) entstehen, wenn das Mikrofon den Ton aus de
 - [ ] Clip-LEDs im Blick: Bei maximaler Partylautstärke blinkt die Limiter-Anzeige höchstens kurz bei Bass-Spitzen, leuchtet aber nicht dauerhaft rot.
 - [ ] Mikrofon-Test gemacht: Einmal aus der normalen Sprechposition im Raum besprochen – ohne Pfeifen und gut verständlich.
 
+Wenn du noch unsicher bist, welche Anlagengröße zu deiner Gästezahl passt, findest du Orientierung im Ratgeber [Welche PA-Anlage für wie viele Personen?](/ratgeber/welche-pa-anlage-fuer-wie-viele-personen).
+
 ## Persönliche Einweisung bei jeder Abholung in Leinfelden-Echterdingen
 
 Du musst kein Tontechniker sein, um meine Anlagen sauber aufzubauen: Bei der Abholung in Leinfelden-Echterdingen (Magellanstraße 4) baue ich dein Set gemeinsam kurz auf, gehe alle Regler durch und stelle die passenden DSP-Presets direkt für deine Location ein.

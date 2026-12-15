@@ -39,7 +39,7 @@ Wenn es dir in erster Linie um Musik und gute Stimmung geht, brauchst du oft gar
 Sobald deine Feier länger dauert oder weitere Geräte dazukommen, stößt ein reiner Lautsprecher-Akku an seine Grenzen. Hier kommt meine tragbare **EnginStar R350 Powerstation (296 Wh Kapazität, 350 W Dauerleistung mit reiner Sinuswelle)** ins Spiel:
 
 - **Verlängerung für lange Partynächte:** Wenn die Party schon mittags startet und bis tief in die Nacht geht, lädst du die PartyBoxen zwischendurch nach oder betreibst sie direkt über die 230-V-Steckdose der Powerstation.
-- **Zusätzliche Lichttechnik:** Mit Akku-LED-Scheinwerfern und der Powerstation beleuchtest du Pavillon, Tanzfläche oder Bäume – ganz ohne Stolperfallen durch Verlängerungskabel.
+- **Zusätzliche Lichttechnik:** Mit Akku-LED-Scheinwerfern und der Powerstation beleuchtest du Pavillon, Tanzfläche oder Bäume – ganz ohne Stolperfallen durch Verlängerungskabel. Welche Lichtkombination passt, zeigt dir der Ratgeber [Partybeleuchtung mieten & richtig kombinieren](/ratgeber/partybeleuchtung-mieten-ratgeber).
 - **DJ-Controller, Mischpult oder Funkempfänger:** Alles, was kein eigenes Akkufach hat (z. B. ein kompaktes Mischpult oder Ladegeräte für Smartphones und Funkmikros), läuft sauber über die 230-V- und USB-Anschlüsse.
 - **Kleine Film- oder Diashow-Projektion:** Selbst mein Mini Party Beamer lässt sich für ein kleines Gartenkino in der Dämmerung über die Powerstation versorgen.
 
@@ -47,7 +47,7 @@ Sobald deine Feier länger dauert oder weitere Geräte dazukommen, stößt ein r
 
 Eine kompakte 296-Wh-Powerstation ist perfekt für Sound, LED-Licht und Ladegeräte. **Nicht geeignet** ist sie für stromhungrige Heizgeräte wie Nebelmaschinen (deren Heizspirale zieht beim Aufheizen oft 700–1.200 W), Kaffeemaschinen oder Kühltruhen – dafür bräuchtest du einen festen 230-V-Anschluss oder einen Generator.
 
-👉 [Alles zusammen bekommst du direkt als fertiges Set in meinem Akku-Party-Paket](/vermietung/akku-party-paket).
+- [Alles zusammen bekommst du direkt als fertiges Set in meinem Akku-Party-Paket](/vermietung/akku-party-paket).
 
 ## 3. Vergleich: Welche Lösung passt zu deiner Outdoor-Party?
 
@@ -65,6 +65,8 @@ Eine kompakte 296-Wh-Powerstation ist perfekt für Sound, LED-Licht und Ladeger�
 - **Bass-Boost gezielt dosieren:** Der maximale Extra-Bass zieht am meisten Strom. Auf Stufe 1 statt Maximum klingt die Box draußen oft sogar sauberer und hält deutlich länger durch.
 - **Powerstation nicht in die pralle Sonne legen:** Lithium-Akkus mögen weder Hitze noch Kälte. Stelle die Powerstation am besten in den Schatten unter einen Tisch oder in die Transporttasche.
 - **Kabelverbindung statt Bluetooth (wenn möglich):** Eine direkte Klinkenverbindung vom Handy oder Zuspieler spart nicht nur etwas Energie, sondern verhindert auch Verbindungsabbrüche, wenn jemand mit dem Handy in der Hosentasche weggeht.
+
+Mehr zur passenden Anlagengröße für deine Gästezahl findest du im Ratgeber [Welche PA-Anlage für wie viele Personen?](/ratgeber/welche-pa-anlage-fuer-wie-viele-personen).
 
 ## Technik für deine Party ohne Strom in Stuttgart mieten
 

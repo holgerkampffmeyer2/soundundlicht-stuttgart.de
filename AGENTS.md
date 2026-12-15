@@ -71,6 +71,7 @@ Build output: `dist/` (static HTML + sitemap), `dist/marketplace.json` (JSON-Pro
 - Analytics-, Consent- oder Payment-Integrationen ändern
 
 ### Nie
+- **Keine Emojis** in Content, UI oder Code (auch keine dekorativen Pfeil-/Warn-Emojis wie `👉`/`⚠️`); stattdessen Text, Listen oder SVG-Icons verwenden
 - Secrets (API-Keys, Passwörter) committen
 - Produktive URLs hart codieren (Domain ist `soundundlicht-stuttgart.de`)
 

@@ -80,7 +80,7 @@ Viele wundern sich, warum eine Lichtbar oder ein Laser auf Produktfotos spektaku
 
 Der Grund ist simple Physik: **Lichtstrahlen werden in der Luft erst dann sichtbar, wenn sie auf feine Partikel treffen.** Erst durch leichten Nebel entstehen echte 3D-Strahlen (Beams) bei der [LED BossFX-2 Pro](/vermietung/led-bossfx-nebelmaschine), der [KLS Laser Bar](/vermietung/kls-laser-bar) oder den [Moving Heads](/vermietung/partylicht-moving-head). Deshalb biete ich die LED BossFX-2 Pro direkt im Set mit der [AF-150 Nebelmaschine](/vermietung/nebelmaschinen#af-150) (inkl. 1 Liter Nebelfluid) an.
 
-### ⚠️ Pflicht-Check vor der Miete: Sind Rauchmelder verbaut?
+### Pflicht-Check vor der Miete: Sind Rauchmelder verbaut?
 
 Bevor du eine Nebelmaschine dazubuchst, kläre **unbedingt** mit dem Vermieter oder Wirt deiner Location:
 
@@ -124,14 +124,15 @@ Darfst du keinen Nebel einsetzen, kombiniere lieber:
 
 ---
 
+Wenn du neben dem Licht auch die passende Musikanlage suchst, hilft dir der Ratgeber [Welche PA-Anlage für wie viele Personen?](/ratgeber/welche-pa-anlage-fuer-wie-viele-personen). Für Feiern draußen ohne Stromanschluss findest du Tipps im Ratgeber [Musikanlage mit Akku für Gartenparty & draußen](/ratgeber/akku-musikanlage-gartenparty-ohne-strom).
+
 ## Lichttechnik in Stuttgart & Leinfelden-Echterdingen mieten
 
 Du bist dir unsicher, wie viel Licht deine Location verträgt oder hast Fragen zur Nebelmaschine? Schreib mir einfach **Raumgröße, Anlass und ob Nebel erlaubt ist**.
 
 Bei der Abholung in **Leinfelden-Echterdingen (Magellanstraße 4)** führe ich dir die Geräte kurz vor, zeige dir die Fernbedienung bzw. Sound-to-Light-Programme und gebe dir alle passenden Stromkabel mit.
 
-👉 [Alle Partylicht- & Effektgeräte im Überblick →](/vermietung/partylicht)
-
-👉 [Komplettset: LED BossFX-2 Pro & Nebelmaschine →](/vermietung/led-bossfx-nebelmaschine)
-
-👉 [KLS Laser Bar & Moving Heads ansehen →](/vermietung/kls-laser-bar)
+- [Alle Partylicht- & Effektgeräte im Überblick](/vermietung/partylicht)
+- [Komplettset: LED BossFX-2 Pro & Nebelmaschine](/vermietung/led-bossfx-nebelmaschine)
+- [KLS Laser Bar & Moving Heads ansehen](/vermietung/kls-laser-bar)
+- [Zur Anfrage](/kontakt)
