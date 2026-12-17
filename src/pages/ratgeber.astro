@@ -89,13 +89,12 @@ const jsonLd = [
 
       <!-- Kategorie-Filter -->
       <nav class="mb-10" aria-label="Artikel nach Kategorie filtern">
-        <div class="flex flex-wrap justify-center gap-2" id="category-filter" role="tablist">
+        <div class="flex flex-wrap justify-center gap-2" id="category-filter">
           {categories.map((cat, i) => (
             <button
-              role="tab"
-              aria-selected={i === 0}
-              aria-controls={`panel-${cat}`}
-              id={`tab-${cat}`}
+              type="button"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-controls="articles-grid"
               data-category={cat}
               class:list={['category-chip', i === 0 && 'is-active']}
             >
@@ -112,10 +111,6 @@ const jsonLd = [
           {entries.map((entry) => (
             <article
               data-category={entry.data.category}
-              role="tabpanel"
-              id={`panel-${entry.data.category}`}
-              aria-labelledby={`tab-${entry.data.category}`}
-              hidden={false}
               class="ratgeber-article"
             >
               <RatgeberCard
@@ -155,14 +150,14 @@ const jsonLd = [
 
 <script>
   // Client-seitiger Kategorie-Filter
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#category-filter button[role="tab"]'));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#category-filter [data-category]'));
   const articles = Array.from(document.querySelectorAll<HTMLElement>('#articles-grid .ratgeber-article'));
   const categories = tabs.map(t => t.dataset.category ?? '').filter(Boolean);
 
   function showCategory(category: string) {
     tabs.forEach(tab => {
       const isActive = tab.dataset.category === category;
-      tab.setAttribute('aria-selected', String(isActive));
+      tab.setAttribute('aria-pressed', String(isActive));
       tab.classList.toggle('is-active', isActive);
     });
 
