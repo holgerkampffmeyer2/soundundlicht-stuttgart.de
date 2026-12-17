@@ -141,7 +141,7 @@ const toc = [
                       <Icon name="chevron-down" class="faq-chevron" />
                     </summary>
                     <div class="faq-answer">
-                      <p>{faq.answer}</p>
+                      <p set:html={faq.answer}></p>
                     </div>
                   </details>
                 ))}
@@ -175,7 +175,7 @@ const toc = [
                     {group.items.map((faq) => (
                       <div class="city-answer">
                         <p class="city-question">{faq.question}</p>
-                        <p>{faq.answer}</p>
+                        <p set:html={faq.answer}></p>
                       </div>
                     ))}
                   </div>

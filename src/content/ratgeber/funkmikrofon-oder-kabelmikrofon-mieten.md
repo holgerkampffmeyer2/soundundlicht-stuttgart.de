@@ -13,9 +13,9 @@ relatedProducts:
   - karaoke-paket
 faqs:
   - question: "Reicht ein Kabelmikrofon für eine Hochzeitsrede?"
-    answer: "Ja, wenn die Person an einem festen Platz spricht, zum Beispiel am DJ-Pult oder Rednerpult. Sobald Trauzeugen oder Gäste durch den Raum gehen oder spontan mehrere Reden von verschiedenen Plätzen kommen, ist ein Funkmikrofon deutlich entspannter."
+    answer: "Ja, wenn die Person an einem festen Platz spricht, zum Beispiel am DJ-Pult oder Rednerpult. Sobald Trauzeugen oder Gäste durch den Raum gehen oder spontan mehrere Reden von verschiedenen Plätzen kommen, ist ein Funkmikrofon deutlich entspannter. <a href='/vermietung/jbl-partybox-wireless-mic' class='text-[var(--color-accent)] hover:underline'>JBL Wireless Mics ansehen</a>."
   - question: "Kann ich die Funkmikrofone an jede Anlage anschließen?"
-    answer: "Der Empfänger der JBL PartyBox Wireless Mics hat einen 6,3-mm-Klinkenstecker. Damit passt er an JBL PartyBoxen, an mein Yamaha-Mischpult und an die kombinierten XLR/Klinke-Eingänge der LD-ICOA-Lautsprecher. Bei der Abholung in Echterdingen prüfe ich die Verbindung an deinem Wunsch-Setup."
+    answer: "Der Empfänger der JBL PartyBox Wireless Mics hat einen 6,3-mm-Klinkenstecker. Damit passt er an JBL PartyBoxen, an mein Yamaha-Mischpult und an die kombinierten XLR/Klinke-Eingänge der LD-ICOA-Lautsprecher. Bei der Abholung in Echterdingen prüfe ich die Verbindung an deinem Wunsch-Setup. <a href='/vermietung/jbl-partybox-300-320' class='text-[var(--color-accent)] hover:underline'>JBL Partyboxen ansehen</a>. <a href='/vermietung/mikrofon-mischpult' class='text-[var(--color-accent)] hover:underline'>Mikrofon & Mischpult ansehen</a>."
   - question: "Wie vermeide ich Funkstörungen oder Aussetzer?"
     answer: "Halte möglichst Sichtlinie zwischen Mikrofon und Empfänger, umfasse den Mikrofon-Griff nicht am unteren Ende und lade die Akkus vor dem Event. Bei der Abholung teste ich Kopplung und Akkustand gemeinsam mit dir."
 ---

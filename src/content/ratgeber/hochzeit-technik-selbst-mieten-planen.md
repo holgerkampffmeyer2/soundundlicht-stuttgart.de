@@ -18,9 +18,9 @@ relatedProducts:
   - ld-icoa-party-paket
 faqs:
   - question: "Brauche ich für die freie Trauung draußen zwingend Strom?"
-    answer: "Nein. Mit einer JBL PartyBox 300/320 im Akkubetrieb und den kabellosen JBL PartyBox Wireless Mics läuft die Trauung komplett ohne Stromkabel. Die Box hält bei gehobener Lautstärke ca. 6–10 Stunden – genug für Trauung, Sektempfang und die ersten Reden."
+    answer: "Nein. Mit einer JBL PartyBox 300/320 im Akkubetrieb und den kabellosen JBL PartyBox Wireless Mics läuft die Trauung komplett ohne Stromkabel. Die Box hält bei gehobener Lautstärke ca. 6–10 Stunden – genug für Trauung, Sektempfang und die ersten Reden. <a href='/vermietung/jbl-partybox-300-320' class='text-[var(--color-accent)] hover:underline'>JBL Partyboxen ansehen</a>."
   - question: "Reicht die MAUI 28 G3 für 100 Gäste im Saal?"
-    answer: "Ja, die MAUI 28 G3 (als Paar) liefert 127 dB max. SPL und 120° breite Abstrahlung – das reicht für glasklare Reden und satten Partysound bei bis zu ca. 120 Personen. Für sehr große Säle oder basslastige Tanzpartys ab 120+ Personen empfehle ich das ICOA Partypaket XL oder Club-Paket."
+    answer: "Ja, die MAUI 28 G3 (als Paar) liefert 127 dB max. SPL und 120° breite Abstrahlung – das reicht für glasklare Reden und satten Partysound bei bis zu ca. 120 Personen. Für sehr große Säle oder basslastige Tanzpartys ab 120+ Personen empfehle ich das ICOA Partypaket XL oder Club-Paket. <a href='/vermietung/ld-icoa-party-paket' class='text-[var(--color-accent)] hover:underline'>ICOA Partypaket XL ansehen</a>. <a href='/vermietung/ld-maui-28g3' class='text-[var(--color-accent)] hover:underline'>LD MAUI 28 G3 ansehen</a>. <a href='/vermietung/partypaket-stuttgart' class='text-[var(--color-accent)] hover:underline'>Partypaket ansehen</a>."
   - question: "Was ist, wenn der Trauzeuge das Mikrofon falsch hält?"
     answer: "Ich gebe bei der Abholung eine kurze Einweisung für die Trauzeugen: Mikrofon 5–10 cm vor den Mund, leicht schräg nach oben. Zusätzlich schreibe ich eine kurze 'Mikrofon-Knigge'-Karte für den Tag mit. Das reicht in der Praxis völlig – Rückkopplungen und zu leise Reden sind damit fast ausgeschlossen."
 ---

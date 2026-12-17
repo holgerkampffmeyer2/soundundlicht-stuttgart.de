@@ -15,9 +15,9 @@ faqs:
   - question: "Brauche ich für Karaoke eine eigene Software?"
     answer: "Nein. Für den Start reichen YouTube (Suchbegriff „Songtitel + Karaoke“), Spotify-Playlists oder eine Karaoke-App auf Laptop, Tablet oder Smartphone. Ich vermiete bewusst keine Software und keine Lizenzen – die Songauswahl bleibt bei dir."
   - question: "Reichen Kabelmikrofone oder brauche ich Funkmikrofone?"
-    answer: "Für sitzende Runden und kleine Feiern reichen zwei Kabelmikrofone. Sobald getanzt wird oder du quer durch den Raum singst, ist das Wireless-Upgrade sinnvoll: Die JBL PartyBox Wireless Mics funken bis zu 30 Meter und haben unter 12 ms Latenz."
+    answer: "Für sitzende Runden und kleine Feiern reichen zwei Kabelmikrofone. Sobald getanzt wird oder du quer durch den Raum singst, ist das Wireless-Upgrade sinnvoll: Die JBL PartyBox Wireless Mics funken bis zu 30 Meter und haben unter 12 ms Latenz. <a href='/vermietung/jbl-partybox-300-320' class='text-[var(--color-accent)] hover:underline'>JBL Partyboxen ansehen</a>."
   - question: "Für wie viele Personen reicht das Karaoke-Paket?"
-    answer: "Das Paket mit zwei JBL Partyboxen ist für Runden bis etwa 50 Personen ausgelegt. Bei größeren Räumen oder mehr Gästen brauchst du mehr PA-Leistung – dann berate ich dich zu einem größeren Paket."
+    answer: "Das Paket mit zwei JBL Partyboxen ist für Runden bis etwa 50 Personen ausgelegt. Bei größeren Räumen oder mehr Gästen brauchst du mehr PA-Leistung – dann berate ich dich zu einem größeren Paket. <a href='/vermietung/jbl-partybox-300-320' class='text-[var(--color-accent)] hover:underline'>JBL Partyboxen ansehen</a>."
 ---
 
 ## Das Wichtigste in Kürze

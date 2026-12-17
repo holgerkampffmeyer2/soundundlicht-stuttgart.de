@@ -69,7 +69,7 @@ const hasAddons = products.some((product) => isAddon(product));
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Vermietung in Stuttgart</span>
         <h1 class="font-play text-4xl md:text-6xl font-bold mt-4 mb-5 gradient-text">{title}</h1>
         <p class="text-[var(--color-text)] text-lg md:text-xl max-w-3xl mb-4">{intro}</p>
-        <p class="text-[var(--color-text-muted)] max-w-3xl mb-6">{details}</p>
+        <p class="text-[var(--color-text-muted)] max-w-3xl mb-6" set:html={details}></p>
         <div class="flex flex-wrap gap-3">
           <span class="price-badge">ab {startingPrice}€</span>
           <span class="plug-badge-inline">

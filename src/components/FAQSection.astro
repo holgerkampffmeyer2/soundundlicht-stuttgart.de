@@ -40,7 +40,7 @@ const {
                 <Icon name="chevron-down" class="faq-chevron" />
               </summary>
               <div class="faq-answer">
-                <p>{faq.answer}</p>
+                <p set:html={faq.answer}></p>
               </div>
             </details>
           ))}

@@ -167,6 +167,17 @@ export function videoJsonLd(
   };
 }
 
+function stripHtml(value: string): string {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function faqPageJsonLd(faqs: { question: string; answer: string }[]): JsonLdItem {
   return {
     "@context": "https://schema.org",
@@ -176,7 +187,7 @@ export function faqPageJsonLd(faqs: { question: string; answer: string }[]): Jso
       "name": faq.question,
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": faq.answer
+        "text": stripHtml(faq.answer)
       }
     }))
   };

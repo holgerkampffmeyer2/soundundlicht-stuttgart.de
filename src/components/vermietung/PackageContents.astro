@@ -231,11 +231,9 @@ const variantLabelClass = (variant: PackageItemVariant) =>
             baseSlug = r.dataset.slug;
           }
         });
-        
-        // Determine which variant is the base (non-upgrade) and which is upgrade
-        const baseRadio = Array.from(allRadios).find(r => r.dataset.upgrade !== 'true');
+
         const upgradeRadio = Array.from(allRadios).find(r => r.dataset.upgrade === 'true');
-        
+
         // Handle selection
         if (selectedIsUpgrade) {
           // Upgrade selected: add upgrade, ensure base stays
@@ -246,12 +244,9 @@ const variantLabelClass = (variant: PackageItemVariant) =>
           if (selectedSlug) updateWishlistForVariant(selectedSlug, true);
           if (upgradeRadio?.dataset.slug) updateWishlistForVariant(upgradeRadio.dataset.slug, false);
         }
-        
+
         // Visual updates for all radios
         allRadios.forEach(r => {
-          const rSlug = r.dataset.slug;
-          const rIsUpgrade = r.dataset.upgrade === 'true';
-          
           if (r === target) {
             // Selected variant
             r.parentElement?.classList.add('border-[var(--color-secondary)]', 'bg-[var(--color-secondary)]/10');

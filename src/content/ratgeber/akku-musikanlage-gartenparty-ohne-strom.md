@@ -15,9 +15,9 @@ faqs:
   - question: "Wie lange hält eine JBL PartyBox 320 bei Party-Lautstärke wirklich?"
     answer: "Herstellerangaben von bis zu 18 Stunden gelten für Zimmerlautstärke ohne Lichtshow. Bei realer Party-Lautstärke draussen (Bass-Boost an, LED-Ringe an) rechne mit 6 bis 10 Stunden. Ein Stereo-Paar verteilt den Sound besser und schont die Akkus."
   - question: "Reicht die EnginStar R350 Powerstation für eine Nebelmaschine?"
-    answer: "Nein. Die Powerstation liefert 350 W Dauerleistung (reine Sinuswelle). Nebelmaschinen ziehen beim Aufheizen oft 700–1.200 W – das überlastet die Station. Für Nebel brauchst du einen festen 230-V-Anschluss oder einen Generator."
+    answer: "Nein. Die Powerstation liefert 350 W Dauerleistung (reine Sinuswelle). Nebelmaschinen ziehen beim Aufheizen oft 700–1.200 W – das überlastet die Station. Für Nebel brauchst du einen festen 230-V-Anschluss oder einen Generator. <a href='/vermietung/powerstation' class='text-[var(--color-accent)] hover:underline'>Powerstation ansehen</a>. <a href='/vermietung/nebelmaschinen' class='text-[var(--color-accent)] hover:underline'>Nebelmaschinen ansehen</a>."
   - question: "Kann ich die PartyBoxen während der Feier an der Powerstation nachladen?"
-    answer: "Ja. Die EnginStar R350 hat einen 230-V-Ausgang und USB-C-PD. Du kannst die PartyBoxen während der Party an die Station hängen (Parallelbetrieb) oder sie in einer Pause kurz nachladen. Das Netzteil der PartyBox muss dafür eingesteckt bleiben."
+    answer: "Ja. Die EnginStar R350 hat einen 230-V-Ausgang und USB-C-PD. Du kannst die PartyBoxen während der Party an die Station hängen (Parallelbetrieb) oder sie in einer Pause kurz nachladen. Das Netzteil der PartyBox muss dafür eingesteckt bleiben. <a href='/vermietung/powerstation' class='text-[var(--color-accent)] hover:underline'>Powerstation ansehen</a>."
 ---
 
 ## 1. Akku-Lautsprecher allein: Wann reichen JBL PartyBoxen aus?
