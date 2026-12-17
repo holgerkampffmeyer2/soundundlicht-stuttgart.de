@@ -1924,7 +1924,7 @@
   {
     "id": "icoa-system-strom",
     "question": "Welche Stromversorgung braucht das ICOA-System?",
-    "answer": "Alle ICOA-Geräte laufen an normaler 230 V Schuko-Steckdose. Ein Top zieht ca. 3–4 A, ein Sub ca. 5–6 A bei Volllast. Für das Club-Paket (2 Tops + 2 Subs) solltest du mindestens zwei getrennte 16 A Stromkreise einplanen. Alle Kabel sind bei den Paketen dabei. Prüfe vor Ort die Absicherung (B16/C16). <a href='/vermietung/ld-systems-icoa-series' class='text-[var(--color-accent)] hover:underline'>LD ICOA Serie ansehen</a>.",
+    "answer": "Alle aktiven ICOA-Lautsprecher und -Subwoofer laufen an einer normalen 230-V-Schuko-Steckdose. Durch die effizienten Class-D-Endstufen bleibt der Stromverbrauch im Musikbetrieb moderat (Topteile liegen bei rund 150 W Leistungsaufnahme, Subwoofer bei bis zu 675 W maximaler Leistungsaufnahme). Für das <a href='/vermietung/ld-icoa-club-paket' class='text-[var(--color-accent)] hover:underline'>Club-Paket</a> (2 Tops + 2 Subs) empfehle ich trotzdem mindestens zwei getrennte 16-A-Stromkreise – vor allem, sobald Lichttechnik, DJ-Equipment oder weitere Verbraucher auf der Veranstaltung mitlaufen. <a href='/vermietung/ld-systems-icoa-series' class='text-[var(--color-accent)] hover:underline'>LD ICOA Serie ansehen</a>.",
     "tags": [
       "ld"
     ],
