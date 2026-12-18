@@ -124,4 +124,34 @@ describe('[REQ-MERKLISTE-01] merklisteStore', () => {
     expect(cart.items).toHaveLength(1);
     expect(cart.items[0].slug).toBe('jbl-partybox-300-320');
   });
+
+  it('[REQ-MERKLISTE-ICOA-UPGRADE] should replace other ICOA packages when adding one from the upgrade group', () => {
+    addItem('ld-icoa-top-paar');
+    addItem('ld-icoa-party-paket');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug)).toEqual(['ld-icoa-party-paket']);
+  });
+
+  it('[REQ-MERKLISTE-ICOA-UPGRADE] should keep only the latest ICOA package across full upgrade path', () => {
+    addItem('ld-icoa-top-paar');
+    addItem('ld-icoa-party-paket');
+    addItem('ld-icoa-club-paket');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug)).toEqual(['ld-icoa-club-paket']);
+  });
+
+  it('[REQ-MERKLISTE-ICOA-UPGRADE] should not affect unrelated items when swapping ICOA packages', () => {
+    addItem('jbl-partybox-300-320');
+    addItem('ld-icoa-top-paar');
+    addItem('ld-icoa-club-paket');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug).sort()).toEqual(['jbl-partybox-300-320', 'ld-icoa-club-paket']);
+  });
+
+  it('[REQ-MERKLISTE-ICOA-UPGRADE] should also replace when downgrading within the upgrade group', () => {
+    addItem('ld-icoa-club-paket');
+    addItem('ld-icoa-top-paar');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug)).toEqual(['ld-icoa-top-paar']);
+  });
 });

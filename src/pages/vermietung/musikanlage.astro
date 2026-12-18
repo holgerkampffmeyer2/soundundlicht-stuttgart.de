@@ -1,5 +1,6 @@
 ---
 import TechnicalLandingLayout from '../../components/vermietung/TechnicalLandingLayout.astro';
+import AnlagenRechner from '../../components/AnlagenRechner.astro';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
 import { technicalLandingData } from '../../lib/technicalLanding';
@@ -54,4 +55,6 @@ const { breadcrumbSegments, jsonLd } = technicalLandingData({
   jsonLd={jsonLd}
   breadcrumbSegments={breadcrumbSegments}
   startingPrice={priceValue}
-/>
+>
+  <AnlagenRechner slot="before-products" />
+</TechnicalLandingLayout>

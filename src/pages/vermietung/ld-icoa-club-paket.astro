@@ -8,6 +8,7 @@ import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
 import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
+import IcoaUpgradePath from '../../components/vermietung/IcoaUpgradePath.astro';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
 import { serviceJsonLd, videoJsonLd, videoPublisherJsonLd, faqPageJsonLd, breadcrumbJsonLd } from '../../data/jsonLd';
@@ -179,6 +180,8 @@ const videoJsonLdData = structuredClone(videoJsonLd(
   <RentalPricing price={product.price} deposit={200} />
 
   <PackageContents title="Enthalten im Club-Paket" items={packageItems} />
+
+  <IcoaUpgradePath currentSlug="ld-icoa-club-paket" />
 
   <ExampleEvents events={events} />
 

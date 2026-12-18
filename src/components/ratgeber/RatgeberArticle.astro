@@ -8,6 +8,7 @@ import Footer from '../Footer.astro';
 import FAQSection from '../FAQSection.astro';
 import RatgeberTOC from './RatgeberTOC.astro';
 import RatgeberProductCTA from './RatgeberProductCTA.astro';
+import AnlagenRechner from '../AnlagenRechner.astro';
 import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '../../data/jsonLd';
 import { readingTime } from '../../lib/readingTime';
 import '../../styles/article.css';
@@ -145,6 +146,8 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <AnlagenRechner />
 
   <RatgeberProductCTA slugs={data.relatedProducts} />
 

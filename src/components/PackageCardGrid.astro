@@ -173,11 +173,10 @@ import Icon from './Icon.astro';
 
     if (hasItem(slug)) {
       removeItem(slug);
-      updateButton(targetEl as HTMLElement, false);
     } else {
       addItem(slug);
-      updateButton(targetEl as HTMLElement, true);
     }
+    initButtons();
     document.dispatchEvent(new CustomEvent('toggle-merkliste'));
   });
 </script>

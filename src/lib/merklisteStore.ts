@@ -12,6 +12,17 @@ interface MerklisteData {
 
 const ONE_DAY = 24 * 60 * 60 * 1000;
 
+const EXCLUSIVE_GROUPS: string[][] = [
+  ['ld-icoa-top-paar', 'ld-icoa-party-paket', 'ld-icoa-club-paket'],
+];
+
+function exclusiveSiblings(slug: string): string[] {
+  for (const group of EXCLUSIVE_GROUPS) {
+    if (group.includes(slug)) return group.filter((s) => s !== slug);
+  }
+  return [];
+}
+
 function hasLocalStorage(): boolean {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
 }
@@ -72,12 +83,19 @@ export function getCart(): MerklisteData {
 export function addItem(slug: string): void {
   if (!slug || typeof slug !== 'string') return;
   const data = loadMerkliste();
-  const exists = data.items.some(item => item.slug === slug);
-  if (exists) return;
-
-  data.items.push({ slug, addedAt: Date.now() });
-  data.lastUpdated = Date.now();
-  saveMerkliste(data);
+  const siblings = exclusiveSiblings(slug);
+  const hadSibling = siblings.length > 0 && data.items.some((item) => siblings.includes(item.slug));
+  if (hadSibling) {
+    data.items = data.items.filter((item) => !siblings.includes(item.slug));
+  }
+  const exists = data.items.some((item) => item.slug === slug);
+  if (!exists) {
+    data.items.push({ slug, addedAt: Date.now() });
+  }
+  if (!exists || hadSibling) {
+    data.lastUpdated = Date.now();
+    saveMerkliste(data);
+  }
 }
 
 export function removeItem(slug: string): void {

@@ -1,0 +1,519 @@
+---
+import { getRecommendation, RECHNER_MODES, formatPersonsLabel } from '../lib/anlagenRechner';
+
+interface Props {
+  heading?: string;
+  eyebrow?: string;
+  intro?: string;
+  initialPersons?: number;
+  showOccasion?: boolean;
+  id?: string;
+}
+
+const {
+  heading = 'Welche Anlage passt zu deiner Feier?',
+  eyebrow = 'Anlagen-Rechner',
+  intro = 'Zieh den Regler auf deine Gästezahl – ich zeige dir, welche Anlage ich empfehle.',
+  initialPersons = 50,
+  showOccasion = true,
+  id = 'anlagen-rechner',
+} = Astro.props;
+
+const initial = getRecommendation(initialPersons, 'musik');
+const initialLabel = formatPersonsLabel(initialPersons);
+---
+<section id={id} class="anlagen-rechner section-padding bg-[var(--color-surface)]" data-anlagen-rechner>
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">{eyebrow}</span>
+      <h2 class="font-play text-3xl md:text-4xl font-bold mt-4 mb-4">{heading}</h2>
+      <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">{intro}</p>
+    </div>
+
+    <div class="rechner-grid">
+      <div class="rechner-controls card-base">
+        <div class="control-block">
+          <div class="control-label-row">
+            <label for={`${id}-persons`} class="control-label">Personenanzahl</label>
+            <output id={`${id}-persons-output`} class="persons-output" data-persons-output>{initialLabel}</output>
+          </div>
+          <input
+            id={`${id}-persons`}
+            class="persons-range"
+            type="range"
+            min="10"
+            max="200"
+            step="5"
+            value={initialPersons}
+            data-persons-range
+            aria-describedby={`${id}-persons-output`}
+          />
+          <div class="range-scale" aria-hidden="true">
+            <span>10</span>
+            <span>50</span>
+            <span>100</span>
+            <span>150</span>
+            <span>200</span>
+          </div>
+        </div>
+
+        {showOccasion && (
+          <div class="control-block">
+            <p class="control-label mb-3" id={`${id}-mode-label`}>Art der Feier</p>
+            <div class="mode-group" role="radiogroup" aria-labelledby={`${id}-mode-label`}>
+              {RECHNER_MODES.map((mode, index) => (
+                <label class={`mode-option ${index === 0 ? 'is-active' : ''}`} data-mode-option>
+                  <input
+                    type="radio"
+                    name={`${id}-mode`}
+                    value={mode.value}
+                    checked={index === 0}
+                    class="mode-input"
+                    data-mode-input
+                  />
+                  <span class="mode-text">{mode.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <p class="control-hint">
+          Richtwert: Raum, Musikstil und gewünschte Lautstärke ändern den Bedarf. Schreib mir deine Eckdaten, ich stimme das Setup mit dir ab.
+        </p>
+      </div>
+
+      <div class="rechner-results" aria-live="polite" aria-atomic="true">
+        <article class="result-card result-card-primary" data-result-primary>
+          <div class="result-card-top">
+            <span class="result-badge">Meine Empfehlung</span>
+            <span class="price-badge" data-primary-price>{initial.primary.price}</span>
+          </div>
+          <p class="result-range" data-primary-range>Passend für {initial.primary.personRange}</p>
+          <h3 class="result-title font-play" data-primary-title>{initial.primary.title}</h3>
+          <p class="result-reason" data-primary-reason>{initial.reason}</p>
+          <div class="result-actions">
+            <a class="btn-primary result-link" data-primary-link href={initial.primary.detailPage}>Details ansehen</a>
+            <a class="btn-secondary result-link-secondary" data-rechner-request href="/vermietung#kontakt" data-slug={initial.primary.slug}>Anfrage stellen</a>
+          </div>
+        </article>
+
+        <article class="result-card result-card-secondary" data-result-alternative>
+          <div class="result-card-top">
+            <span class="result-badge result-badge-muted">Auch passend</span>
+            <span class="result-price-muted" data-alt-price>{initial.alternative?.price ?? ''}</span>
+          </div>
+          <p class="result-range" data-alt-range>{initial.alternative ? `Passend für ${initial.alternative.personRange}` : ''}</p>
+          <h3 class="result-title result-title-alt font-play" data-alt-title>{initial.alternative?.title ?? ''}</h3>
+          <p class="result-reason" data-alt-reason>{initial.alternativeReason ?? ''}</p>
+          <a class="result-inline-link" data-alt-link href={initial.alternative?.detailPage ?? '/vermietung/pakete'}>
+            <span data-alt-link-text>Alternative ansehen</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <p class="result-note" data-result-note hidden={!initial.note}>{initial.note ?? ''}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getRecommendation, formatPersonsLabel } from '../lib/anlagenRechner';
+  import type { RechnerMode } from '../lib/anlagenRechner';
+
+  function initRechner(root: HTMLElement) {
+    if (root.dataset.rechnerReady === 'true') return;
+    root.dataset.rechnerReady = 'true';
+
+    const range = root.querySelector<HTMLInputElement>('[data-persons-range]');
+    const output = root.querySelector<HTMLElement>('[data-persons-output]');
+    const modeInputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-mode-input]'));
+    const modeOptions = Array.from(root.querySelectorAll<HTMLElement>('[data-mode-option]'));
+
+    const primaryPrice = root.querySelector<HTMLElement>('[data-primary-price]');
+    const primaryRange = root.querySelector<HTMLElement>('[data-primary-range]');
+    const primaryTitle = root.querySelector<HTMLElement>('[data-primary-title]');
+    const primaryReason = root.querySelector<HTMLElement>('[data-primary-reason]');
+    const primaryLink = root.querySelector<HTMLAnchorElement>('[data-primary-link]');
+    const requestLink = root.querySelector<HTMLAnchorElement>('[data-rechner-request]');
+
+    const altCard = root.querySelector<HTMLElement>('[data-result-alternative]');
+    const altPrice = root.querySelector<HTMLElement>('[data-alt-price]');
+    const altRange = root.querySelector<HTMLElement>('[data-alt-range]');
+    const altTitle = root.querySelector<HTMLElement>('[data-alt-title]');
+    const altReason = root.querySelector<HTMLElement>('[data-alt-reason]');
+    const altLink = root.querySelector<HTMLAnchorElement>('[data-alt-link]');
+
+    const note = root.querySelector<HTMLElement>('[data-result-note]');
+
+    if (!range || !output || !primaryPrice || !primaryRange || !primaryTitle || !primaryReason || !primaryLink || !requestLink || !altCard || !altPrice || !altRange || !altTitle || !altReason || !altLink || !note) return;
+
+    const el = {
+      range,
+      output,
+      primaryPrice,
+      primaryRange,
+      primaryTitle,
+      primaryReason,
+      primaryLink,
+      requestLink,
+      altCard,
+      altPrice,
+      altRange,
+      altTitle,
+      altReason,
+      altLink,
+      note,
+    };
+
+    function currentMode(): RechnerMode {
+      const checked = modeInputs.find((input) => input.checked);
+      const value = checked?.value;
+      if (value === 'rede' || value === 'outdoor' || value === 'musik') return value;
+      return 'musik';
+    }
+
+    function syncModeStyles() {
+      modeOptions.forEach((option) => {
+        const input = option.querySelector<HTMLInputElement>('[data-mode-input]');
+        option.classList.toggle('is-active', Boolean(input?.checked));
+      });
+    }
+
+    function render() {
+      const persons = Number(el.range.value);
+      const recommendation = getRecommendation(persons, currentMode());
+      el.output.textContent = formatPersonsLabel(persons);
+
+      el.primaryPrice.textContent = recommendation.primary.price;
+      el.primaryRange.textContent = `Passend für ${recommendation.primary.personRange}`;
+      el.primaryTitle.textContent = recommendation.primary.title;
+      el.primaryReason.textContent = recommendation.reason;
+      el.primaryLink.href = recommendation.primary.detailPage;
+      el.requestLink.dataset.slug = recommendation.primary.slug;
+
+      if (recommendation.alternative) {
+        el.altCard.hidden = false;
+        el.altPrice.textContent = recommendation.alternative.price;
+        el.altRange.textContent = `Passend für ${recommendation.alternative.personRange}`;
+        el.altTitle.textContent = recommendation.alternative.title;
+        el.altReason.textContent = recommendation.alternativeReason ?? '';
+        el.altLink.href = recommendation.alternative.detailPage;
+      } else {
+        el.altCard.hidden = true;
+      }
+
+      if (recommendation.note) {
+        el.note.hidden = false;
+        el.note.textContent = recommendation.note;
+      } else {
+        el.note.hidden = true;
+        el.note.textContent = '';
+      }
+
+      syncModeStyles();
+    }
+
+    el.range.addEventListener('input', render);
+    modeInputs.forEach((input) => input.addEventListener('change', render));
+
+    el.requestLink.addEventListener('click', () => {
+      const slug = el.requestLink.dataset.slug;
+      if (!slug) return;
+      document.dispatchEvent(new CustomEvent('add-to-wishlist', { detail: { slug } }));
+    });
+
+    render();
+  }
+
+  function initAll() {
+    document.querySelectorAll<HTMLElement>('[data-anlagen-rechner]').forEach(initRechner);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+  document.addEventListener('astro:page-load', initAll);
+</script>
+
+<style>
+  .rechner-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  @media (min-width: 960px) {
+    .rechner-grid {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+  }
+
+  .rechner-controls {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .rechner-controls {
+      padding: 2rem;
+    }
+  }
+
+  .control-label-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    margin-bottom: 0.9rem;
+  }
+
+  .control-label {
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .persons-output {
+    color: var(--color-secondary);
+    font-family: 'Play', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .persons-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    outline: none;
+    cursor: pointer;
+  }
+
+  .persons-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 9999px;
+    background: var(--color-text);
+    border: 3px solid var(--color-secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-secondary) 20%, transparent);
+    cursor: pointer;
+  }
+
+  .persons-range::-moz-range-thumb {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 9999px;
+    background: var(--color-text);
+    border: 3px solid var(--color-secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-secondary) 20%, transparent);
+    cursor: pointer;
+  }
+
+  .persons-range:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 6px;
+  }
+
+  .range-scale {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+  }
+
+  .mode-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .mode-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .mode-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mode-text {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .mode-option:hover .mode-text {
+    border-color: var(--color-secondary);
+    color: var(--color-text);
+  }
+
+  .mode-option.is-active .mode-text,
+  .mode-input:checked + .mode-text {
+    background: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+    border-color: var(--color-secondary);
+    color: var(--color-text);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  }
+
+  .mode-input:focus-visible + .mode-text {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  .control-hint {
+    margin-top: auto;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .rechner-results {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .result-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+
+  .result-card-primary {
+    border-color: color-mix(in srgb, var(--color-secondary) 45%, var(--color-border));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-secondary) 12%, transparent);
+  }
+
+  .result-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+    color: var(--color-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .result-badge-muted {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+    color: var(--color-text-muted);
+  }
+
+  .result-range {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .result-title {
+    font-size: 1.7rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .result-title-alt {
+    font-size: 1.25rem;
+  }
+
+  .result-reason {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .result-link,
+  .result-link-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .result-card-secondary {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .result-price-muted {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .result-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .result-inline-link:hover {
+    text-decoration: underline;
+  }
+
+  .result-note {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    padding: 0.25rem 0.25rem 0;
+  }
+
+  @media (max-width: 640px) {
+    .persons-output {
+      font-size: 1.35rem;
+    }
+
+    .result-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

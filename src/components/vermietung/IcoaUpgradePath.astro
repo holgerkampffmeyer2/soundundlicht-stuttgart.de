@@ -1,0 +1,311 @@
+---
+interface Props {
+  currentSlug: 'ld-icoa-top-paar' | 'ld-icoa-party-paket' | 'ld-icoa-club-paket';
+}
+
+const { currentSlug } = Astro.props;
+
+const steps = [
+  {
+    slug: 'ld-icoa-top-paar',
+    label: '2x ICOA Tops',
+    title: 'Top-Paar',
+    price: 'ab 100€ / Tag',
+    detailPage: '/vermietung/ld-icoa-top-paar',
+    note: 'Für Sprache, kleine Feiern und Monitoring',
+  },
+  {
+    slug: 'ld-icoa-party-paket',
+    label: '2x Tops + 1 Sub',
+    title: 'Partypaket XL',
+    price: 'ab 130€ / Tag',
+    detailPage: '/vermietung/ld-icoa-party-paket',
+    note: 'Mehr Bass für Partys und DJs bis ca. 120 Personen',
+  },
+  {
+    slug: 'ld-icoa-club-paket',
+    label: '2x Tops + 2x Subs',
+    title: 'Club-Paket',
+    price: 'ab 150€ / Tag',
+    detailPage: '/vermietung/ld-icoa-club-paket',
+    note: 'Volle Club-Reserve bis ca. 200 Personen',
+  },
+];
+
+const currentIndex = steps.findIndex((s) => s.slug === currentSlug);
+---
+<section class="section-padding bg-[var(--color-bg)]">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <span class="section-eyebrow">Upgrade-Pfad</span>
+      <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4 justify-center">ICOA-System passend erweitern</h2>
+      <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">
+        Die drei ICOA-Pakete bauen aufeinander auf. Wähle die Stufe, die zu deiner Feier passt – in der Merkliste ist immer nur ein ICOA-Paket aktiv.
+      </p>
+    </div>
+
+    <div class="upgrade-path" data-icoa-upgrade-path>
+      {steps.map((step, index) => {
+        const isCurrent = step.slug === currentSlug;
+        const isUpgrade = index > currentIndex;
+        const isDowngrade = index < currentIndex;
+        return (
+          <label class={`upgrade-step ${isCurrent ? 'is-current' : ''}`} data-upgrade-step>
+            <input
+              type="radio"
+              name="icoa-upgrade"
+              value={step.slug}
+              checked={isCurrent}
+              class="upgrade-radio"
+              data-upgrade-slug={step.slug}
+            />
+            <span class="upgrade-step-marker" aria-hidden="true">
+              <span class="upgrade-step-number">{index + 1}</span>
+            </span>
+            <span class="upgrade-step-body">
+              <span class="upgrade-step-top">
+                <span class="upgrade-step-label">{step.label}</span>
+                <span class="upgrade-step-badges">
+                  {isCurrent && <span class="upgrade-badge upgrade-badge-current">Aktuell</span>}
+                  {isUpgrade && <span class="upgrade-badge">Upgrade</span>}
+                  {isDowngrade && <span class="upgrade-badge upgrade-badge-muted">Kleiner</span>}
+                </span>
+              </span>
+              <span class="upgrade-step-title">{step.title}</span>
+              <span class="upgrade-step-note">{step.note}</span>
+              <span class="upgrade-step-meta">
+                <span class="upgrade-step-price">{step.price}</span>
+                {!isCurrent && (
+                  <a class="upgrade-step-link" href={step.detailPage}>Details ansehen</a>
+                )}
+              </span>
+            </span>
+          </label>
+        );
+      })}
+    </div>
+
+    <p class="text-[var(--color-text-muted)] text-sm mt-5 text-center">
+      Tipp: Beim Wechsel wird das vorher gewählte ICOA-Paket in der Merkliste automatisch ersetzt.
+    </p>
+  </div>
+</section>
+
+<script>
+  import { addItem, removeItem, hasItem } from '../../lib/merklisteStore';
+
+  const ICOA_GROUP = ['ld-icoa-top-paar', 'ld-icoa-party-paket', 'ld-icoa-club-paket'];
+
+  function initIcoaUpgradePaths() {
+    document.querySelectorAll<HTMLElement>('[data-icoa-upgrade-path]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'true';
+
+      const radios = Array.from(root.querySelectorAll<HTMLInputElement>('[data-upgrade-slug]'));
+      const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-upgrade-step]'));
+
+      function syncVisual() {
+        steps.forEach((step) => {
+          const radio = step.querySelector<HTMLInputElement>('[data-upgrade-slug]');
+          step.classList.toggle('is-current', Boolean(radio?.checked));
+        });
+      }
+
+      function syncFromCart() {
+        const selectedInCart = ICOA_GROUP.find((slug) => hasItem(slug));
+        if (selectedInCart) {
+          radios.forEach((r) => { r.checked = r.dataset.upgradeSlug === selectedInCart; });
+        }
+        // if none selected in cart, keep the page default (current package) checked
+        syncVisual();
+      }
+
+      syncFromCart();
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          const selected = radio.dataset.upgradeSlug;
+          if (!selected) return;
+
+          ICOA_GROUP.forEach((slug) => {
+            if (slug === selected) addItem(slug);
+            else removeItem(slug);
+          });
+
+          syncVisual();
+          document.dispatchEvent(new CustomEvent('merkliste-prefill'));
+        });
+      });
+
+      if (!root.dataset.syncBound) {
+        root.dataset.syncBound = 'true';
+        document.addEventListener('toggle-merkliste', syncFromCart);
+        document.addEventListener('merkliste-prefill', syncFromCart);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initIcoaUpgradePaths);
+  } else {
+    initIcoaUpgradePaths();
+  }
+  document.addEventListener('astro:page-load', initIcoaUpgradePaths);
+</script>
+
+<style>
+  .upgrade-path {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .upgrade-step {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 1.1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .upgrade-step:hover {
+    border-color: color-mix(in srgb, var(--color-secondary) 45%, var(--color-border));
+  }
+
+  .upgrade-step.is-current {
+    border-color: var(--color-secondary);
+    background: color-mix(in srgb, var(--color-secondary) 8%, var(--color-surface));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  }
+
+  .upgrade-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .upgrade-step-marker {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    transition: all 0.2s ease;
+  }
+
+  .upgrade-step.is-current .upgrade-step-marker {
+    border-color: var(--color-secondary);
+    background: var(--color-secondary);
+    color: var(--color-bg);
+  }
+
+  .upgrade-step-number {
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .upgrade-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .upgrade-step-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .upgrade-step-label {
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .upgrade-step-badges {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .upgrade-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    background: var(--color-secondary);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .upgrade-badge-current {
+    background: color-mix(in srgb, var(--color-secondary) 18%, transparent);
+    color: var(--color-secondary);
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 35%, transparent);
+  }
+
+  .upgrade-badge-muted {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+    color: var(--color-text-muted);
+  }
+
+  .upgrade-step-title {
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .upgrade-step-note {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .upgrade-step-meta {
+    margin-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+  }
+
+  .upgrade-step-price {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .upgrade-step-link {
+    color: var(--color-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .upgrade-step-link:hover {
+    text-decoration: underline;
+  }
+
+  .upgrade-radio:focus-visible + .upgrade-step-marker {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+</style>
