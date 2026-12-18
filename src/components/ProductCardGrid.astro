@@ -31,8 +31,8 @@ function getIcon(slug: string): string {
 ---
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-  {displayProducts.map((product, _index) => (
-    <a href={product.detailPage} class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll" style="animation-delay: {index * 50}ms">
+  {displayProducts.map((product, index) => (
+    <a href={product.detailPage} class="group bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-secondary)] transition-all duration-200 cursor-pointer animate-on-scroll" style={`animation-delay: ${index * 50}ms`}>
       <div class="text-[var(--color-secondary)] mb-2">
         <span class="inline-block" set:html={getIcon(product.slug)} />
       </div>

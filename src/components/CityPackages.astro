@@ -27,8 +27,8 @@ const sortedPackages = [...packages].sort((a, b) => (a.order ?? 99) - (b.order ?
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {sortedPackages.map((pkg, _index) => (
-        <div class="card-base service-card animate-on-scroll flex flex-col" style="animation-delay: {index * 100}ms">
+      {sortedPackages.map((pkg, index) => (
+        <div class="card-base service-card animate-on-scroll flex flex-col" style={`animation-delay: ${index * 100}ms`}>
           <div class="text-[var(--color-secondary)] mb-4"><Icon name="volume-up" class="w-10 h-10" /></div>
           <h3 class="font-play text-xl font-bold mb-2">{pkg.title}</h3>
           <p class="text-sm text-[var(--color-accent)] font-semibold mb-4">{pkg.price}</p>
