@@ -92,9 +92,11 @@ const currentIndex = steps.findIndex((s) => s.slug === currentSlug);
 </section>
 
 <script>
-  import { addItem, removeItem, hasItem } from '../../lib/merklisteStore';
+  import { addItem, removeItem, getCart } from '../../lib/merklisteStore';
+  import { ICOA_UPGRADE_GROUP, getSelectedIcoaSlug, shouldReapplyIcoaSelection } from '../../lib/icoaUpgrade';
+  import type { IcoaUpgradeSlug } from '../../lib/icoaUpgrade';
 
-  const ICOA_GROUP = ['ld-icoa-top-paar', 'ld-icoa-party-paket', 'ld-icoa-club-paket'];
+  const ICOA_GROUP = ICOA_UPGRADE_GROUP;
 
   function initIcoaUpgradePaths() {
     document.querySelectorAll<HTMLElement>('[data-icoa-upgrade-path]').forEach((root) => {
@@ -111,16 +113,69 @@ const currentIndex = steps.findIndex((s) => s.slug === currentSlug);
         });
       }
 
+      function syncPageControls(selectedSlug: string) {
+        // Keep page-level merkliste controls aligned with the selected ICOA tier.
+        // This prevents the product's own "Merken"/"Jetzt anfragen" buttons (wired to the
+        // page slug) from re-adding the old tier and replacing the upgrade selection.
+        const isIcoaSlug = (slug: string | undefined): slug is IcoaUpgradeSlug =>
+          Boolean(slug && (ICOA_GROUP as readonly string[]).includes(slug));
+
+        document.querySelectorAll<HTMLElement>('[data-product-slug]').forEach((el) => {
+          const slug = el.dataset.productSlug;
+          if (isIcoaSlug(slug)) el.dataset.productSlug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[data-slug]').forEach((el) => {
+          // only rewrite slug attrs that belong to wishlist/add actions
+          const action = el.dataset.action;
+          if (action !== 'add-to-wishlist') return;
+          const slug = el.dataset.slug;
+          if (isIcoaSlug(slug)) el.dataset.slug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[data-wishlist-slug]').forEach((el) => {
+          const slug = el.dataset.wishlistSlug;
+          if (isIcoaSlug(slug)) el.dataset.wishlistSlug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[data-request-slug]').forEach((el) => {
+          const slug = el.dataset.requestSlug;
+          if (isIcoaSlug(slug)) el.dataset.requestSlug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[id^="request-now-"]').forEach((el) => {
+          const id = el.id;
+          const slug = id.replace(/^request-now-/, '');
+          if (isIcoaSlug(slug)) el.id = `request-now-${selectedSlug}`;
+        });
+      }
+
+      function fallbackSlug(): IcoaUpgradeSlug {
+        const checked = radios.find((r) => r.checked);
+        const slug = checked?.dataset.upgradeSlug;
+        return (slug && ICOA_GROUP.includes(slug as IcoaUpgradeSlug) ? slug : ICOA_GROUP[0]) as IcoaUpgradeSlug;
+      }
+
+      function currentSelection(): IcoaUpgradeSlug {
+        const cartSlugs = (getCart().items || []).map((i: { slug: string }) => i.slug);
+        return getSelectedIcoaSlug(cartSlugs, fallbackSlug());
+      }
+
       function syncFromCart() {
-        const selectedInCart = ICOA_GROUP.find((slug) => hasItem(slug));
-        if (selectedInCart) {
-          radios.forEach((r) => { r.checked = r.dataset.upgradeSlug === selectedInCart; });
-        }
-        // if none selected in cart, keep the page default (current package) checked
+        const selected = currentSelection();
+        radios.forEach((r) => { r.checked = r.dataset.upgradeSlug === selected; });
         syncVisual();
+        syncPageControls(selected);
       }
 
       syncFromCart();
+
+      // Guard: clicking the page CTA/sticky "Jetzt anfragen" should keep the selected upgrade tier.
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        const requestBtn = target?.closest('[id^="request-now-"]') as HTMLElement | null;
+        if (!requestBtn) return;
+        const slug = requestBtn.id.replace(/^request-now-/, '');
+        if (!(ICOA_GROUP as readonly string[]).includes(slug)) return;
+        const selected = currentSelection();
+        requestBtn.id = `request-now-${selected}`;
+      }, true);
 
       radios.forEach((radio) => {
         radio.addEventListener('change', () => {
@@ -134,6 +189,7 @@ const currentIndex = steps.findIndex((s) => s.slug === currentSlug);
           });
 
           syncVisual();
+          syncPageControls(selected);
           document.dispatchEvent(new CustomEvent('merkliste-prefill'));
         });
       });
@@ -142,6 +198,24 @@ const currentIndex = steps.findIndex((s) => s.slug === currentSlug);
         root.dataset.syncBound = 'true';
         document.addEventListener('toggle-merkliste', syncFromCart);
         document.addEventListener('merkliste-prefill', syncFromCart);
+        document.addEventListener('add-to-wishlist', (e) => {
+          const detail = (e as CustomEvent<{ slug?: string }>).detail;
+          const slug = detail?.slug;
+          if (!slug) return;
+          const selected = currentSelection();
+          if (!shouldReapplyIcoaSelection(slug, selected)) return;
+          // Re-apply after other handlers have mutated the store.
+          setTimeout(() => {
+            const stillSelected = currentSelection();
+            if (!shouldReapplyIcoaSelection(slug, stillSelected)) return;
+            ICOA_GROUP.forEach((s) => {
+              if (s === stillSelected) addItem(s);
+              else removeItem(s);
+            });
+            syncFromCart();
+            document.dispatchEvent(new CustomEvent('merkliste-prefill'));
+          }, 0);
+        });
       }
     });
   }
