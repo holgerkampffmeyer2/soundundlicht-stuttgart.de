@@ -90,7 +90,7 @@ describe('[REQ-FAQ-CITY-01] City-FAQ-Datenintegrität', () => {
 
   it('beschränkt Sindelfingen-FAQs auf die Sindelfingen-Seite', () => {
     const sindelfingenFaqs = faqsData.filter((faq) => faq.id.startsWith('city-sindelfingen-'));
-    expect(sindelfingenFaqs).toHaveLength(2);
+    expect(sindelfingenFaqs.length).toBeGreaterThanOrEqual(2);
     for (const faq of sindelfingenFaqs) {
       expect(faq.pages).toEqual(['sindelfingen']);
     }
@@ -102,6 +102,16 @@ describe('[REQ-FAQ-CITY-01] City-FAQ-Datenintegrität', () => {
         faq.id.startsWith(`city-${city.slug}-unique-`) && faq.pages?.includes(city.slug)
       );
       expect(uniqueFaqs.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('enthält für die ergänzten Local-Intent-Cities mindestens drei Unique-FAQs', () => {
+    const extendedCities = ['stuttgart', 'esslingen', 'tübingen', 'filderstadt', 'böblingen', 'sindelfingen', 'nürtingen', 'reutlingen', 'kirchheim-unter-teck', 'waiblingen', 'fellbach', 'metzingen', 'göppingen'];
+    for (const slug of extendedCities) {
+      const uniqueFaqs = faqsData.filter((faq) =>
+        faq.id.startsWith(`city-${slug}-unique-`) && faq.pages?.includes(slug)
+      );
+      expect(uniqueFaqs.length).toBeGreaterThanOrEqual(3);
     }
   });
 });

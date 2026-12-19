@@ -1705,6 +1705,84 @@
     ]
   },
   {
+    "id": "city-stuttgart-unique-3",
+    "question": "Kann ich in Stuttgart kurzfristig eine Box für heute Abend abholen?",
+    "answer": "Bei einer kurzfristigen Stuttgarter Feier prüfe ich zuerst die Verfügbarkeit. Für heute Abend reicht je nach Zimmer- oder Kellergröße oft eine kompakte JBL-Box. Schreib mir Datum, Gästezahl und Anlass, damit ich dir eine verfügbare Box oder ein passendes Paket bestätigen kann.",
+    "pages": ["stuttgart"]
+  },
+  {
+    "id": "city-esslingen-unique-3",
+    "question": "Welche Technik passt zu einer Esslinger Hochzeit in der Altstadt?",
+    "answer": "Für eine Esslinger Hochzeit plane ich Reden, Musik und Licht getrennt, damit Sprache klar bleibt und später getanzt werden kann. Je nach Saalgröße kombiniere ich eine Maui-Säule oder eine leistungsfähigere PA mit Mikrofon und Licht.",
+    "pages": ["esslingen"]
+  },
+  {
+    "id": "city-tübingen-unique-3",
+    "question": "Reicht für eine WG-Party in Tübingen eine Akku-Box?",
+    "answer": "Für eine Tübinger WG-Party in einem kleinen Raum reicht bei trockener Lage oft eine Akku-Box. Bei Gartenfeiern ohne Steckdose prüfe ich Laufzeit und Lautstärke; für größere Räume empfehle ich eine netzbetriebene PA.",
+    "pages": ["tübingen"]
+  },
+  {
+    "id": "city-filderstadt-unique-3",
+    "question": "Welche Technik ist für eine kurze Feier in Filderstadt am einfachsten?",
+    "answer": "Für eine kurze Feier in Filderstadt ist ein Plug-and-Play-Set aus Partybox, Mikrofon und Licht besonders praktisch. Ich passe die Komponenten an Raumgröße und Gästezahl an und weise dich bei der Abholung ein.",
+    "pages": ["filderstadt"]
+  },
+  {
+    "id": "city-böblingen-unique-3",
+    "question": "Kann ich für eine Böblinger Vereinsparty Partybox und Mikrofon kombinieren?",
+    "answer": "Für eine Böblinger Vereinsparty kombiniere ich Partybox und Funkmikrofon, wenn Ansagen und Musik einfach funktionieren sollen. Bei größeren Gästenzahlen oder tanzorientierten Räumen stelle ich zusätzlich eine stärkere PA zusammen.",
+    "pages": ["böblingen"]
+  },
+  {
+    "id": "city-sindelfingen-unique-3",
+    "question": "Reicht für eine Sindelfinger Vereinsfeier Licht ohne Nebel?",
+    "answer": "Für viele Sindelfinger Vereinsräume reicht ein PAR- oder Moving-Head-Set auch ohne Nebel, wenn die Location keine Nebelwirkung erlaubt. Ich prüfe Raumhöhe und Stromanschlüsse und stelle die Lichtanlage entsprechend zusammen.",
+    "pages": ["sindelfingen"]
+  },
+  {
+    "id": "city-nürtingen-unique-3",
+    "question": "Wie plane ich eine Gartenparty in Nürtingen ohne Steckdose?",
+    "answer": "Für eine Gartenparty in Nürtingen ohne Steckdose prüfe ich Akku-Laufzeit, Lautstärke und Beleuchtung. Eine Akku-Box und akkubetriebene LED-Lichter sind oft ausreichend; für mehrere Stunden und höhere Lautstärke ergänze ich eine Powerstation.",
+    "pages": ["nürtingen"]
+  },
+  {
+    "id": "city-reutlingen-unique-3",
+    "question": "Brauche ich für eine Reutlinger Trauung ein Funkmikrofon?",
+    "answer": "Für eine freie Trauung in Reutlingen empfehle ich ein Funkmikrofon, damit Trauredner und Brautpaar frei beweglich bleiben. Ich prüfe die Raumgröße und kombiniere das Mikrofon mit einer passenden PA oder Säule.",
+    "pages": ["reutlingen"]
+  },
+  {
+    "id": "city-kirchheim-unter-teck-unique-3",
+    "question": "Kann ich für einen Kirchheimer Keller einen Monitor für Reden nutzen?",
+    "answer": "Für Reden in einem Kirchheimer Keller reicht oft ein kleines Top oder eine kompakte Säule. Bei Bühne oder mehreren Rednern ergänze ich ein Mikrofon und einen passenden Monitor; ich prüfe deine Raumgröße vorab.",
+    "pages": ["kirchheim-unter-teck"]
+  },
+  {
+    "id": "city-waiblingen-unique-3",
+    "question": "Welche Technik brauche ich für eine mehrtägige Feier in Waiblingen?",
+    "answer": "Für eine mehrtägige Waiblinger Feier plane ich Stromanschlüsse, Auf- und Abbau sowie die Rückgabe zusammen. Ich stelle eine robuste PA- und Lichtlösung bereit und bespreche die Betriebszeit mit dir.",
+    "pages": ["waiblingen"]
+  },
+  {
+    "id": "city-fellbach-unique-3",
+    "question": "Kann ich für eine Fellbacher Feier am selben Tag Technik bekommen?",
+    "answer": "Bei einer kurzfristigen Fellbacher Anfrage prüfe ich zuerst Verfügbarkeit und Transport. Je nach Uhrzeit kann ein kompaktes Partybox- oder Lichtset am selben Tag zur Abholung bereit sein.",
+    "pages": ["fellbach"]
+  },
+  {
+    "id": "city-metzingen-unique-3",
+    "question": "Welche Technik hilft bei einer Metzinger Hochzeitsrede?",
+    "answer": "Für eine Metzinger Hochzeitsrede kombiniere ich ein Mikrofon mit einer klaren Säulen- oder PA-Anlage. Ich prüfe Raumgröße, Lautsprecherposition und Kabelweg, damit die Rede verständlich bleibt.",
+    "pages": ["metzingen"]
+  },
+  {
+    "id": "city-göppingen-unique-3",
+    "question": "Welche Strom- und Kabelwege sind in einem Göppinger Ballsaal wichtig?",
+    "answer": "Vor einer Ballsaalfeier in Göppingen prüfe ich Stromanschlüsse, Kabelwege und die Position von PA, Mikrofon und Licht. Ich stelle eine saubere und sichere Verbindung zusammen und erkläre dir den Aufbau bei der Abholung.",
+    "pages": ["göppingen"]
+  },
+  {
     "id": "tech-pakete-1",
     "question": "Welches Paket passt zu einer Geburtstagsparty in Stuttgart?",
     "answer": "Für bis zu 50 Gäste empfehle ich das Partypaket; für größere Räume das Veranstaltungspaket oder das ICOA-Party-Paket. Ich frage nach Gästezahl und Raum, bevor ich ein Paket festlege. <a href='/vermietung/pakete' class='text-[var(--color-accent)] hover:underline'>Pakete ansehen</a>. <a href='/ratgeber/welche-pa-anlage-fuer-wie-viele-personen' class='text-[var(--color-accent)] hover:underline'>Ratgeber: Welche PA-Anlage für wie viele Personen?</a>. <a href='/vermietung/veranstaltungspaket-stuttgart' class='text-[var(--color-accent)] hover:underline'>Veranstaltungspaket ansehen</a>. <a href='/vermietung/partypaket-stuttgart' class='text-[var(--color-accent)] hover:underline'>Partypaket ansehen</a>.",
