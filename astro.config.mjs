@@ -14,6 +14,9 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  redirects: {
+    '/pakete': '/vermietung/pakete',
+  },
   image: {
     service: {
       config: {

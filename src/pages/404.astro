@@ -1,0 +1,94 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+
+const teasers = [
+  {
+    title: "Komplettpakete",
+    description: "Sound und Licht als fertiges Set – abgestimmt auf deine Gästezahl, inklusive Kabel und Einweisung.",
+    price: "ab 130€ / Tag",
+    href: "/vermietung/pakete",
+    icon: "package",
+    cta: "Pakete ansehen",
+  },
+  {
+    title: "Sound & PA-Anlagen",
+    description: "Von der Partybox bis zum PA-System: die passende Beschallung für Geburtstag, Hochzeit oder Vereinsfeier.",
+    price: "ab 50€ / Tag",
+    href: "/vermietung#sound",
+    icon: "volume-up",
+    cta: "Sound ansehen",
+  },
+  {
+    title: "Partylicht & Lichtverleih",
+    description: "Moving Heads, PAR-Lichter und Nebel für die passende Stimmung – einzeln oder im Paket.",
+    price: "ab 50€ / Tag",
+    href: "/vermietung/partylicht",
+    icon: "light-bulb",
+    cta: "Licht ansehen",
+  },
+];
+---
+
+<Layout
+  title="Seite nicht gefunden | Sound & Licht Stuttgart"
+  description="Diese Seite gibt es nicht (mehr). Hier findest du Veranstaltungstechnik, Pakete und den direkten Weg zur Anfrage."
+  noIndex={true}
+>
+  <Navbar />
+
+  <section class="hero-gradient pt-40 pb-16 md:pt-48 md:pb-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="section-eyebrow">Fehler 404</span>
+      <h1 class="font-play text-4xl md:text-6xl font-bold mt-3 mb-6 gradient-text">Diese Seite gibt es leider nicht</h1>
+      <p class="text-[var(--color-text-muted)] text-lg md:text-xl max-w-2xl mx-auto mb-8">
+        Der Link ist möglicherweise veraltet oder die Seite wurde verschoben. Kein Problem – hier findest du schnell die passende Technik für deine Feier.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/vermietung" class="btn-primary">Zur Vermietung</a>
+        <a href="/#kontakt" class="btn-secondary">Kontakt aufnehmen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="section-eyebrow">Mein Angebot</span>
+        <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4 justify-center">Vielleicht suchst du das</h2>
+        <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">
+          Party- und Veranstaltungstechnik in Stuttgart und Umgebung – persönlich beraten, einfach abgeholt.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {teasers.map((item) => (
+          <a href={item.href} class="card-base p-6 group block hover:border-[var(--color-secondary)] transition-all duration-300">
+            <div class="icon-circle icon-circle-secondary mb-4">
+              <Icon name={item.icon} class="w-6 h-6" />
+            </div>
+            <p class="text-[var(--color-secondary)] text-sm font-semibold mb-2">{item.price}</p>
+            <h3 class="font-play text-2xl font-bold mb-3 group-hover:text-[var(--color-secondary)] transition-colors">{item.title}</h3>
+            <p class="text-[var(--color-text-muted)] mb-5">{item.description}</p>
+            <span class="text-[var(--color-secondary)] font-semibold text-sm">{item.cta} →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-12 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h2 class="font-play text-2xl font-bold mb-2">Du weißt schon, was du brauchst?</h2>
+          <p class="text-[var(--color-text-muted)]">Schick mir deine Anfrage mit Datum und gewünschter Technik – ich melde mich innerhalb von 12 Stunden.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="/vermietung#kontakt" class="btn-primary text-center">Anfrage senden</a>
+          <a href="tel:01711467491" class="btn-secondary text-center">Anrufen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
