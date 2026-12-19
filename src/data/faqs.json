@@ -2503,5 +2503,45 @@
     "pages": [
       "jbl-partybox-300-320"
     ]
+  },
+  {
+    "question": "Kann ich bei dir Veranstaltungstechnik oder Eventtechnik in Stuttgart mieten?",
+    "answer": "Ja. Von einzelnen Partyboxen und Mikrofonen bis zum kompletten Set mit PA und Licht – ich berate dich passend zu deinem Anlass. Die Abholung ist in Leinfelden-Echterdingen, inklusive Einweisung beim Aufbau.",
+    "pages": [
+      "index",
+      "vermietung",
+      "stuttgart"
+    ],
+    "id": "seo-veranstaltungstechnik-stuttgart",
+    "tags": [
+      "global"
+    ]
+  },
+  {
+    "question": "Bietest du auch Lichtverleih in Stuttgart an?",
+    "answer": "Ja. Zum <a href='/vermietung/partylicht' class='text-[var(--color-accent)] hover:underline'>Lichtverleih</a> gehören bei mir unter anderem LED-PAR-Scheinwerfer, Moving Heads, Lichtbars und Nebelmaschinen. Du kannst Lichttechnik einzeln mieten oder zusammen mit Sound als Komplettpaket.",
+    "pages": [
+      "index",
+      "vermietung",
+      "stuttgart"
+    ],
+    "id": "seo-lichtverleih-stuttgart",
+    "tags": [
+      "licht"
+    ]
+  },
+  {
+    "question": "Kann ich Licht und Musik zusammen als Paket mieten?",
+    "answer": "Ja, genau dafür sind meine <a href='/vermietung/pakete' class='text-[var(--color-accent)] hover:underline'>Komplettpakete</a> gedacht. Du bekommst aufeinander abgestimmte Lautsprecher und Lichttechnik in einem Set, inklusive Kabel und Einweisung.",
+    "pages": [
+      "index",
+      "vermietung",
+      "stuttgart"
+    ],
+    "id": "seo-licht-und-musik-paket",
+    "tags": [
+      "global",
+      "licht"
+    ]
   }
 ]

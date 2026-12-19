@@ -5,9 +5,11 @@ interface Props {
   title: string;
   description: string;
   details: string;
+  eyebrow?: string;
 }
 
-const { image, city, title, description, details } = Astro.props;
+const { image, city, title, description, details, eyebrow } = Astro.props;
+const eyebrowText = eyebrow ?? `Veranstaltungstechnik & Partytechnik in ${city}`;
 ---
 
 <section class="city-hero">
@@ -24,7 +26,7 @@ const { image, city, title, description, details } = Astro.props;
     <div class="max-w-7xl mx-auto px-4">
       <div class="max-w-3xl relative z-10">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase mb-4 block">
-          Partytechnik Vermietung {city}
+          {eyebrowText}
         </span>
         <h1 class="font-play text-4xl md:text-6xl lg:text-7xl font-bold mb-6 gradient-text">
           {title}
