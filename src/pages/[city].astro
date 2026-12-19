@@ -44,10 +44,10 @@ const einzelItems = (cityDataRaw?.einzelItems ?? [])
   .map(slug => productsBySlug[slug])
   .filter(Boolean);
 
-// Filter packages for CityPackages component
+// Allgemeine Pakete anzeigen, ICOA-Pakete ausschließlich in der eigenen Sektion
 const packages = allProducts
   .map(p => p.data)
-  .filter(p => p.category === 'Paket');
+  .filter(p => p.category === 'Paket' && !p.slug.startsWith('ld-icoa-'));
 
 // Defaults for optional prose fields
 const seoTitle = cityData.seoTitle || cityData.title || `PA-Anlage & Partybox mieten in ${cityName} | Sound & Licht Stuttgart`;

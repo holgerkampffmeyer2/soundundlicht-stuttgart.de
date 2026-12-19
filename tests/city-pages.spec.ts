@@ -40,6 +40,26 @@ test.describe('City Pages', () => {
         await expect(page.locator('text=anfragen').first()).toBeVisible({ timeout: 5000 });
       });
 
+      test('[REQ-CITY-PACKAGES-01] zeigt ICOA-Pakete nur in der ICOA-Sektion', async ({ page }) => {
+        const icoaSection = page.locator('section').filter({
+          has: page.getByRole('heading', { name: /LD Systems ICOA für/i }),
+        });
+
+        await expect(icoaSection).toHaveCount(1);
+
+        for (const slug of ['ld-icoa-party-paket', 'ld-icoa-club-paket', 'ld-icoa-top-paar']) {
+          await expect(icoaSection.locator(`a[href="/vermietung/${slug}"]`)).toHaveCount(1);
+        }
+
+        const generalPackageSection = page.locator('section').filter({
+          has: page.getByRole('heading', { name: 'Meine Komplettpakete', exact: true }),
+        });
+
+        for (const slug of ['ld-icoa-party-paket', 'ld-icoa-club-paket', 'ld-icoa-top-paar']) {
+          await expect(generalPackageSection.locator(`a[href="/vermietung/${slug}"]`)).toHaveCount(0);
+        }
+      });
+
       test('[REQ-CITY-04] hat geparstes JSON-LD mit Breadcrumb, Service und FAQ', async ({ page }) => {
         const nodes = await getJsonLdNodes(page);
         const types = jsonLdTypes(nodes);

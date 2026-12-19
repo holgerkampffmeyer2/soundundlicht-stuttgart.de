@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { getFaqsForPage } from './faqUtils';
+import faqsData from '../data/faqs.json';
+import citiesData from '../data/cities.json';
 
 const idsFor = (page: string) => getFaqsForPage(page).map((faq) => faq.id);
 
@@ -32,6 +34,75 @@ describe('[REQ-FAQ-01] getFaqsForPage', () => {
     const result = getFaqsForPage('nonexistent-page');
     expect(result.length).toBeGreaterThan(0);
     expect(result.every((faq) => faq.tags?.includes('global'))).toBe(true);
+  });
+});
+
+describe('[REQ-FAQ-CITY-01] City-FAQ-Datenintegrität', () => {
+  it('hat eindeutige FAQ-IDs', () => {
+    const ids = faqsData.map((faq) => faq.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('verwendet gültige und bekannte Seiten-Slugs in pages', () => {
+    const citySlugs = new Set(citiesData.map((city) => city.slug));
+    const knownPages = new Set([
+      ...citySlugs,
+      'index',
+      'vermietung',
+      'jbl-partybox-300-320',
+      'ld-maui-28g3',
+      'djpaket-fildern',
+      'veranstaltungspaket-stuttgart',
+      'ld-systems-icoa-series',
+      'ld-icoa-club-paket',
+      'ld-icoa-party-paket',
+      'ld-icoa-top-paar',
+      'partypaket-stuttgart',
+      'led-scheinwerfer',
+      'led-par-14leds',
+      'partylicht-moving-head',
+      'max-party-bar',
+      'led-bossfx-nebelmaschine',
+      'kls-laser-bar',
+      'nebelmaschinen',
+      'akku-party-paket',
+      'karaoke-paket',
+      'pakete',
+      'musikanlage',
+      'lautsprecher',
+      'pa-anlage',
+      'dj-equipment',
+      'partylicht',
+      'mini-party-beamer',
+      'mikrofon-mischpult',
+      'jbl-partybox-wireless-mic',
+      'powerstation',
+    ]);
+
+    const invalidAssignments = faqsData.flatMap((faq) =>
+      (faq.pages ?? [])
+        .filter((page) => knownPages.has(page) === false)
+        .map((page) => ({ id: faq.id, page }))
+    );
+
+    expect(invalidAssignments).toEqual([]);
+  });
+
+  it('beschränkt Sindelfingen-FAQs auf die Sindelfingen-Seite', () => {
+    const sindelfingenFaqs = faqsData.filter((faq) => faq.id.startsWith('city-sindelfingen-'));
+    expect(sindelfingenFaqs).toHaveLength(2);
+    for (const faq of sindelfingenFaqs) {
+      expect(faq.pages).toEqual(['sindelfingen']);
+    }
+  });
+
+  it('enthält für jede City mindestens zwei eindeutige manuelle FAQs', () => {
+    for (const city of citiesData) {
+      const uniqueFaqs = faqsData.filter((faq) =>
+        faq.id.startsWith(`city-${city.slug}-unique-`) && faq.pages?.includes(city.slug)
+      );
+      expect(uniqueFaqs.length).toBeGreaterThanOrEqual(2);
+    }
   });
 });
 
