@@ -209,7 +209,7 @@ const DEFAULTS: Record<string, string> = {
 };
 
 const defaultCls = DEFAULTS[name] || "w-6 h-6";
-const cls = className ? `${defaultCls} ${className}` : defaultCls;
+const cls = [...new Set(`${defaultCls} ${className ?? ""}`.trim().split(/\s+/).filter(Boolean))].join(" ");
 ---
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox={icon.viewBox} class={cls} {...(id ? { id } : {})} aria-hidden="true" set:html={icon.inner} />

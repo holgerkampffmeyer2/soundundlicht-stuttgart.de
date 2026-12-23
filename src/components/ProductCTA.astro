@@ -15,7 +15,7 @@ const { product, label = 'diesem Paket' } = Astro.props;
     <p class="text-[var(--color-text-muted)] mb-6">
       Stell uns eine Anfrage für {product.title} oder lass dich beraten.
     </p>
-    <button id={`request-now-${product.slug}`} class="btn-primary max-w-sm mx-auto mb-6">
+    <button type="button" id={`request-now-${product.slug}`} class="btn-primary max-w-sm mx-auto mb-6">
       <span class="flex items-center justify-center gap-2">
         <Icon name="email" class="w-5 h-5" />
         Jetzt anfragen

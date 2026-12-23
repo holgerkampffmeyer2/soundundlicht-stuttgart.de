@@ -206,7 +206,7 @@ const icoaHeroBrands = [...new Set([...(top.brands ?? []), ...(sub.brands ?? [])
             </ul>
             <div class="flex flex-col gap-2 mt-auto">
               <a href={pkg.detailPage} class="btn-secondary w-full text-center block">Details ansehen</a>
-              <button data-action="add-to-wishlist" data-slug={pkg.slug} class="btn-primary w-full !px-3" aria-pressed="false">
+              <button type="button" data-action="add-to-wishlist" data-slug={pkg.slug} class="btn-primary w-full !px-3" aria-pressed="false">
                 <span class="grid grid-cols-[auto_1fr] gap-4 items-start text-left">
                   <Icon name="heart" class="w-6 h-6 mt-0.5 shrink-0" />
                   <span class="text-base leading-tight">Merken</span>

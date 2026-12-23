@@ -35,7 +35,7 @@ const { images, title } = Astro.props;
       <!-- Thumbnails -->
       <div class="thumbnails-container">
         {images.map((image, index) => (
-          <button 
+          <button type="button" 
             class={`thumbnail ${index === 0 ? 'active' : ''}`}
             data-index={index}
             aria-label={`Bild ${index + 1} anzeigen`}
@@ -46,10 +46,10 @@ const { images, title } = Astro.props;
       </div>
 
       <!-- Navigation Arrows -->
-      <button class="gallery-nav prev" id="prevBtn" aria-label="Vorheriges Bild">
+      <button type="button" class="gallery-nav prev" id="prevBtn" aria-label="Vorheriges Bild">
         <Icon name="gallery-prev" />
       </button>
-      <button class="gallery-nav next" id="nextBtn" aria-label="Nächstes Bild">
+      <button type="button" class="gallery-nav next" id="nextBtn" aria-label="Nächstes Bild">
         <Icon name="gallery-next" />
       </button>
     </div>

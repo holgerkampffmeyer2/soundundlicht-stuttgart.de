@@ -13,7 +13,7 @@ const { threshold = 15, href = "#kontakt", productSlug } = Astro.props;
 <div class="sticky-merkliste sticky-merkliste-initial" data-threshold={threshold}>
   <div class="sticky-panel">
     {productSlug && (
-      <button class="sticky-panel-btn" data-action="add-to-wishlist" data-product-slug={productSlug} aria-pressed="false">
+      <button type="button" class="sticky-panel-btn" data-action="add-to-wishlist" data-product-slug={productSlug} aria-pressed="false">
         <Icon name="heart" class="w-4 h-4" />
         <span>Merken</span>
       </button>
@@ -22,7 +22,7 @@ const { threshold = 15, href = "#kontakt", productSlug } = Astro.props;
       <Icon name="email" class="w-4 h-4" />
       <span>Jetzt anfragen</span>
     </a>
-    <button class="sticky-panel-link relative" data-action="toggle-wishlist" aria-expanded="false">
+    <button type="button" class="sticky-panel-link relative" data-action="toggle-wishlist" aria-expanded="false">
       <Icon name="heart" class="w-5 h-5" />
        <span class="absolute -top-1.5 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center text-[9px] font-bold bg-[var(--color-accent)] text-[var(--color-bg)] rounded-full merkliste-badge hidden">0</span>
       <span>Merkliste betrachten</span>

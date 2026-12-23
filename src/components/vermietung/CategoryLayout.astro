@@ -99,7 +99,7 @@ const hasAddons = products.some((product) => isAddon(product));
                   ))}
                 </div>
               )}
-              <button data-action="add-to-wishlist" data-slug={product.slug} class="btn-primary w-full !px-3" aria-pressed="false">
+              <button type="button" data-action="add-to-wishlist" data-slug={product.slug} class="btn-primary w-full !px-3" aria-pressed="false">
                 <span class="grid grid-cols-[auto_1fr] gap-4 items-start text-left">
                   <Icon name="heart" class="w-6 h-6 mt-0.5 shrink-0" />
                   <span class="text-base leading-tight">Merken</span>
