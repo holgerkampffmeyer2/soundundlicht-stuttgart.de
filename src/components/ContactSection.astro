@@ -18,7 +18,7 @@ const {
   addressLocality = "Leinfelden-Echterdingen",
   addressNote,
   addressLabel = "Adresse (Abholung)",
-  secondaryButtonText = "Alle Details & Geräte ↗",
+  secondaryButtonText = "Alle Details & Geräte",
 } = Astro.props;
 ---
 
@@ -73,8 +73,9 @@ const {
         </svg>
         E-Mail senden
       </a>
-      <a href="/vermietung#kontakt" class="btn-secondary">
+      <a href="/vermietung#kontakt" class="btn-secondary inline-flex items-center justify-center gap-2">
         {secondaryButtonText}
+        <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" /></svg>
       </a>
     </div>
   </div>

@@ -94,7 +94,7 @@ Darfst du keinen Nebel einsetzen, kombiniere lieber:
 - **Wash-Moving-Heads** (wie dem [BeamZ MHL36 Set](/vermietung/partylicht-moving-head#beamz-mhl36))
 - **Flood-Panels** der [BossFX-2 Pro](/vermietung/led-bossfx-nebelmaschine)
 
-→ Die wirken auch **ohne Nebel** stark und erzeugen Fläche statt Strahlen.
+- Die wirken auch **ohne Nebel** stark und erzeugen Fläche statt Strahlen.
 
 ---
 

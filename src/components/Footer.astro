@@ -80,7 +80,7 @@ const technikGroups = [
               {ratgeberEntries.map((entry) => (
                 <li><a href={`/ratgeber/${entry.id}`} class={linkClass}>{entry.data.headline}</a></li>
               ))}
-              <li><a href="/ratgeber" class={`${linkClass} font-semibold`}>Alle Ratgeber →</a></li>
+              <li><a href="/ratgeber" class={`${linkClass} font-semibold inline-flex items-center gap-1`}>Alle Ratgeber <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></a></li>
             </ul>
           </div>
         )}
@@ -91,8 +91,8 @@ const technikGroups = [
             <li><a href="/faq" class={linkClass}>FAQ</a></li>
             <li><a href="/rss.xml" class={linkClass}>RSS Feed</a></li>
             <li><a href="/impressum" class={linkClass}>Impressum / Datenschutz</a></li>
-            <li><a href="https://holger-kampffmeyer.de/" target="_blank" rel="noopener" class={linkClass}>DJ Hulk – Electronic Music →</a></li>
-            <li><a href="https://medium.com/@holger.kampffmeyer/partytechnik-mieten-in-stuttgart-die-5-h%C3%A4ufigsten-fehler-und-warum-ich-meinen-eigenen-verleih-45c4189edbc6" target="_blank" rel="noopener" class={linkClass}>Tipps &amp; Tricks auf Medium →</a></li>
+            <li><a href="https://holger-kampffmeyer.de/" target="_blank" rel="noopener" class={`${linkClass} inline-flex items-center gap-1`}>DJ Hulk – Electronic Music <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></a></li>
+            <li><a href="https://medium.com/@holger.kampffmeyer/partytechnik-mieten-in-stuttgart-die-5-h%C3%A4ufigsten-fehler-und-warum-ich-meinen-eigenen-verleih-45c4189edbc6" target="_blank" rel="noopener" class={`${linkClass} inline-flex items-center gap-1`}>Tipps &amp; Tricks auf Medium <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></a></li>
           </ul>
           <div class="flex gap-4 mt-4">
             <a href="https://www.facebook.com/holgerkampffmeyerdj" target="_blank" rel="noopener noreferrer nofollow" class="social-link" aria-label="Facebook">

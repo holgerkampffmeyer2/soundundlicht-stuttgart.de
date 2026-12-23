@@ -39,7 +39,7 @@ const total = cities.length;
                  <span class="city-card-label">{cities.at(-1)!.name}</span>
                  <h3 class="city-card-title">{cities.at(-1)!.title}</h3>
                  <p class="city-card-desc">{cities.at(-1)!.description}</p>
-                 <span class="city-card-link">Zur Vermietung in {cities.at(-1)!.name} →</span>
+                 <span class="city-card-link inline-flex items-center gap-1">Zur Vermietung in {cities.at(-1)!.name} <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></span>
                </div>
              </a>
            )}
@@ -51,7 +51,7 @@ const total = cities.length;
                 <span class="city-card-label">{city.name}</span>
                 <h3 class="city-card-title">{city.title}</h3>
                 <p class="city-card-desc">{city.description}</p>
-                <span class="city-card-link">Zur Vermietung in {city.name} →</span>
+                <span class="city-card-link inline-flex items-center gap-1">Zur Vermietung in {city.name} <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></span>
               </div>
             </a>
           ))}
@@ -62,7 +62,7 @@ const total = cities.length;
               <span class="city-card-label">{cities[0].name}</span>
               <h3 class="city-card-title">{cities[0].title}</h3>
               <p class="city-card-desc">{cities[0].description}</p>
-              <span class="city-card-link">Zur Vermietung in {cities[0].name} →</span>
+              <span class="city-card-link inline-flex items-center gap-1">Zur Vermietung in {cities[0].name} <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></span>
             </div>
           </a>
         </div>

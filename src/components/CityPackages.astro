@@ -35,11 +35,15 @@ const sortedPackages = [...packages].sort((a, b) => (a.order ?? 99) - (b.order ?
           <p class="text-[var(--color-text-muted)] text-sm mb-4">{pkg.personRange || pkg.audienceDescription}</p>
           <ul class="text-[var(--color-text-muted)] text-sm space-y-1.5 mb-6 flex-1">
             {pkg.features.map((feature) => (
-              <li>✓ {feature}</li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <span>{feature}</span>
+              </li>
             ))}
           </ul>
-          <a href={pkg.detailPage} class="btn-primary text-center text-sm py-2.5 px-4 mt-auto">
-            Details &amp; Buchung ↗
+          <a href={pkg.detailPage} class="btn-primary inline-flex items-center justify-center gap-2 text-sm py-2.5 px-4 mt-auto">
+            Details &amp; Buchung
+            <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" /></svg>
           </a>
         </div>
       ))}

@@ -42,7 +42,7 @@ Ein klassischer DJ-Signalweg sieht so aus:
 
 1. **DJ-Mixer / Controller (MASTER OUT):** Von hier geht das Stereosignal (Links/Rechts) weiter. Wenn dein Pult symmetrische XLR- oder 6,3-mm-TRS-Ausgänge hat, nutze ich nach Möglichkeit symmetrische XLR-Kabel – das ist besonders bei längeren Kabelwegen störungsärmer als unsymmetrisches Cinch.
 2. **Optionales Mischpult (falls genutzt):** Wenn zusätzlich ein Mikrofon oder eine weitere Zuspielquelle sauber geregelt werden soll, läuft das Signal über ein [Yamaha-Mischpult](/vermietung/yamaha-mischpult) in die PA.
-3. **PA-Anlage (INPUT / SUB → TOP):** Bei Systemen mit Subwoofer (wie dem LD ICOA System) geht das Signal oft zuerst in den Subwoofer und von dort per Durchschleif-Ausgang (LINK / OUT / Hochpass) weiter in die Topteile – oder wird über das DSP-Preset sauber getrennt.
+3. **PA-Anlage (INPUT / SUB zum TOP):** Bei Systemen mit Subwoofer (wie dem LD ICOA System) geht das Signal oft zuerst in den Subwoofer und von dort per Durchschleif-Ausgang (LINK / OUT / Hochpass) weiter in die Topteile – oder wird über das DSP-Preset sauber getrennt.
 
 **Wichtige Reihenfolge beim Ein- und Ausschalten:** Immer zuerst Controller/Mixer und evtl. Mischpult einschalten und zum Schluss die Aktivlautsprecher. Beim Abbauen erst die Boxen ausmachen, dann das DJ-Pult – so vermeidest du lautes Knacken oder Ploppen auf den Speakern.
 

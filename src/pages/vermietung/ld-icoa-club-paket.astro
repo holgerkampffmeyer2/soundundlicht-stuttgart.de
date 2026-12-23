@@ -148,7 +148,9 @@ const videoJsonLdData = structuredClone(videoJsonLd(
         {packageFeatures.map((feature) => (
           <div class="bg-[var(--color-bg)] p-6 rounded-xl border border-[var(--color-border)] hover:border-[var(--color-secondary)] transition-all duration-300">
             <div class="flex items-start gap-3">
-              <span class="text-[var(--color-secondary)] text-2xl">✓</span>
+              <span class="text-[var(--color-secondary)] shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              </span>
               <p class="text-[var(--color-text)]" set:html={feature}></p>
             </div>
           </div>

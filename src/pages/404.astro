@@ -72,7 +72,7 @@ const teasers = [
             <p class="text-[var(--color-secondary)] text-sm font-semibold mb-2">{item.price}</p>
             <h3 class="font-play text-2xl font-bold mb-3 group-hover:text-[var(--color-secondary)] transition-colors">{item.title}</h3>
             <p class="text-[var(--color-text-muted)] mb-5">{item.description}</p>
-            <span class="text-[var(--color-secondary)] font-semibold text-sm">{item.cta} →</span>
+            <span class="text-[var(--color-secondary)] font-semibold text-sm inline-flex items-center gap-1">{item.cta} <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></span>
           </a>
         ))}
       </div>
