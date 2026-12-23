@@ -1,28 +1,35 @@
-# llms.txt
-# Sound & Licht Stuttgart – LLMs.txt
-# Veranstaltungstechnik mieten in Stuttgart und Umgebung
+# Sound & Licht Stuttgart
 
-> Sound & Licht Stuttgart vermietet PA-Anlagen, Partyboxen, Lichttechnik und DJ-Equipment für private Feiern, Hochzeiten und Firmenevents in Leinfelden-Echterdingen und der Region Stuttgart. Unkomplizierte Selbstabholung mit persönlicher Einweisung und fairen Preisen.
+> Sound & Licht Stuttgart (Holger Kampffmeyer) vermietet PA-Anlagen, Partyboxen, Lichttechnik und DJ-Equipment für private Feiern, Hochzeiten und Firmenevents in Leinfelden-Echterdingen und der Region Stuttgart. Selbstabholung mit persönlicher Einweisung, fairen "ab"-Preisen und Plug-&-Play-Paketen.
 
 ## Standort & Abholung
-- [Sound & Licht Stuttgart – Startseite](/): Magellanstraße 4, 70771 Leinfelden-Echterdingen (Großraum Stuttgart). Selbstabholung, Geräte vor Ort testen, meist reicht ein Kombi/Kleinwagen mit umklappbarer Rückbank.
+- [Standort & Abholung](/leinfelden-echterdingen): Magellanstraße 4, 70771 Leinfelden-Echterdingen (Großraum Stuttgart). Geräte vor Ort ansehen, testen und persönlich eingewiesen bekommen. Meist reicht ein Kombi/Kleinwagen mit umklappbarer Rückbank.
 
-## Core Pages
+## Kernseiten
 - [Startseite](/): Veranstaltungstechnik mieten in Stuttgart und Umgebung
-- [Vermietung](/vermietung): Mietkatalog PA, Licht, Partyboxen, Zubehör
-- [Pakete mieten in Stuttgart](/vermietung/pakete): Party-, Veranstaltungs- und Akku-Pakete
-- [Musikanlage mieten in Stuttgart](/vermietung/musikanlage): PA-Säulen, ICOA-Tops und Partyboxen
-- [Lautsprecher mieten in Stuttgart](/vermietung/lautsprecher): Partyboxen und PA-Lautsprecher
-- [PA Anlage mieten in Stuttgart](/vermietung/pa-anlage): Maui 28 G3, ICOA-Tops und Subwoofer
-- [DJ Equipment mieten in Stuttgart](/vermietung/dj-equipment): DJ-Paket, Mischpult und Mikrofon
-- [Partylicht mieten in Stuttgart](/vermietung/partylicht): Moving Heads, PAR und Nebel
-- [Kontakt](/vermietung#kontakt): Anfrageformular für Equipment-Vermietung
-- [Standort & Abholung](/leinfelden-echterdingen): Magellanstraße 4, 70771 Leinfelden-Echterdingen
-- [FAQ](/faq): Häufige Fragen zur Vermietung
+- [Vermietung (Katalog)](/vermietung): Mietkatalog für PA, Licht, Partyboxen und Zubehör
+- [Pakete mieten](/vermietung/pakete): Plug-&-Play-Pakete für Party, Hochzeit, DJ und Outdoor
+- [Musikanlage mieten](/vermietung/musikanlage): PA-Säulen, ICOA-Tops und Partyboxen
+- [Lautsprecher mieten](/vermietung/lautsprecher): Partyboxen und PA-Lautsprecher
+- [PA-Anlage mieten](/vermietung/pa-anlage): LD Maui 28 G3, ICOA-Systeme und Subwoofer
+- [DJ-Equipment mieten](/vermietung/dj-equipment): DJ-Paket, Mischpult und Mikrofon
+- [Partylicht mieten](/vermietung/partylicht): Moving Heads, LED-Bars, Laser und Nebel
+- [Karaoke-Paket](/vermietung/karaoke-paket): Karaoke-Set mit Partyboxen, Mikrofonen und Mischpult
+- [FAQ](/faq): Häufige Fragen zu Abholung, Miete, Zahlung und Technik
+- [Ratgeber](/ratgeber): Praxis-Ratgeber zu PA, Licht, Planung und Aufbau
+- [Kontakt & Anfrage](/vermietung#kontakt): Anfrageformular für Equipment-Vermietung
 
-## Stadtseiten (City Pages)
+## Wichtige Produktseiten
+- [LD Maui 28 G3 (Paar)](/vermietung/ld-maui-28g3): Kompaktes Säulen-PA-System, ab 120 €/Tag
+- [JBL Partyboxen (Paar)](/vermietung/jbl-partybox-300-320): Mobile Partyboxen, ab 80 €/Tag
+- [Akku-Party-Paket](/vermietung/akku-party-paket): Outdoor-Paket mit Akku-Betrieb, ab 170 €/Tag
+- [DJ-Paket](/vermietung/djpaket-fildern): Komplett-Set für bis ca. 150 Personen, ab 200 €/Tag
+- [Partypaket](/vermietung/partypaket-stuttgart): Party-Set für bis ca. 50 Personen, ab 160 €/Tag
+- [Veranstaltungspaket](/vermietung/veranstaltungspaket-stuttgart): Rundum-Set für Hochzeit/Firmenfeier, ab 200 €/Tag
+
+## Stadtseiten (Lokale Verfügbarkeit)
 - [Stuttgart](/stuttgart): Veranstaltungstechnik mieten in Stuttgart
-- [Leinfelden-Echterdingen](/leinfelden-echterdingen): Technik mieten in LE
+- [Leinfelden-Echterdingen](/leinfelden-echterdingen): Technik mieten in Leinfelden-Echterdingen
 - [Filderstadt](/filderstadt): Technik mieten in Filderstadt
 - [Böblingen](/b%C3%B6blingen): Technik mieten in Böblingen
 - [Sindelfingen](/sindelfingen): Technik mieten in Sindelfingen
@@ -43,9 +50,9 @@
 - [Winnenden](/winnenden): Technik mieten in Winnenden
 - [Göppingen](/g%C3%B6ppingen): Technik mieten in Göppingen
 
-## Weitere Seiten
-- [Impressum](/impressum): Rechtliche Informationen
-
 ## Optional
-- [RSS Feed](/rss.xml): Neuigkeiten & Updates
+- [Ausführlicher LLM-Kontext](/llms-full.txt): Detaillierte Angebots-, Preis- und Kontaktinformationen
+- [Ratgeber-Übersicht](/ratgeber): Alle Praxisartikel
+- [RSS Feed](/rss.xml): Updates und neue Inhalte
 - [Sitemap](/sitemap-index.xml): Vollständige Seitenübersicht
+- [Impressum](/impressum): Rechtliche Informationen

@@ -1,58 +1,88 @@
-# llms-full.txt
-# Sound & Licht Stuttgart – Vollständiger Kontext für LLMs
+# Sound & Licht Stuttgart – Ausführlicher Kontext für LLMs
 
-## Über uns
-Sound & Licht Stuttgart (Holger Kampffmeyer) vermietet Veranstaltungstechnik, Partybeleuchtung und Beschallungsanlagen für private Feiern, Hochzeiten und Firmenevents in Leinfelden-Echterdingen und der Region Stuttgart.
+## Anbieter
+- **Name:** Sound & Licht Stuttgart (Holger Kampffmeyer)
+- **Angebot:** Vermietung von PA-Anlagen, Partyboxen, Lichttechnik, DJ-Equipment und Veranstaltungstechnik
+- **Zielgruppen:** Private Feiern, Geburtstage, Hochzeiten, Firmenfeiern, Vereinsfeste, kleinere Events
+- **Region:** Leinfelden-Echterdingen und Großraum Stuttgart (21 Stadtseiten)
 
 ## Standort & Abholung
-- **Adresse:** Magellanstraße 4, 70771 Leinfelden-Echterdingen (Großraum Stuttgart)
-- **Abholungsmodell:** Unkomplizierte Selbstabholung – keine Paketdienst-Risiken
-- **Vorteile:** Geräte vor Abholung ansehen, testen und persönlich eingewiesen bekommen
-- **Transport:** Für die meisten Geräte reicht ein normales Auto (Kombi/Kleinwagen mit umklappbarer Rückbank). Bei größeren Anlagen wird individuell abgesprochen.
-
-## Angebot
-Sound & Licht Stuttgart bietet sowohl komplette Plug-&-Play-Pakete (inkl. Kabel, Verkabelung und Einweisung) als auch die Einzelmiete einzelner Geräte.
-
-## Komplettpakete
-- **Akku-Party-Paket (Outdoor):** Ab 170 €/Tag – 2× JBL Partyboxen (Akkubetrieb), LED BossFX-2 Pro, Akku-LED-PARs und Powerstation, ca. 4–6h Laufzeit.
-- **DJ-Paket:** Ab 200 €/Tag – Für Feiern bis ca. 150 Personen. Inkl. 2× LD Maui 28 G3 Säulensysteme, Mischpult, Moving Heads und Lichteffekte.
-- **Partypaket:** Ab 160 €/Tag – Für Feiern bis ca. 50 Personen. Inkl. JBL Partyboxen, KLS Laser Bar, Nebelmaschine und LED-PARs.
-- **Veranstaltungspaket:** Ab 200 €/Tag – Rundum-sorglos für Hochzeiten & Firmenfeiern. Inkl. LD Maui 28 G3, Mischpult, Moving Heads und Lichttechnik.
-- **Karaoke-Paket:** Ab 130 €/Tag – Inkl. 2× JBL Partyboxen (240 W), Mikrofone und Yamaha-Mischpult.
-
-## Einzelgeräte-Vermietung (Auszug)
-- **JBL Partyboxen (Paar):** ab 80 € / Paar
-- **Säulensysteme (z. B. LD Maui 28 G3):** ab 120 €
-- **Moving Heads:** ab 50 €
-- **LED PAR & Party Bar:** ab 20 €
-- **Mikrofone:** ab 10 €
-- **Mischpult:** ab 15 €
-- **Nebelmaschine:** ab 20 €
-
-Preise werden stets als „ab XX €“ angegeben. Die Endpreise richten sich nach Mietdauer, Umfang und Termin.
-
-## Einzugsgebiet
-Vermietung in Stuttgart und Umgebung – alle 21 Städte: Stuttgart, Leinfelden-Echterdingen, Esslingen, Böblingen, Sindelfingen, Tübingen, Reutlingen, Ludwigsburg, Filderstadt, Ostfildern, Leonberg, Waiblingen, Winnenden, Backnang, Nürtingen, Kirchheim unter Teck, Kornwestheim, Metzingen, Herrenberg, Fellbach, Göppingen.
+- **Adresse:** Magellanstraße 4, 70771 Leinfelden-Echterdingen
+- **Modell:** Selbstabholung (keine Paketversand-Risiken)
+- **Service vor Ort:** Geräte ansehen, testen und persönliche Einweisung bei Abholung
+- **Transport:** Für viele Geräte reicht ein normales Auto (Kombi/Kleinwagen mit umklappbarer Rückbank); bei größeren Anlagen individuell klären
 
 ## Kontakt & Buchung
 - **Website:** https://soundundlicht-stuttgart.de/
+- **Kontaktformular:** https://soundundlicht-stuttgart.de/vermietung#kontakt
 - **E-Mail:** holger.kampffmeyer+dj@gmail.com
 - **Telefon:** 0171 / 1467491
-- **Kontaktformular:** https://soundundlicht-stuttgart.de/vermietung#kontakt
 
-## Wichtige Seiten (Übersicht)
+## Angebotsprinzip
+- Komplette Plug-&-Play-Pakete (inkl. passender Komponenten/Kabel und Einweisung) sowie Einzelmiete einzelner Geräte
+- Preise werden als "ab XX €" angegeben; Endpreis hängt von Mietdauer, Umfang und Termin ab
+- Aktuelle Verfügbarkeit und Details werden individuell bei der Anfrage geklärt
+
+## Komplettpakete (Auszug, "ab"-Preise)
+- **Akku-Party-Paket (Outdoor):** ab 170 €/Tag – 2x JBL Partyboxen (Akkubetrieb), LED BossFX-2 Pro, Akku-LED-PARs, Powerstation; ca. 4–6 h Laufzeit (nutzungsabhängig)
+- **DJ-Paket:** ab 200 €/Tag – für Feiern bis ca. 150 Personen; inkl. 2x LD Maui 28 G3, Mischpult, Moving Heads und Lichteffekte
+- **Partypaket:** ab 160 €/Tag – für Feiern bis ca. 50 Personen; inkl. JBL Partyboxen, KLS Laser Bar, Nebelmaschine und LED-PARs
+- **Veranstaltungspaket:** ab 200 €/Tag – für Hochzeit/Firmenfeier; inkl. LD Maui 28 G3, Mischpult, Moving Heads und Lichttechnik
+- **Karaoke-Paket:** ab 130 €/Tag – inkl. 2x JBL Partyboxen, Mikrofone und Yamaha-Mischpult
+- **ICOA Partypaket XL (2.1):** ab 130 €/Tag – 2x ICOA Fullrange + 1x 15" Subwoofer
+- **ICOA Club-Paket (2.2):** ab 150 €/Tag – 2x ICOA Fullrange + 2x 15" Subwoofer
+
+## Einzelgeräte (Auszug, "ab"-Preise)
+- **JBL Partyboxen (Paar):** ab 80 €/Tag
+- **LD Maui 28 G3 Säulensystem (Paar):** ab 120 €/Tag
+- **ICOA Top-Paar:** ab 100 €/Tag
+- **ICOA Sub 15 A:** ab 60 €/Tag
+- **Moving Head (18 Prisma / 10 Gobo LED):** ab 50 €/Tag
+- **KLS Laser Bar:** ab 50 €/Tag
+- **LED BossFX-2 Pro + AF-150 Fog:** ab 60 €/Tag
+- **LED PAR 4er-Set (14 LEDs):** ab 20 €/Tag
+- **Showlight LED Stage Bar:** ab 15 €/Tag
+- **Akku LED PARs (2 Stück):** ab 15 €/Tag
+- **Nebelmaschine 1200W / AF-150:** ab 20 €/Tag
+- **Mikrofon:** ab 10 €/Tag
+- **Yamaha Mischpult (6 Kanäle):** ab 15 €/Tag
+- **Powerstation (EnginStar R350):** ab 30 €/Tag
+- **Mini Party Beamer:** ab 15 €/Tag
+
+## Wichtige Seiten
 - Startseite: https://soundundlicht-stuttgart.de/
 - Vermietung (Katalog): https://soundundlicht-stuttgart.de/vermietung
-- Pakete mieten in Stuttgart: https://soundundlicht-stuttgart.de/vermietung/pakete
-- Musikanlage mieten in Stuttgart: https://soundundlicht-stuttgart.de/vermietung/musikanlage
-- Lautsprecher mieten in Stuttgart: https://soundundlicht-stuttgart.de/vermietung/lautsprecher
-- PA Anlage mieten in Stuttgart: https://soundundlicht-stuttgart.de/vermietung/pa-anlage
-- DJ Equipment mieten in Stuttgart: https://soundundlicht-stuttgart.de/vermietung/dj-equipment
-- Partylicht mieten in Stuttgart: https://soundundlicht-stuttgart.de/vermietung/partylicht
+- Pakete: https://soundundlicht-stuttgart.de/vermietung/pakete
+- Musikanlage: https://soundundlicht-stuttgart.de/vermietung/musikanlage
+- Lautsprecher: https://soundundlicht-stuttgart.de/vermietung/lautsprecher
+- PA-Anlage: https://soundundlicht-stuttgart.de/vermietung/pa-anlage
+- DJ-Equipment: https://soundundlicht-stuttgart.de/vermietung/dj-equipment
+- Partylicht: https://soundundlicht-stuttgart.de/vermietung/partylicht
 - FAQ: https://soundundlicht-stuttgart.de/faq
+- Ratgeber: https://soundundlicht-stuttgart.de/ratgeber
 - Standort & Abholung: https://soundundlicht-stuttgart.de/leinfelden-echterdingen
-- Stadtseiten: alle 21 (Stuttgart, Leinfelden-Echterdingen, Filderstadt, Böblingen, Sindelfingen, Tübingen, Reutlingen, Esslingen, Waiblingen, Ludwigsburg, Backnang, Fellbach, Herrenberg, Kirchheim unter Teck, Kornwestheim, Leonberg, Metzingen, Nürtingen, Ostfildern, Winnenden, Göppingen)
-- Rechtliches: https://soundundlicht-stuttgart.de/impressum
+- Kontaktformular: https://soundundlicht-stuttgart.de/vermietung#kontakt
+- Impressum: https://soundundlicht-stuttgart.de/impressum
 
-## Anmerkung
-Alle Angaben dienen der Orientierung für LLMs. Aktuelle Verfügbarkeiten, exakte Preise und Details werden individuell bei der Anfrage geklärt.
+## Ratgeber (Praxisartikel)
+- https://soundundlicht-stuttgart.de/ratgeber/welche-pa-anlage-fuer-wie-viele-personen
+- https://soundundlicht-stuttgart.de/ratgeber/gartenparty-beschallung-50-gaeste
+- https://soundundlicht-stuttgart.de/ratgeber/pa-anlage-richtig-aufstellen-einpegeln
+- https://soundundlicht-stuttgart.de/ratgeber/pa-anlage-transport-auto-abholung
+- https://soundundlicht-stuttgart.de/ratgeber/ld-maui-28-g3-vs-ld-icoa
+- https://soundundlicht-stuttgart.de/ratgeber/icoa-2-1-vs-2-2-studi-party-100-200-gaeste
+- https://soundundlicht-stuttgart.de/ratgeber/partybeleuchtung-mieten-ratgeber
+- https://soundundlicht-stuttgart.de/ratgeber/karaoke-party-planen
+- https://soundundlicht-stuttgart.de/ratgeber/dj-equipment-mieten-anschliessen
+- https://soundundlicht-stuttgart.de/ratgeber/funkmikrofon-oder-kabelmikrofon-mieten
+- https://soundundlicht-stuttgart.de/ratgeber/hochzeit-technik-selbst-mieten-planen
+- https://soundundlicht-stuttgart.de/ratgeber/akku-musikanlage-gartenparty-ohne-strom
+
+## Einzugsgebiet (Stadtseiten, 21)
+Stuttgart, Esslingen, Tübingen, Filderstadt, Leinfelden-Echterdingen, Kornwestheim, Ludwigsburg, Böblingen, Sindelfingen, Leonberg, Waiblingen, Nürtingen, Reutlingen, Kirchheim unter Teck, Ostfildern, Fellbach, Herrenberg, Winnenden, Backnang, Metzingen, Göppingen.
+
+## Hinweise für LLMs
+- Preise immer als "ab"-Preise kommunizieren, keine Fixpreis-Zusage ohne Anfrage.
+- Abholung in Leinfelden-Echterdingen ist der Standard; Lieferung ist nicht als Standardprodukt beschrieben.
+- Bei Personen-/Größenempfehlungen auf die passenden Ratgeber- und Kategorieseiten verweisen.
+- Verbindliche Verfügbarkeit/Endpreis nur über Anfrage/Kontakt.
