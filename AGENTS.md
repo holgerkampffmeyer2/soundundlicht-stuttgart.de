@@ -34,6 +34,7 @@ Astro 7.x SSG-Website für Veranstaltungstechnik-Verleih (PA-Anlagen, Partyboxen
 - `pnpm run lint` — ESLint code linting (mit Cache, `.eslintcache`)
 - `pnpm run lint:agent` — ESLint kompakt (`--format unix --quiet --cache`), token-optimiert für LLM/Agent-Checks (bevorzugt)
 - `pnpm test` — Unit-Tests (Vitest, `--pool=forks`)
+- `pnpm run validate:html` — HTML-Validierung via validatehtml.com (manuell: erste 5 URLs aus `public/urllist.txt`; mit Pfaden wie `dist/index.html` auch lokal vor dem Push, `--all` / `--limit N` / `--fail-on-warning` möglich)
 - `npx playwright test` — E2E-Tests (Playwright)
 - `pnpm run update-reviews` — Google-Rezensionen via Playwright-Scraper (angemeldete Session, Profil unter `~/.cache/sls-gmaps-profile`) in `src/data/google-reviews.json` aktualisieren (einmalig `pnpm run gmaps:login` ausführen; `--dry-run` zeigt nur den geplanten Ablauf)
 
@@ -47,6 +48,7 @@ Build output: `dist/` (static HTML + sitemap), `dist/marketplace.json` (JSON-Pro
 
 ## Definition of Done
 - Nach Quellcode-Änderungen: `pnpm run lint:agent && pnpm run check && pnpm run build` (Tests falls betroffen)
+- Vor Push (manuell bei Bedarf, für geänderte Seiten): `pnpm run validate:html dist/<geänderte-seite>.html` (HTML-Check der gebauten Datei über validatehtml.com; Exit-Code 1 bei Spec-Errors, mit `--fail-on-warning` auch bei Warnungen; ohne Argumente werden die ersten 5 Live-URLs aus `public/urllist.txt` geprüft)
 - Nach reinen .md-Änderungen: direkt push (kein lint/build)
 - Keine offenen TODOs im finalen Code hinterlassen
 
