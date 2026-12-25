@@ -21,7 +21,16 @@ export function initStickyMerkliste(): void {
   const c = cta;
 
   const threshold = parseInt(c.dataset.threshold || '15', 10);
+  const requestBtn = c.querySelector<HTMLElement>('[data-action="request-now"]');
+  const contactForm = document.querySelector<HTMLElement>('#kontakt .contact-form');
   let ticking = false;
+
+  function syncRequestButton(): void {
+    if (!requestBtn || !contactForm) return;
+    const rect = contactForm.getBoundingClientRect();
+    const formVisible = rect.top < window.innerHeight * 0.75 && rect.bottom > 0;
+    requestBtn.classList.toggle('is-hidden', formVisible);
+  }
 
   function onScroll(): void {
     const scrollY = window.scrollY;
@@ -29,6 +38,7 @@ export function initStickyMerkliste(): void {
     const docH = document.documentElement.scrollHeight;
     const scrollPercent = (scrollY / (docH - viewportH)) * 100;
     c.classList.toggle('visible', scrollPercent > threshold);
+    syncRequestButton();
   }
 
   window.addEventListener('scroll', () => {
@@ -44,6 +54,11 @@ export function initStickyMerkliste(): void {
   document.addEventListener('toggle-merkliste', updateBadge);
   document.addEventListener('merkliste-prefill', updateBadge);
   updateBadge();
+
+  syncRequestButton();
+  window.addEventListener('load', syncRequestButton);
+  window.addEventListener('pageshow', syncRequestButton);
+  window.addEventListener('hashchange', syncRequestButton);
 
   function syncAddButton(): void {
     const addBtn = document.querySelector<HTMLButtonElement>('[data-action="add-to-wishlist"][data-product-slug]');

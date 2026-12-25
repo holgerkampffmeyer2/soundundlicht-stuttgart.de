@@ -39,6 +39,11 @@ test.describe('Merkliste functionality', () => {
     await page.waitForSelector('#kontakt');
     await expect(page.locator('#kontakt')).toBeInViewport();
 
+    const stickyPanel = page.locator('.sticky-merkliste');
+    await expect(stickyPanel).toHaveClass(/visible/);
+    await expect(stickyPanel.locator('[data-action="request-now"]')).toBeHidden();
+    await expect(stickyPanel.locator('[data-action="toggle-wishlist"]')).toBeVisible();
+
     const messageTextarea = page.locator('#message');
     const textareaValue = await messageTextarea.inputValue();
     expect(textareaValue).toContain(productTitle ?? '');
@@ -270,10 +275,41 @@ test.describe('Merkliste functionality', () => {
     await page.waitForSelector('#kontakt');
     await expect(page.locator('#kontakt')).toBeInViewport();
 
+    const stickyPanel = page.locator('.sticky-merkliste');
+    await expect(stickyPanel).toHaveClass(/visible/);
+    await expect(stickyPanel.locator('[data-action="request-now"]')).toBeHidden();
+    await expect(stickyPanel.locator('[data-action="toggle-wishlist"]')).toBeVisible();
+
     const messageTextarea = page.locator('#message');
     const textareaValue = await messageTextarea.inputValue();
     expect(textareaValue).toContain('Karaoke-Paket');
     expect(textareaValue).toContain('JBL PartyBox Wireless Mic');
     expect(textareaValue).toMatch(/€/);
+  });
+
+  test('[REQ-MERKLISTE-01] should hide sticky request button at the contact form and restore it on scroll up', async ({ page }) => {
+    await page.goto('/vermietung');
+    await page.waitForSelector('#kontakt .contact-form');
+
+    const stickyPanel = page.locator('.sticky-merkliste');
+    const requestBtn = stickyPanel.locator('[data-action="request-now"]');
+
+    await page.evaluate(() => {
+      window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) * 0.25);
+    });
+    await expect(stickyPanel).toHaveClass(/visible/);
+    await expect(requestBtn).toBeVisible();
+    await expect(page.locator('#kontakt .contact-form')).not.toBeInViewport();
+
+    await requestBtn.click();
+    await expect(page.locator('#kontakt')).toBeInViewport();
+    await expect(requestBtn).toBeHidden();
+    await expect(stickyPanel.locator('[data-action="toggle-wishlist"]')).toBeVisible();
+    await expect(page.locator('.contact-form .form-submit')).toBeVisible();
+
+    await page.evaluate(() => {
+      window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) * 0.25);
+    });
+    await expect(requestBtn).toBeVisible();
   });
 });

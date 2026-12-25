@@ -47,6 +47,7 @@ Herz-Icon via `Icon.astro` (`name="heart"`) – kein hardcodiertes SVG.
 
 - **Badge-Sync beim Laden:** Alle `.merkliste-badge` (Navbar + Sticky) werden bei jedem Seitenaufruf aus localStorage synchronisiert (`Layout.astro`, `pageshow`/`astro:page-load`) – nicht nur nach Client-Events.
 - **Auto-Open:** "Merken" auf Paketkacheln (`PackageCardGrid.astro`) und der "Jetzt anfragen"-CTA auf Produktseiten (`ProductCTA.astro`) öffnen den Drawer automatisch per `toggle-merkliste`. `WishlistButton.astro` (Einzel-Produktseiten) fügt nur hinzu, ohne den Drawer zu öffnen.
+- **Sticky-CTA beim Kontaktformular:** Der Button "Jetzt anfragen" im `StickyMerkliste`-Panel wird ausgeblendet, solange `#kontakt .contact-form` im Viewport liegt – so erscheint neben dem Formular-Submit nicht doppelt ein Anfrage-Button. "Merkliste betrachten" bleibt sichtbar; beim Hochscrollen kehrt der Button zurück.
 
 ## Data-Actions
 
