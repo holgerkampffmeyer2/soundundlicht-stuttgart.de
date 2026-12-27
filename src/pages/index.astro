@@ -180,7 +180,7 @@ const featuredEquipment = featuredEquipmentSlugs
     </div>
   </section>
 
-  <!-- So einfach geht's: Zweispaltig -->
+  <!-- Bluetooth und Einstieg ohne Vorkenntnisse -->
   <section class="section-padding bg-[var(--color-bg)]">
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
       <!-- Linke Spalte: Musik vom Handy -->
@@ -221,10 +221,10 @@ const featuredEquipment = featuredEquipmentSlugs
       <div class="animate-on-scroll">
         <span class="section-eyebrow">Das erste Mal Technik mieten?</span>
         <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4">
-          So einfach geht's.
+          Auch ohne Vorkenntnisse startklar
         </h2>
         <p class="text-[var(--color-text-muted)] text-lg mb-6">
-          Du brauchst keine Vorkenntnisse. Bei der Abholung zeige ich dir Aufbau, Anschlüsse und Bedienung.
+          Bei der Abholung zeige ich dir Aufbau, Anschlüsse und Bedienung.
         </p>
         <ul class="text-[var(--color-text-muted)] grid grid-cols-1 gap-3">
           <li class="flex items-center gap-2">
@@ -286,9 +286,6 @@ const featuredEquipment = featuredEquipmentSlugs
   <!-- Ratgeber Section -->
   <RatgeberTeaser />
 
-  <!-- FAQ Section -->
-  <FAQSection faqs={indexFaqs} id="faq" />
-
   <!-- DJ Section -->
   <section class="section-padding bg-[var(--color-bg)]">
     <div class="max-w-4xl mx-auto text-center animate-on-scroll">
@@ -308,6 +305,9 @@ const featuredEquipment = featuredEquipmentSlugs
       </a>
     </div>
   </section>
+
+  <!-- FAQ Section -->
+  <FAQSection faqs={indexFaqs} id="faq" />
 
   <ContactSection
     title="Verfügbarkeit prüfen"
