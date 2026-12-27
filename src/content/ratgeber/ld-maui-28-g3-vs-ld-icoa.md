@@ -1,5 +1,5 @@
 ---
-title: "LD Systems MAUI 28 G3 vs. ICOA: Säulen-PA oder Subwoofer-System mieten?"
+title: "LD MAUI 28 G3 vs. ICOA: Welche PA passt?"
 headline: "LD Systems MAUI 28 G3 vs. ICOA: Welche PA-Anlage passt zu deiner Veranstaltung?"
 description: "Hochzeit, Bandprobe, Stadtteilfest oder Rave? Ich vergleiche die kompakte Säulen-PA LD MAUI 28 G3 mit dem druckvollen LD ICOA-System (12\" Top + 15\" Sub) für deine Veranstaltung in Stuttgart."
 pubDate: 2026-12-06

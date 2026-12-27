@@ -1,5 +1,5 @@
 ---
-title: "Welche PA-Anlage für 30, 80 oder 150 Personen? Watt, Schalldruck & Kaufberatung"
+title: "PA-Anlage für 30, 80 oder 150 Personen"
 headline: "Wie viel Watt und welche Anlage brauche ich für 30, 80 oder 150 Personen?"
 description: "Wie viel Watt braucht eine Musikanlage für 30, 80 oder 150 Gäste? Ich erkläre, warum Watt-Zahlen täuschen und welches Sound-Paket in Stuttgart wirklich zu deiner Feier passt."
 pubDate: 2026-12-06

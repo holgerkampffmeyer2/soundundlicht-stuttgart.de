@@ -1,5 +1,5 @@
 ---
-title: "PA-Anlage richtig aufstellen & einpegeln: Rückkopplung, Dröhnen & Verzerrung vermeiden"
+title: "PA-Anlage aufstellen & einpegeln"
 headline: "PA-Anlage richtig aufstellen & einpegeln: So vermeidest du Rückkopplung, Dröhnen & Verzerrung"
 description: "Musikanlage selbst aufgebaut, aber der Sound dröhnt oder pfeift? Ich zeige dir in 5 Schritten, wie du Lautsprecher, Subwoofer, Mischpult & Mikrofone richtig aufstellst und einpegelst."
 pubDate: 2026-12-06
@@ -66,11 +66,11 @@ Pfeifende Rückkopplungen (Feedback) entstehen, wenn das Mikrofon den Ton aus de
 
 ## 5. Kurz-Checkliste für deinen Soundcheck vor der Party
 
-- [ ] Stative & Sicherheit: Stehen alle Stative breitbeinig, fest angezogen und nicht mitten in Laufwegen? Kabel sauber am Rand verlegt oder abgeklebt?
-- [ ] Höhe geprüft: Strahlen die Topteile über die Köpfe der Gäste hinweg?
-- [ ] DSP-Preset kontrolliert: Bei Kombination mit Subwoofer steht das Topteil auf Satellit / Sub-Modus, damit es keine tiefen Bässe doppelt spielt.
-- [ ] Clip-LEDs im Blick: Bei maximaler Partylautstärke blinkt die Limiter-Anzeige höchstens kurz bei Bass-Spitzen, leuchtet aber nicht dauerhaft rot.
-- [ ] Mikrofon-Test gemacht: Einmal aus der normalen Sprechposition im Raum besprochen, ohne Pfeifen und gut verständlich.
+- Stative & Sicherheit: Stehen alle Stative breitbeinig, fest angezogen und nicht mitten in Laufwegen? Kabel sauber am Rand verlegt oder abgeklebt?
+- Höhe geprüft: Strahlen die Topteile über die Köpfe der Gäste hinweg?
+- DSP-Preset kontrolliert: Bei Kombination mit Subwoofer steht das Topteil auf Satellit / Sub-Modus, damit es keine tiefen Bässe doppelt spielt.
+- Clip-LEDs im Blick: Bei maximaler Partylautstärke blinkt die Limiter-Anzeige höchstens kurz bei Bass-Spitzen, leuchtet aber nicht dauerhaft rot.
+- Mikrofon-Test gemacht: Einmal aus der normalen Sprechposition im Raum besprochen, ohne Pfeifen und gut verständlich.
 
 Wenn du noch unsicher bist, welche Anlagengröße zu deiner Gästezahl passt, findest du Orientierung im Ratgeber [Welche PA-Anlage für wie viele Personen?](/ratgeber/welche-pa-anlage-fuer-wie-viele-personen).
 

@@ -1,5 +1,5 @@
 ---
-title: "Musikanlage & Licht im eigenen Auto transportieren: Was passt in Kleinwagen, Kombi oder Transporter?"
+title: "Musikanlage & Licht im Auto transportieren"
 headline: "Musikanlage & Licht im eigenen Auto transportieren: Was passt in Kleinwagen, Kombi oder Transporter?"
 description: "Passt die gemietete PA-Anlage oder PartyBox in mein Auto? Ich zeige dir, welche Technik in Kleinwagen, Kombi oder Transporter passt – inkl. Packtipps für die Abholung in Leinfelden-Echterdingen."
 pubDate: 2026-12-06

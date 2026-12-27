@@ -97,11 +97,11 @@ Mehr zur Entscheidung zwischen Kabel und Funk findest du im Ratgeber [Kabelmikro
 
 ## Checkliste: 15 Minuten vor dem Start
 
-- [ ] Lautsprecher positioniert: Boxen stehen leicht erhöht, Richtung Gäste, nicht direkt auf die Mikrofone.
-- [ ] Bildschirm und Zuspieler verbunden: Laptop per HDMI am TV oder, als kleine Ersatzlösung, am Mini Party Beamer im abgedunkelten Raum.
-- [ ] Ton per Kabel am Mischpult: Audioausgabe am Laptop auf Line/Kopfhörer gestellt, Lautstärke am Laptop auf etwa 80 % fixiert.
-- [ ] Soundcheck gemacht: Beide Mikrofone einzeln besprochen und im Verhältnis zur Musik eingepegelt.
-- [ ] Werbeblocker oder Offline-Playlist aktiv, damit keine 30-Sekunden-Werbung den Refrain unterbricht.
+- Lautsprecher positioniert: Boxen stehen leicht erhöht, Richtung Gäste, nicht direkt auf die Mikrofone.
+- Bildschirm und Zuspieler verbunden: Laptop per HDMI am TV oder, als kleine Ersatzlösung, am Mini Party Beamer im abgedunkelten Raum.
+- Ton per Kabel am Mischpult: Audioausgabe am Laptop auf Line/Kopfhörer gestellt, Lautstärke am Laptop auf etwa 80 % fixiert.
+- Soundcheck gemacht: Beide Mikrofone einzeln besprochen und im Verhältnis zur Musik eingepegelt.
+- Werbeblocker oder Offline-Playlist aktiv, damit keine 30-Sekunden-Werbung den Refrain unterbricht.
 
 ## Karaoke-Technik in Stuttgart und Leinfelden-Echterdingen mieten
 

@@ -1,5 +1,5 @@
 ---
-title: "Hochzeit-Technik selbst mieten & aufbauen: Trauung, Reden & Party planen"
+title: "Hochzeit-Technik selbst mieten & aufbauen"
 headline: "Hochzeit-Technik selbst aufbauen: So klappt es mit Trauung, Sektempfang, Reden & Party"
 description: "Hochzeit in Stuttgart ohne teuren Vollservice planen? Ich zeige dir, wie du Ton, Funkmikrofone, Licht & Beamer für Trauung, Sektempfang, Reden und Party selbst aufbaust."
 pubDate: 2026-12-06
@@ -97,10 +97,10 @@ Damit niemand mitten in der Feier Boxen quer über das Gelände schleppen oder K
 
 Bestimme eine feste Person (z. B. Trauzeuge oder technikaffiner Freund), die die Technik bei mir abholt und am Tag im Blick behält:
 
-- [ ] **Abholung & Einweisung:** 1 bis 2 Tage vor der Hochzeit in Leinfelden-Echterdingen abholen, alles gemeinsam testen und Beschriftungen merken.
-- [ ] **Adapter & Kabel prüfen:** Hat der Laptop oder das Handy für die Musik/Diashow einen passenden Klinken- oder HDMI-Adapter?
-- [ ] **Location-Check:** Genügend Steckdosen in DJ-/Anlagen-Nähe vorhanden? Darf Nebel eingesetzt werden?
-- [ ] **Soundcheck vor Eintreffen der Gäste:** Musik-Lautstärke für Dinner und Party sowie Funkmikrofone einmal kurz testen.
+- **Abholung & Einweisung:** 1 bis 2 Tage vor der Hochzeit in Leinfelden-Echterdingen abholen, alles gemeinsam testen und Beschriftungen merken.
+- **Adapter & Kabel prüfen:** Hat der Laptop oder das Handy für die Musik/Diashow einen passenden Klinken- oder HDMI-Adapter?
+- **Location-Check:** Genügend Steckdosen in DJ-/Anlagen-Nähe vorhanden? Darf Nebel eingesetzt werden?
+- **Soundcheck vor Eintreffen der Gäste:** Musik-Lautstärke für Dinner und Party sowie Funkmikrofone einmal kurz testen.
 
 ## Hochzeitstechnik in Stuttgart & Leinfelden-Echterdingen mieten
 

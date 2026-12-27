@@ -1,5 +1,5 @@
 ---
-title: "Feiern ohne Steckdose: Akku-Lautsprecher & Powerstation richtig planen"
+title: "Akku-Lautsprecher & Powerstation für Gartenfeiern ohne Strom"
 headline: "Feiern ohne Steckdose: Akku-Lautsprecher oder Powerstation für die ganze Nacht?"
 description: "Gartenparty, Grillplatz oder Vereinsausflug ohne Strom in Stuttgart? Ich erkläre, wie lange JBL PartyBoxen im Akkubetrieb halten, wann du eine Powerstation brauchst und wie du Strom sparst."
 pubDate: 2026-12-06

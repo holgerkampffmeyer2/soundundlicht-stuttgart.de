@@ -19,7 +19,7 @@ const showMobile = variant !== 'desktop';
 ---
 
 {entries.length > 0 && (
-  <nav aria-label="Inhaltsverzeichnis" class="ratgeber-toc">
+  <nav aria-label={variant === 'mobile' ? 'Mobiles Inhaltsverzeichnis' : variant === 'desktop' ? 'Desktop-Inhaltsverzeichnis' : 'Inhaltsverzeichnis'} class="ratgeber-toc">
     {showDesktop && (
       <div class="hidden lg:block sticky top-28">
         <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-[var(--color-secondary)] mb-4">
