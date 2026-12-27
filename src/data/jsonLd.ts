@@ -168,12 +168,16 @@ export function videoJsonLd(
 }
 
 function stripHtml(value: string): string {
+  const entities: Record<string, string> = {
+    "&nbsp;": " ",
+    "&amp;": "&",
+    "&quot;": '"',
+    "&#39;": "'",
+  };
+
   return value
     .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+    .replace(/&(nbsp|amp|quot|#39);/g, (entity) => entities[entity] ?? " ")
     .replace(/\s+/g, " ")
     .trim();
 }
