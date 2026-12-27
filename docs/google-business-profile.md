@@ -15,7 +15,7 @@
 | Marke auf der Website | `Sound & Licht Stuttgart` |
 | Adresse | Magellanstraße 4, 70771 Leinfelden-Echterdingen |
 | Telefon | +49 171 1467491 |
-| E-Mail | holger.kampffmeyer+dj@gmail.com |
+| E-Mail | info@soundundlicht-stuttgart.de |
 | Website | `https://soundundlicht-stuttgart.de/vermietung?utm_source=google&utm_medium=organic&utm_campaign=gbp` |
 | Anfrage-CTA | `https://soundundlicht-stuttgart.de/vermietung?utm_source=google&utm_medium=organic&utm_campaign=gbp#kontakt` |
 

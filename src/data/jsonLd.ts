@@ -38,7 +38,7 @@ export const localBusinessJsonLd = {
   "description": "Verleih von Musikanlagen, Partyboxen, Lichttechnik und Tontechnik im Großraum Stuttgart. Electronic Music DJ für Events, Feiern und Hochzeiten.",
   "url": "https://soundundlicht-stuttgart.de",
   "telephone": "+491711467491",
-  "email": "holger.kampffmeyer+dj@gmail.com",
+  "email": "info@soundundlicht-stuttgart.de",
   "image": "https://soundundlicht-stuttgart.de/img/header.webp",
   "address": {
     "@type": "PostalAddress",
@@ -67,7 +67,7 @@ export const localBusinessJsonLd = {
     "@type": "ContactPoint",
     "telephone": "+491711467491",
     "contactType": "customer service",
-    "email": "holger.kampffmeyer+dj@gmail.com",
+    "email": "info@soundundlicht-stuttgart.de",
     "availableLanguage": ["German", "English"]
   },
   "sameAs": [
@@ -274,7 +274,7 @@ export const organizationJsonLd = {
     "@type": "ImageObject",
     "url": "https://soundundlicht-stuttgart.de/img/djhulk_logo.webp"
   },
-  "email": "holger.kampffmeyer+dj@gmail.com",
+  "email": "info@soundundlicht-stuttgart.de",
   "telephone": "+491711467491",
   "founder": { "@id": "https://soundundlicht-stuttgart.de/#person" },
   "sameAs": [
