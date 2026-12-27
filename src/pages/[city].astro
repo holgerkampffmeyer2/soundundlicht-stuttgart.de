@@ -53,12 +53,12 @@ const packages = allProducts
 const seoTitle = cityData.seoTitle || cityData.title || `PA-Anlage & Partybox mieten in ${cityName} | Sound & Licht Stuttgart`;
 const metaDescription = cityData.metaDescription || cityData.description || `Partytechnik mieten in ${cityName}: PA-Anlagen, Partyboxen, Lichttechnik und Komplettpakete für deine Feier.`;
 const heroTitle = cityData.heroTitle || cityData.primaryKeyword || `PA-Anlage & Partybox mieten in ${cityName}`;
-const heroDescription = cityData.heroDescription || `Du planst eine Feier in ${cityName} und brauchst zuverlässige Veranstaltungstechnik? Ob Geburtstag im Kreis der Familie, Hochzeit in einer der vielen ${cityName}er Locations oder Firmenfeier im Ballsaal – ich habe die passende Technik für dich.`;
-const heroDetails = cityData.heroDetails || `Meine Pakete umfassen PA-Anlagen, Partyboxen, Lichttechnik und DJ-Equipment. Die Abholung erfolgt in Leinfelden-Echterdingen – von ${cityName} aus nur ca. ${cityData.travelTime} Minuten über die A8 oder B27. Ich erkläre dir den Aufbau und stehe bei Fragen zur Seite. Anders als bei Versandverleihern hast du die Technik vorab in der Hand und bekommst eine persönliche Einweisung – so weißt du genau, was dich erwartet.`;
+const heroDescription = cityData.heroDescription || `Für deine Feier in ${cityName} stelle ich Veranstaltungstechnik zusammen. Ob Geburtstag, Hochzeit oder Firmenfeier: Ich passe PA, Licht und Mikrofon an Raum und Gästezahl an.`;
+const heroDetails = cityData.heroDetails || `Meine Pakete umfassen PA-Anlagen, Partyboxen, Lichttechnik und DJ-Equipment. Von ${cityName} dauert die Fahrt nach Leinfelden-Echterdingen ungefähr ${cityData.travelTime} Minuten über die A8 oder B27. Bei der Abholung zeige ich dir Anschlüsse und Aufbau.`;
 const einzelTitle = cityData.einzelTitle || `Einzeltechnik für ${cityName}`;
 const einzelDescription = cityData.einzelDescription || `Einzelne Geräte statt Komplettpaket? Hier ein Auszug aus meinem Angebot – alle Geräte findest du auf der Übersichtsseite.`;
-const areasIntro = cityData.areasIntro || `Du wohnst in ${cityName} oder Umgebung? Dann ist die Abholung bei mir in der Magellanstraße 4, Echterdingen, nur ${cityData.distance} entfernt – direkt an A8 / B27 gelegen.`;
-const contactDescription = cityData.contactDescription || `Du wohnst in ${cityName} oder Umgebung und möchtest Technik für deine Party mieten? Schreib mir eine E-Mail mit deinem Wunschdatum und der gewünschten Ausrüstung. Die Abholung ist in Leinfelden-Echterdingen, Magellanstraße 4 – verkehrsgünstig an A8 / B27, nur ${cityData.distance} km bzw. ${cityData.travelTime} Minuten von ${cityName}. Ich melde mich innerhalb von 12 Stunden bei dir!`;
+const areasIntro = cityData.areasIntro || `Mein Abholort in der Magellanstraße 4 in Echterdingen liegt ${cityData.distance} von ${cityName} entfernt. Dort findest du mich direkt an der A8/B27.`;
+const contactDescription = cityData.contactDescription || `Du feierst in ${cityName} und möchtest Technik mieten? Schreib mir dein Wunschdatum, die Gästezahl und deine gewünschte Ausrüstung. Die Abholung ist in der Magellanstraße 4 in Leinfelden-Echterdingen, ungefähr ${cityData.travelTime} Fahrzeit von ${cityName}. Ich melde mich innerhalb von 12 Stunden.`;
 
 // JSON-LD Builders
 const breadcrumbJsonLdData = breadcrumbJsonLd([
@@ -132,7 +132,7 @@ const faqPageJsonLdData = faqPageJsonLd(cityFaqs);
   <ContactSection
     title={`Technik mieten in ${cityName} – einfach anfragen`}
     description={contactDescription}
-    distanceText={`Nur ${cityData.distance} von ${cityName} – verkehrsgünstig an A8 / B27`}
+    distanceText={`${cityData.distance} von ${cityName}, direkt an A8/B27`}
   />
 
   <Footer />
