@@ -57,9 +57,6 @@ const steps = [
           element.textContent = KARAOKE_UPGRADE_PRODUCTS[selectedSlug].price;
         });
         const variant = KARAOKE_UPGRADE_PRODUCTS[selectedSlug];
-        document.querySelectorAll<HTMLElement>('[data-karaoke-package-mic]').forEach((element) => {
-          element.textContent = variant.title;
-        });
         document.dispatchEvent(new CustomEvent('package-variant-changed', {
           detail: {
             slug: selectedSlug,
@@ -67,6 +64,7 @@ const steps = [
             price: variant.price,
             highlight: variant.highlight,
             contentName: variant.contentName,
+            contentDetailPage: variant.contentDetailPage,
           },
         }));
         document.querySelectorAll<HTMLElement>('[data-product-slug]').forEach((element) => {

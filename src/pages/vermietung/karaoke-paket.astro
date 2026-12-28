@@ -151,14 +151,7 @@ const videoJsonLdData = structuredClone(videoJsonLd(
   <!-- 3. Enthalten im Paket -->
   <KaraokeUpgradePath />
 
-  <section class="section-padding bg-[var(--color-surface)]">
-    <div class="max-w-4xl mx-auto px-4">
-      <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mb-6 text-center">Gewählte Mikrofonvariante</h2>
-      <p class="text-[var(--color-text)] text-center text-xl" data-karaoke-package-mic>Karaoke-Paket – 2× Kabelmikrofon</p>
-    </div>
-  </section>
-
-  <PackageContents title="Enthalten im Karaoke-Paket" items={packageItems} variantKey="karaoke-mic" variantDetailPage="/vermietung/mikrofon-mischpult#mikrofon" />
+  <PackageContents title="Enthalten im Karaoke-Paket" items={packageItems} variantKey="karaoke-mic" />
 
   <!-- Technischer Hinweis: Yamaha MG6 + JBL Wireless Mics -->
   <section class="section-padding bg-[var(--color-bg)]" aria-labelledby="tech-hint-heading">

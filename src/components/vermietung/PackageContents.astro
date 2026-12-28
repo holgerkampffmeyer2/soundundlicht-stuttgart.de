@@ -18,10 +18,9 @@ interface Props {
   title: string;
   items: PackageItem[];
   variantKey?: string;
-  variantDetailPage?: string;
 }
 
-const { title, items, variantKey, variantDetailPage } = Astro.props;
+const { title, items, variantKey } = Astro.props;
 
 const variantLabelClass = (variant: PackageItemVariant) =>
   `package-variant-label flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 cursor-pointer ${
@@ -48,7 +47,7 @@ const variantLabelClass = (variant: PackageItemVariant) =>
             <tr class={index % 2 === 0 ? 'even' : 'odd'}>
               <td class="package-item-name">
                 {index === 0 && variantKey ? (
-                  <a href={variantDetailPage || item.detailPage || '#'} class="text-[var(--color-secondary)] hover:underline" data-package-content={variantKey}>{item.name}</a>
+                  <a href={item.detailPage || '#'} class="text-[var(--color-secondary)] hover:underline" data-package-content={variantKey}>{item.name}</a>
                 ) : item.detailPage ? (
                   <a href={item.detailPage} class="text-[var(--color-secondary)] hover:underline">
                     {item.name}
@@ -101,11 +100,12 @@ const variantLabelClass = (variant: PackageItemVariant) =>
 
 <script>
   document.addEventListener('package-variant-changed', (event) => {
-    const detail = (event as CustomEvent<{ contentName?: string }>).detail;
+    const detail = (event as CustomEvent<{ contentName?: string; contentDetailPage?: string }>).detail;
     if (!detail || typeof detail.contentName !== 'string') return;
 
-    document.querySelectorAll<HTMLElement>('[data-package-content]').forEach((element) => {
+    document.querySelectorAll<HTMLAnchorElement>('[data-package-content]').forEach((element) => {
       element.textContent = detail.contentName || '';
+      if (detail.contentDetailPage) element.href = detail.contentDetailPage;
     });
   });
 </script>

@@ -3,7 +3,6 @@ import {
   DJ_PAKET_UPGRADE_GROUP,
   getSelectedDjPaketSlug,
   isDjPaketUpgradeSlug,
-  shouldReapplyDjPaketSelection,
   DJ_PAKET_UPGRADE_PRODUCTS,
 } from './djPaketeUpgrade';
 
@@ -29,11 +28,6 @@ describe('djPaketeUpgrade', () => {
 
   it('falls back to the Maui variant', () => {
     expect(getSelectedDjPaketSlug([], 'djpaket-fildern')).toBe('djpaket-fildern');
-  });
-
-  it('detects stale page events', () => {
-    expect(shouldReapplyDjPaketSelection('djpaket-icoa-tops', 'djpaket-icoa-21')).toBe(true);
-    expect(shouldReapplyDjPaketSelection('djpaket-icoa-21', 'djpaket-icoa-21')).toBe(false);
   });
 
   it('provides names and prices for virtual wishlist variants', () => {

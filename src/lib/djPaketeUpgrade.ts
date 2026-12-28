@@ -18,13 +18,6 @@ export function getSelectedDjPaketSlug(
   return DJ_PAKET_UPGRADE_GROUP.find((slug) => cartSlugs.includes(slug)) ?? fallbackSlug;
 }
 
-export function shouldReapplyDjPaketSelection(
-  eventSlug: string,
-  selectedSlug: DjPaketUpgradeSlug,
-): boolean {
-  return isDjPaketUpgradeSlug(eventSlug) && eventSlug !== selectedSlug;
-}
-
 export const DJ_PAKET_UPGRADE_PRODUCTS: Record<DjPaketUpgradeSlug, {
   title: string;
   price: string;
@@ -32,6 +25,7 @@ export const DJ_PAKET_UPGRADE_PRODUCTS: Record<DjPaketUpgradeSlug, {
   image: string;
   highlight: string;
   contentName: string;
+  contentDetailPage: string;
 }> = {
   'djpaket-icoa-tops': {
     title: 'DJ-Paket Fildern – 2× ICOA 12 A',
@@ -40,6 +34,7 @@ export const DJ_PAKET_UPGRADE_PRODUCTS: Record<DjPaketUpgradeSlug, {
     image: '/img/vermietung/djpaket.webp',
     highlight: '2× LD Systems ICOA 12 A Topteile',
     contentName: '2× LD Systems ICOA 12 A Topteile',
+    contentDetailPage: '/vermietung/ld-systems-icoa-series#ld-icoa-12-a',
   },
   'djpaket-fildern': {
     title: 'DJ-Paket Fildern – 2× LD Maui 28 G3',
@@ -48,6 +43,7 @@ export const DJ_PAKET_UPGRADE_PRODUCTS: Record<DjPaketUpgradeSlug, {
     image: '/img/vermietung/djpaket.webp',
     highlight: 'LD Maui 28 G3 Säulensystem mit hochwertigem, gleichmäßigem Klang',
     contentName: '2× LD Maui 28 G3 Säulensystem',
+    contentDetailPage: '/vermietung/ld-maui-28g3',
   },
   'djpaket-icoa-21': {
     title: 'DJ-Paket Fildern – 2× ICOA 12 A + 1× ICOA SUB 15 A',
@@ -56,6 +52,7 @@ export const DJ_PAKET_UPGRADE_PRODUCTS: Record<DjPaketUpgradeSlug, {
     image: '/img/vermietung/djpaket.webp',
     highlight: '2× ICOA 12 A mit 1× ICOA SUB 15 A für mehr Bassreserve',
     contentName: '2× LD Systems ICOA 12 A + 1× ICOA SUB 15 A',
+    contentDetailPage: '/vermietung/ld-icoa-party-paket',
   },
   'djpaket-icoa-22': {
     title: 'DJ-Paket Fildern – 2× ICOA 12 A + 2× ICOA SUB 15 A',
@@ -64,5 +61,6 @@ export const DJ_PAKET_UPGRADE_PRODUCTS: Record<DjPaketUpgradeSlug, {
     image: '/img/vermietung/djpaket.webp',
     highlight: '2× ICOA 12 A mit 2× ICOA SUB 15 A für maximale Bassreserve',
     contentName: '2× LD Systems ICOA 12 A + 2× ICOA SUB 15 A',
+    contentDetailPage: '/vermietung/ld-icoa-club-paket',
   },
 };

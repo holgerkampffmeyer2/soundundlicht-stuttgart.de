@@ -167,15 +167,8 @@ const videoJsonLdData = structuredClone(videoJsonLd(
 
   <DjPaketUpgradePath />
 
-  <section class="section-padding bg-[var(--color-surface)]">
-    <div class="max-w-4xl mx-auto px-4">
-      <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mb-6 text-center">Gewählte Soundanlage</h2>
-      <p class="text-[var(--color-text)] text-center text-xl" data-dj-package-sound>2× LD Maui 28 G3 Säulensystem</p>
-    </div>
-  </section>
-
   <!-- 3. Enthalten im Paket -->
-  <PackageContents title="Enthalten im DJ-Paket Fildern" items={packageItems} variantKey="dj-sound" variantDetailPage="/vermietung/ld-maui-28g3" />
+  <PackageContents title="Enthalten im DJ-Paket Fildern" items={packageItems} variantKey="dj-sound" />
 
   <!-- 4. Beispielanwendungen -->
   <ExampleEvents events={events} />

@@ -96,12 +96,8 @@ const steps = [
         }
 
         const price = selectedRadio.dataset.djUpgradePrice;
-        const sound = selectedRadio.dataset.djUpgradeSound;
         document.querySelectorAll<HTMLElement>('[data-dj-package-price]').forEach((element) => {
           if (price) element.textContent = price;
-        });
-        document.querySelectorAll<HTMLElement>('[data-dj-package-sound]').forEach((element) => {
-          if (sound) element.textContent = sound;
         });
 
         const variant = DJ_PAKET_UPGRADE_PRODUCTS[selectedSlug];
@@ -112,6 +108,7 @@ const steps = [
             price: variant.price,
             highlight: variant.highlight,
             contentName: variant.contentName,
+            contentDetailPage: variant.contentDetailPage,
           },
         }));
 
