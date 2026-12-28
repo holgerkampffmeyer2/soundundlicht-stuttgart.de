@@ -14,6 +14,7 @@ const ONE_DAY = 24 * 60 * 60 * 1000;
 
 const EXCLUSIVE_GROUPS: string[][] = [
   ['ld-icoa-top-paar', 'ld-icoa-party-paket', 'ld-icoa-club-paket'],
+  ['djpaket-icoa-tops', 'djpaket-fildern', 'djpaket-icoa-21', 'djpaket-icoa-22'],
 ];
 
 function exclusiveSiblings(slug: string): string[] {

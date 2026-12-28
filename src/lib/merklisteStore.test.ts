@@ -154,4 +154,21 @@ describe('[REQ-MERKLISTE-01] merklisteStore', () => {
     const cart = getCart();
     expect(cart.items.map((i) => i.slug)).toEqual(['ld-icoa-top-paar']);
   });
+
+  it('[REQ-MERKLISTE-DJ-UPGRADE] should replace DJ sound variants exclusively', () => {
+    addItem('djpaket-icoa-tops');
+    addItem('djpaket-fildern');
+    addItem('djpaket-icoa-21');
+    addItem('djpaket-icoa-22');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug)).toEqual(['djpaket-icoa-22']);
+  });
+
+  it('[REQ-MERKLISTE-DJ-UPGRADE] should keep unrelated wishlist items', () => {
+    addItem('jbl-partybox-300-320');
+    addItem('djpaket-fildern');
+    addItem('djpaket-icoa-21');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug).sort()).toEqual(['djpaket-icoa-21', 'jbl-partybox-300-320']);
+  });
 });
