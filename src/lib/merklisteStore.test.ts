@@ -183,4 +183,18 @@ describe('[REQ-MERKLISTE-01] merklisteStore', () => {
     const cart = getCart();
     expect(cart.items.map((i) => i.slug)).toEqual(['djpaket-fildern']);
   });
+
+  it('[REQ-MERKLISTE-KARAOKE-UPGRADE] should replace cable microphones with wireless microphones', () => {
+    addItem('karaoke-paket');
+    addItem('karaoke-paket-wireless');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug)).toEqual(['karaoke-paket-wireless']);
+  });
+
+  it('[REQ-MERKLISTE-VERANSTALTUNG-UPGRADE] should replace only the selected sound variant', () => {
+    addItem('veranstaltungspaket-stuttgart');
+    addItem('veranstaltungspaket-icoa-22');
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug)).toEqual(['veranstaltungspaket-icoa-22']);
+  });
 });

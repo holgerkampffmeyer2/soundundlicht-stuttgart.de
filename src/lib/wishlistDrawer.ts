@@ -3,6 +3,23 @@ import { getThumbUrl } from './imageUtils';
 import { formatEuro, isAddon, MIN_ORDER_VALUE, missingToMinimum } from './pricing';
 import type { CatalogProduct } from './types';
 import { DJ_PAKET_UPGRADE_PRODUCTS, isDjPaketUpgradeSlug } from './djPaketeUpgrade';
+import {
+  KARAOKE_UPGRADE_PRODUCTS,
+  KARAOKE_UPGRADE_GROUP,
+  VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS,
+  VERANSTALTUNGSPAKET_UPGRADE_GROUP,
+} from './packageUpgradeData';
+
+function resolveUpgradeProduct(slug: string): { title: string; price: string; priceValue: number; image: string } | null {
+  if (isDjPaketUpgradeSlug(slug)) return DJ_PAKET_UPGRADE_PRODUCTS[slug];
+  if ((KARAOKE_UPGRADE_GROUP as readonly string[]).includes(slug)) {
+    return KARAOKE_UPGRADE_PRODUCTS[slug as keyof typeof KARAOKE_UPGRADE_PRODUCTS];
+  }
+  if ((VERANSTALTUNGSPAKET_UPGRADE_GROUP as readonly string[]).includes(slug)) {
+    return VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS[slug as keyof typeof VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS];
+  }
+  return null;
+}
 
 function getCatalog(): Record<string, CatalogProduct> {
   const script = document.getElementById('rental-catalog-data');
@@ -50,7 +67,7 @@ function renderSummary(items: { slug: string }[], catalog: Record<string, Catalo
   }
 
   const total = items.reduce((sum, item) => {
-    const upgradeProduct = isDjPaketUpgradeSlug(item.slug) ? DJ_PAKET_UPGRADE_PRODUCTS[item.slug] : null;
+    const upgradeProduct = resolveUpgradeProduct(item.slug);
     const product = catalog[item.slug];
     return sum + (upgradeProduct?.priceValue ?? product?.priceValue ?? 0);
   }, 0);
@@ -102,7 +119,7 @@ function renderMerkliste(): void {
 
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
-      const upgradeProduct = isDjPaketUpgradeSlug(item.slug) ? DJ_PAKET_UPGRADE_PRODUCTS[item.slug] : null;
+      const upgradeProduct = resolveUpgradeProduct(item.slug);
       const product = catalog[item.slug];
       const title = escapeHtml(upgradeProduct ? upgradeProduct.title : product ? product.title : item.slug);
       const image = upgradeProduct ? upgradeProduct.image : product ? product.image : '';
@@ -144,7 +161,7 @@ function renderMerkliste(): void {
     const cartInput = document.getElementById('merkliste-data') as HTMLTextAreaElement | null;
     if (cartInput) {
       const vals = items.map((it) => {
-        const upgradeProduct = isDjPaketUpgradeSlug(it.slug) ? DJ_PAKET_UPGRADE_PRODUCTS[it.slug] : null;
+        const upgradeProduct = resolveUpgradeProduct(it.slug);
         const prod = catalog[it.slug];
         const t = upgradeProduct ? upgradeProduct.title : prod ? prod.title : it.slug;
         const p = upgradeProduct ? upgradeProduct.price : prod ? prod.price : '';
@@ -188,7 +205,7 @@ function prefillAndNavigate(): void {
     if (items.length > 0) {
       const catalog = getCatalog();
       const vals = items.map((item) => {
-        const upgradeProduct = isDjPaketUpgradeSlug(item.slug) ? DJ_PAKET_UPGRADE_PRODUCTS[item.slug] : null;
+        const upgradeProduct = resolveUpgradeProduct(item.slug);
         const prod = catalog[item.slug];
         const title = upgradeProduct ? upgradeProduct.title : prod ? prod.title : item.slug;
         const price = upgradeProduct ? upgradeProduct.price : prod ? prod.price : '';

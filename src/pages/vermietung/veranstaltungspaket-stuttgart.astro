@@ -8,6 +8,7 @@ import ExampleEvents from '../../components/vermietung/ExampleEvents.astro';
 import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
+import VeranstaltungspaketUpgradePath from '../../components/vermietung/VeranstaltungspaketUpgradePath.astro';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
 import { serviceJsonLd, videoJsonLd, videoPublisherJsonLd, faqPageJsonLd, breadcrumbJsonLd } from '../../data/jsonLd';
@@ -47,7 +48,7 @@ const packageItems = [
   { name: "Yamaha MG6 6-Kanal Mischpult", detailPage: "/vermietung/mikrofon-mischpult#yamaha-mischpult" },
   { name: "Eurolite KLS Laser Bar", detailPage: "/vermietung/kls-laser-bar" },
   { name: "Stairville AF-150 Nebelmaschine", detailPage: "/vermietung/nebelmaschinen#af-150" },
-  { name: "2x LED Spot Moving Head", detailPage: "/vermietung/partylicht-moving-head" },
+  { name: "1× 18 Prisma Gobo LED Moving Head", detailPage: "/vermietung/partylicht-moving-head" },
   { name: "Mikrofon inkl. Kabel", detailPage: "/vermietung/mikrofon-mischpult#mikrofon" },
   { name: "4x LED PAR Strahler", detailPage: "/vermietung/led-scheinwerfer#led-par-lichter" },
   { name: "Stromkabel und alle notwendigen Anschlusskabel mit dabei" }
@@ -85,7 +86,7 @@ const packageFeatures = [
   "Yamaha 6-Kanal Mischpult für flexible Audio-Steuerung",
   "KLS Laser Bar mit spektakulären Licht- und Lasereffekten (kein Laserschutzbeauftragter nötig)",
   "Nebelmaschine für sichtbare Lichtstrahlen",
-  "2 Moving Heads für Bewegungslichter",
+  "1× 18 Prisma Gobo Moving Head für gezielte Gobos und Bewegungslichter",
   "Mikrofon für Durchsagen und Ansprachen",
   "4 LED-PAR-Strahler für Grundbeleuchtung",
   "Alle notwendigen Strom- und Anschlusskabel inklusive - einfacher Aufbau",
@@ -125,7 +126,7 @@ const videoJsonLdData = structuredClone(videoJsonLd(
       <div class="max-w-6xl mx-auto">
         <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Vermietung</span>
         <div class="flex flex-wrap gap-3 mt-3 mb-2">
-          <span class="price-badge">{product.price}</span>
+          <span class="price-badge" data-veranstaltung-package-price>{product.price}</span>
           <span class="plug-badge-inline">
             <Icon name="check" class="w-3.5 h-3.5" />
             Inkl. Kabel & Einweisung
@@ -185,6 +186,15 @@ const videoJsonLdData = structuredClone(videoJsonLd(
 
   <!-- 2. Preis & Kaution -->
   <RentalPricing price={product.price} deposit={400} />
+
+  <VeranstaltungspaketUpgradePath />
+
+  <section class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mb-6 text-center">Gewählte Soundanlage</h2>
+      <p class="text-[var(--color-text)] text-center text-xl" data-veranstaltung-package-sound>2× LD Maui 28 G3 Säulensystem</p>
+    </div>
+  </section>
 
   <!-- 3. Enthalten im Paket -->
   <PackageContents title="Enthalten im Veranstaltungspaket" items={packageItems} />

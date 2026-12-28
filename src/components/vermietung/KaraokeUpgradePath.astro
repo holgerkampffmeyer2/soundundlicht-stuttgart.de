@@ -1,0 +1,112 @@
+---
+const steps = [
+  { slug: 'karaoke-paket', label: '2× Kabelmikrofone', title: 'Kabelmikrofone', price: 'ab 130€ / Tag', priceValue: 130, mic: '2× Kabelmikrofon inklusive XLR-Kabel' },
+  { slug: 'karaoke-paket-wireless', label: '2× JBL Funkmikrofone', title: 'Wireless-Mikrofone', price: 'ab 140€ / Tag', priceValue: 140, mic: '2× JBL PartyBox Wireless Mics' },
+];
+---
+
+<section class="section-padding bg-[var(--color-bg)]">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <span class="section-eyebrow">Mikrofon-Auswahl</span>
+      <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4 justify-center">Mikrofone für dein Karaoke-Paket wählen</h2>
+      <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">Die Mikrofone sind Teil des gewählten Karaoke-Pakets. Beim Wechsel ersetzt die Wireless-Variante die Kabelmikrofone.</p>
+    </div>
+    <div class="karaoke-upgrade-path" data-karaoke-upgrade-path>
+      {steps.map((step, index) => (
+        <label class={`karaoke-upgrade-step ${step.slug === 'karaoke-paket' ? 'is-current' : ''}`} data-karaoke-upgrade-step>
+          <input type="radio" name="karaoke-paket-mic" value={step.slug} checked={step.slug === 'karaoke-paket'} class="karaoke-upgrade-radio" data-karaoke-upgrade-slug={step.slug} data-karaoke-upgrade-price={step.price} data-karaoke-upgrade-mic={step.mic} />
+          <span class="karaoke-upgrade-marker" aria-hidden="true">{index + 1}</span>
+          <span class="karaoke-upgrade-body">
+            <span class="karaoke-upgrade-top"><span class="karaoke-upgrade-label">{step.title}</span>{step.slug === 'karaoke-paket' && <span class="karaoke-upgrade-badge">Standard</span>}</span>
+            <span class="karaoke-upgrade-name">{step.label}</span>
+            <span class="karaoke-upgrade-price">{step.price}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getCart, replaceExclusiveGroup } from '../../lib/merklisteStore';
+  import { KARAOKE_UPGRADE_GROUP, KARAOKE_UPGRADE_PRODUCTS } from '../../lib/packageUpgradeData';
+  import type { KaraokeUpgradeSlug } from '../../lib/packageUpgradeData';
+
+  function initKaraokeUpgrade() {
+    document.querySelectorAll<HTMLElement>('[data-karaoke-upgrade-path]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'true';
+      const radios = Array.from(root.querySelectorAll<HTMLInputElement>('[data-karaoke-upgrade-slug]'));
+      const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-karaoke-upgrade-step]'));
+
+      function fallbackSlug(): KaraokeUpgradeSlug {
+        const cartSlugs = getCart().items.map((item) => item.slug);
+        return KARAOKE_UPGRADE_GROUP.find((slug) => cartSlugs.includes(slug)) ?? 'karaoke-paket';
+      }
+
+      function syncPage(selectedSlug: KaraokeUpgradeSlug) {
+        const selectedRadio = radios.find((radio) => radio.dataset.karaokeUpgradeSlug === selectedSlug);
+        if (!selectedRadio) return;
+        radios.forEach((radio) => { radio.checked = radio === selectedRadio; });
+        steps.forEach((step) => {
+          const radio = step.querySelector<HTMLInputElement>('[data-karaoke-upgrade-slug]');
+          step.classList.toggle('is-current', radio === selectedRadio);
+        });
+        document.querySelectorAll<HTMLElement>('[data-karaoke-package-price]').forEach((element) => {
+          element.textContent = KARAOKE_UPGRADE_PRODUCTS[selectedSlug].price;
+        });
+        document.querySelectorAll<HTMLElement>('[data-karaoke-package-mic]').forEach((element) => {
+          element.textContent = KARAOKE_UPGRADE_PRODUCTS[selectedSlug].title;
+        });
+        document.querySelectorAll<HTMLElement>('[data-product-slug]').forEach((element) => {
+          if (element.dataset.productSlug === 'karaoke-paket' || (KARAOKE_UPGRADE_GROUP as readonly string[]).includes(element.dataset.productSlug ?? '')) element.dataset.productSlug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[data-slug]').forEach((element) => {
+          if (element.dataset.action === 'add-to-wishlist' && (element.dataset.slug === 'karaoke-paket' || (KARAOKE_UPGRADE_GROUP as readonly string[]).includes(element.dataset.slug ?? ''))) element.dataset.slug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[id^="request-now-"]').forEach((element) => {
+          const slug = element.id.replace(/^request-now-/, '');
+          if (slug === 'karaoke-paket' || (KARAOKE_UPGRADE_GROUP as readonly string[]).includes(slug)) element.id = `request-now-${selectedSlug}`;
+        });
+      }
+
+      const initialCartSlugs = getCart().items.map((item) => item.slug);
+      if (!initialCartSlugs.some((slug) => (KARAOKE_UPGRADE_GROUP as readonly string[]).includes(slug))) {
+        replaceExclusiveGroup('karaoke-paket', KARAOKE_UPGRADE_GROUP);
+      }
+      syncPage(fallbackSlug());
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          const selected = radio.dataset.karaokeUpgradeSlug as KaraokeUpgradeSlug;
+          replaceExclusiveGroup(selected, KARAOKE_UPGRADE_GROUP);
+          syncPage(selected);
+          document.dispatchEvent(new CustomEvent('merkliste-prefill'));
+        });
+      });
+      document.addEventListener('toggle-merkliste', () => syncPage(fallbackSlug()));
+      document.addEventListener('merkliste-prefill', () => syncPage(fallbackSlug()));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initKaraokeUpgrade);
+  else initKaraokeUpgrade();
+  document.addEventListener('astro:page-load', initKaraokeUpgrade);
+</script>
+
+<style>
+  .karaoke-upgrade-path { display: grid; gap: 0.75rem; }
+  .karaoke-upgrade-step { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.9rem; align-items: center; padding: 1rem; border: 1px solid var(--color-border); border-radius: 0.9rem; background: var(--color-surface); cursor: pointer; }
+  .karaoke-upgrade-step.is-current { border-color: var(--color-secondary); background: color-mix(in srgb, var(--color-secondary) 8%, var(--color-surface)); }
+  .karaoke-upgrade-radio { position: absolute; opacity: 0; pointer-events: none; }
+  .karaoke-upgrade-marker { width: 2.25rem; height: 2.25rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-border); color: var(--color-text-muted); }
+  .karaoke-upgrade-step.is-current .karaoke-upgrade-marker { border-color: var(--color-secondary); background: var(--color-secondary); color: var(--color-bg); }
+  .karaoke-upgrade-body, .karaoke-upgrade-top { display: flex; }
+  .karaoke-upgrade-body { flex-direction: column; gap: 0.18rem; }
+  .karaoke-upgrade-top { align-items: center; gap: 0.6rem; }
+  .karaoke-upgrade-label { color: var(--color-secondary); font-weight: 700; }
+  .karaoke-upgrade-name { color: var(--color-text); font-weight: 600; }
+  .karaoke-upgrade-price { color: var(--color-text-muted); font-size: 0.9rem; }
+  .karaoke-upgrade-badge { padding: 0.15rem 0.45rem; border-radius: 9999px; background: var(--color-secondary); color: var(--color-bg); font-size: 0.72rem; font-weight: 700; }
+</style>

@@ -1,4 +1,10 @@
 import { DJ_PAKET_UPGRADE_PRODUCTS, isDjPaketUpgradeSlug } from './djPaketeUpgrade';
+import {
+  KARAOKE_UPGRADE_PRODUCTS,
+  KARAOKE_UPGRADE_GROUP,
+  VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS,
+  VERANSTALTUNGSPAKET_UPGRADE_GROUP,
+} from './packageUpgradeData';
 
 const STORAGE_KEY = 'sls_merkliste';
 const MAX_AGE_MS = 86400000; // 24 hours
@@ -51,6 +57,17 @@ export function buildProductMap(products: Product[]): Record<string, Product> {
   return map;
 }
 
+function resolveUpgradeProduct(slug: string): { title: string; price: string } | null {
+  if (isDjPaketUpgradeSlug(slug)) return DJ_PAKET_UPGRADE_PRODUCTS[slug];
+  if ((KARAOKE_UPGRADE_GROUP as readonly string[]).includes(slug)) {
+    return KARAOKE_UPGRADE_PRODUCTS[slug as keyof typeof KARAOKE_UPGRADE_PRODUCTS];
+  }
+  if ((VERANSTALTUNGSPAKET_UPGRADE_GROUP as readonly string[]).includes(slug)) {
+    return VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS[slug as keyof typeof VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS];
+  }
+  return null;
+}
+
 /**
  * Format cart items into a newline-separated string for the form textarea.
  * Each line: "Title (Price)"
@@ -61,7 +78,7 @@ export function formatCartItems(
 ): string {
   return cart.items
     .map((item) => {
-      const upgradeProduct = isDjPaketUpgradeSlug(item.slug) ? DJ_PAKET_UPGRADE_PRODUCTS[item.slug] : null;
+      const upgradeProduct = resolveUpgradeProduct(item.slug);
       const prod = productMap[item.slug];
       const title = upgradeProduct ? upgradeProduct.title : prod ? prod.title : item.slug;
       const price = upgradeProduct ? upgradeProduct.price : prod ? prod.price : '';

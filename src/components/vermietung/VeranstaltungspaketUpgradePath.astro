@@ -1,0 +1,111 @@
+---
+const steps = [
+  { slug: 'veranstaltungspaket-icoa-tops', label: '2× ICOA 12 A', title: 'ICOA 2.0', price: 'ab 180€ / Tag', priceValue: 180, sound: '2× LD Systems ICOA 12 A Topteile' },
+  { slug: 'veranstaltungspaket-stuttgart', label: '2× LD Maui 28 G3', title: 'Maui 2.0', price: 'ab 200€ / Tag', priceValue: 200, sound: '2× LD Maui 28 G3 Säulensystem' },
+  { slug: 'veranstaltungspaket-icoa-21', label: '2× ICOA 12 A + 1× ICOA SUB 15 A', title: 'ICOA 2.1', price: 'ab 220€ / Tag', priceValue: 220, sound: '2× LD Systems ICOA 12 A + 1× ICOA SUB 15 A' },
+  { slug: 'veranstaltungspaket-icoa-22', label: '2× ICOA 12 A + 2× ICOA SUB 15 A', title: 'ICOA 2.2', price: 'ab 240€ / Tag', priceValue: 240, sound: '2× LD Systems ICOA 12 A + 2× ICOA SUB 15 A' },
+];
+---
+
+<section class="section-padding bg-[var(--color-bg)]">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <span class="section-eyebrow">Sound-Auswahl</span>
+      <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4 justify-center">PA-Anlage für dein Veranstaltungspaket wählen</h2>
+      <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">Die gewählte Anlage ersetzt nur die Beschallung. Mischpult, Laser, Nebel, Gobo-Moving-Head, Mikrofon, Kabel und Einweisung bleiben enthalten.</p>
+    </div>
+    <div class="veranstaltung-upgrade-path" data-veranstaltung-upgrade-path>
+      {steps.map((step, index) => (
+        <label class={`veranstaltung-upgrade-step ${step.slug === 'veranstaltungspaket-stuttgart' ? 'is-current' : ''}`} data-veranstaltung-upgrade-step>
+          <input type="radio" name="veranstaltungspaket-sound" value={step.slug} checked={step.slug === 'veranstaltungspaket-stuttgart'} class="veranstaltung-upgrade-radio" data-veranstaltung-upgrade-slug={step.slug} data-veranstaltung-upgrade-price={step.price} data-veranstaltung-upgrade-sound={step.sound} />
+          <span class="veranstaltung-upgrade-marker" aria-hidden="true">{index + 1}</span>
+          <span class="veranstaltung-upgrade-body">
+            <span class="veranstaltung-upgrade-top"><span class="veranstaltung-upgrade-label">{step.title}</span>{step.slug === 'veranstaltungspaket-stuttgart' && <span class="veranstaltung-upgrade-badge">Aktuell</span>}</span>
+            <span class="veranstaltung-upgrade-name">{step.label}</span>
+            <span class="veranstaltung-upgrade-price">{step.price}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getCart, replaceExclusiveGroup } from '../../lib/merklisteStore';
+  import { VERANSTALTUNGSPAKET_UPGRADE_GROUP, VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS } from '../../lib/packageUpgradeData';
+  import type { VeranstaltungspaketUpgradeSlug } from '../../lib/packageUpgradeData';
+
+  function initVeranstaltungspaketUpgrade() {
+    document.querySelectorAll<HTMLElement>('[data-veranstaltung-upgrade-path]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'true';
+      const radios = Array.from(root.querySelectorAll<HTMLInputElement>('[data-veranstaltung-upgrade-slug]'));
+      const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-veranstaltung-upgrade-step]'));
+
+      function fallbackSlug(): VeranstaltungspaketUpgradeSlug {
+        const cartSlugs = getCart().items.map((item) => item.slug);
+        return VERANSTALTUNGSPAKET_UPGRADE_GROUP.find((slug) => cartSlugs.includes(slug)) ?? 'veranstaltungspaket-stuttgart';
+      }
+
+      function syncPage(selectedSlug: VeranstaltungspaketUpgradeSlug) {
+        const selectedRadio = radios.find((radio) => radio.dataset.veranstaltungUpgradeSlug === selectedSlug);
+        if (!selectedRadio) return;
+        radios.forEach((radio) => { radio.checked = radio === selectedRadio; });
+        steps.forEach((step) => {
+          const radio = step.querySelector<HTMLInputElement>('[data-veranstaltung-upgrade-slug]');
+          step.classList.toggle('is-current', radio === selectedRadio);
+        });
+        const product = VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS[selectedSlug];
+        document.querySelectorAll<HTMLElement>('[data-veranstaltung-package-price]').forEach((element) => { element.textContent = product.price; });
+        document.querySelectorAll<HTMLElement>('[data-veranstaltung-package-sound]').forEach((element) => { element.textContent = product.sound; });
+        document.querySelectorAll<HTMLElement>('[data-product-slug]').forEach((element) => {
+          if (element.dataset.productSlug === 'veranstaltungspaket-stuttgart' || (VERANSTALTUNGSPAKET_UPGRADE_GROUP as readonly string[]).includes(element.dataset.productSlug ?? '')) element.dataset.productSlug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[data-slug]').forEach((element) => {
+          if (element.dataset.action === 'add-to-wishlist' && (element.dataset.slug === 'veranstaltungspaket-stuttgart' || (VERANSTALTUNGSPAKET_UPGRADE_GROUP as readonly string[]).includes(element.dataset.slug ?? ''))) element.dataset.slug = selectedSlug;
+        });
+        document.querySelectorAll<HTMLElement>('[id^="request-now-"]').forEach((element) => {
+          const slug = element.id.replace(/^request-now-/, '');
+          if (slug === 'veranstaltungspaket-stuttgart' || (VERANSTALTUNGSPAKET_UPGRADE_GROUP as readonly string[]).includes(slug)) element.id = `request-now-${selectedSlug}`;
+        });
+      }
+
+      const initialCartSlugs = getCart().items.map((item) => item.slug);
+      if (!initialCartSlugs.some((slug) => (VERANSTALTUNGSPAKET_UPGRADE_GROUP as readonly string[]).includes(slug))) {
+        replaceExclusiveGroup('veranstaltungspaket-stuttgart', VERANSTALTUNGSPAKET_UPGRADE_GROUP);
+      }
+      syncPage(fallbackSlug());
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          const selected = radio.dataset.veranstaltungUpgradeSlug as VeranstaltungspaketUpgradeSlug;
+          replaceExclusiveGroup(selected, VERANSTALTUNGSPAKET_UPGRADE_GROUP);
+          syncPage(selected);
+          document.dispatchEvent(new CustomEvent('merkliste-prefill'));
+        });
+      });
+      document.addEventListener('toggle-merkliste', () => syncPage(fallbackSlug()));
+      document.addEventListener('merkliste-prefill', () => syncPage(fallbackSlug()));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initVeranstaltungspaketUpgrade);
+  else initVeranstaltungspaketUpgrade();
+  document.addEventListener('astro:page-load', initVeranstaltungspaketUpgrade);
+</script>
+
+<style>
+  .veranstaltung-upgrade-path { display: grid; gap: 0.75rem; }
+  .veranstaltung-upgrade-step { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.9rem; align-items: center; padding: 1rem; border: 1px solid var(--color-border); border-radius: 0.9rem; background: var(--color-surface); cursor: pointer; }
+  .veranstaltung-upgrade-step.is-current { border-color: var(--color-secondary); background: color-mix(in srgb, var(--color-secondary) 8%, var(--color-surface)); }
+  .veranstaltung-upgrade-radio { position: absolute; opacity: 0; pointer-events: none; }
+  .veranstaltung-upgrade-marker { width: 2.25rem; height: 2.25rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-border); color: var(--color-text-muted); }
+  .veranstaltung-upgrade-step.is-current .veranstaltung-upgrade-marker { border-color: var(--color-secondary); background: var(--color-secondary); color: var(--color-bg); }
+  .veranstaltung-upgrade-body, .veranstaltung-upgrade-top { display: flex; }
+  .veranstaltung-upgrade-body { flex-direction: column; gap: 0.18rem; }
+  .veranstaltung-upgrade-top { align-items: center; gap: 0.6rem; }
+  .veranstaltung-upgrade-label { color: var(--color-secondary); font-weight: 700; }
+  .veranstaltung-upgrade-name { color: var(--color-text); font-weight: 600; }
+  .veranstaltung-upgrade-price { color: var(--color-text-muted); font-size: 0.9rem; }
+  .veranstaltung-upgrade-badge { padding: 0.15rem 0.45rem; border-radius: 9999px; background: var(--color-secondary); color: var(--color-bg); font-size: 0.72rem; font-weight: 700; }
+</style>
