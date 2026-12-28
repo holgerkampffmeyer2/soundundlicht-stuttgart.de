@@ -1,3 +1,5 @@
+import { DJ_PAKET_UPGRADE_PRODUCTS, isDjPaketUpgradeSlug } from './djPaketeUpgrade';
+
 const STORAGE_KEY = 'sls_merkliste';
 const MAX_AGE_MS = 86400000; // 24 hours
 
@@ -59,9 +61,10 @@ export function formatCartItems(
 ): string {
   return cart.items
     .map((item) => {
+      const upgradeProduct = isDjPaketUpgradeSlug(item.slug) ? DJ_PAKET_UPGRADE_PRODUCTS[item.slug] : null;
       const prod = productMap[item.slug];
-      const title = prod ? prod.title : item.slug;
-      const price = prod ? prod.price : '';
+      const title = upgradeProduct ? upgradeProduct.title : prod ? prod.title : item.slug;
+      const price = upgradeProduct ? upgradeProduct.price : prod ? prod.price : '';
       return `${title} (${price})`;
     })
     .join('\n');

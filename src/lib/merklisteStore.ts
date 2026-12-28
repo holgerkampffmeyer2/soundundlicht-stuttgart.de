@@ -99,6 +99,14 @@ export function addItem(slug: string): void {
   }
 }
 
+export function replaceExclusiveGroup(selectedSlug: string, group: readonly string[]): void {
+  const data = loadMerkliste();
+  data.items = data.items.filter((item) => !group.includes(item.slug));
+  data.items.push({ slug: selectedSlug, addedAt: Date.now() });
+  data.lastUpdated = Date.now();
+  saveMerkliste(data);
+}
+
 export function removeItem(slug: string): void {
   const data = loadMerkliste();
   data.items = data.items.filter(item => item.slug !== slug);

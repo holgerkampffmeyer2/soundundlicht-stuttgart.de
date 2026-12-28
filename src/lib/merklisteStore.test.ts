@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { getCart, addItem, removeItem, clearCart, getItemCount } from './merklisteStore';
+import { getCart, addItem, removeItem, clearCart, getItemCount, replaceExclusiveGroup } from './merklisteStore';
 
 const STORAGE_KEY = 'sls_merkliste';
 
@@ -170,5 +170,17 @@ describe('[REQ-MERKLISTE-01] merklisteStore', () => {
     addItem('djpaket-icoa-21');
     const cart = getCart();
     expect(cart.items.map((i) => i.slug).sort()).toEqual(['djpaket-icoa-21', 'jbl-partybox-300-320']);
+  });
+
+  it('[REQ-MERKLISTE-DJ-UPGRADE] should atomically replace every DJ variant including Maui', () => {
+    addItem('djpaket-icoa-22');
+    replaceExclusiveGroup('djpaket-fildern', [
+      'djpaket-icoa-tops',
+      'djpaket-fildern',
+      'djpaket-icoa-21',
+      'djpaket-icoa-22',
+    ]);
+    const cart = getCart();
+    expect(cart.items.map((i) => i.slug)).toEqual(['djpaket-fildern']);
   });
 });

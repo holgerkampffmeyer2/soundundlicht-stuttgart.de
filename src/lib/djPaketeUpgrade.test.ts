@@ -4,6 +4,7 @@ import {
   getSelectedDjPaketSlug,
   isDjPaketUpgradeSlug,
   shouldReapplyDjPaketSelection,
+  DJ_PAKET_UPGRADE_PRODUCTS,
 } from './djPaketeUpgrade';
 
 describe('djPaketeUpgrade', () => {
@@ -33,5 +34,18 @@ describe('djPaketeUpgrade', () => {
   it('detects stale page events', () => {
     expect(shouldReapplyDjPaketSelection('djpaket-icoa-tops', 'djpaket-icoa-21')).toBe(true);
     expect(shouldReapplyDjPaketSelection('djpaket-icoa-21', 'djpaket-icoa-21')).toBe(false);
+  });
+
+  it('provides names and prices for virtual wishlist variants', () => {
+    expect(DJ_PAKET_UPGRADE_PRODUCTS['djpaket-icoa-tops']).toMatchObject({
+      title: 'DJ-Paket Fildern – 2× ICOA 12 A',
+      price: 'ab 180€ / Tag',
+      priceValue: 180,
+    });
+    expect(DJ_PAKET_UPGRADE_PRODUCTS['djpaket-icoa-22']).toMatchObject({
+      title: 'DJ-Paket Fildern – 2× ICOA 12 A + 2× ICOA SUB 15 A',
+      price: 'ab 240€ / Tag',
+      priceValue: 240,
+    });
   });
 });

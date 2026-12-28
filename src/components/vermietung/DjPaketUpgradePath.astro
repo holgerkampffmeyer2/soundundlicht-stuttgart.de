@@ -47,7 +47,7 @@ const steps = [
 </section>
 
 <script>
-  import { addItem, removeItem, getCart } from '../../lib/merklisteStore';
+  import { getCart, replaceExclusiveGroup } from '../../lib/merklisteStore';
   import { DJ_PAKET_UPGRADE_GROUP, getSelectedDjPaketSlug } from '../../lib/djPaketeUpgrade';
   import type { DjPaketUpgradeSlug } from '../../lib/djPaketeUpgrade';
 
@@ -129,14 +129,18 @@ const steps = [
 
       syncFromCart();
 
+      const initialCartSlugs = getCart().items.map((item) => item.slug);
+      const hasDjVariant = initialCartSlugs.some((slug) => DJ_PAKET_UPGRADE_GROUP.includes(slug as DjPaketUpgradeSlug));
+      if (!hasDjVariant) {
+        replaceExclusiveGroup('djpaket-fildern', DJ_PAKET_UPGRADE_GROUP);
+        syncPage('djpaket-fildern');
+      }
+
       radios.forEach((radio) => {
         radio.addEventListener('change', () => {
           if (!radio.checked) return;
           const selected = radio.dataset.djUpgradeSlug as DjPaketUpgradeSlug;
-          DJ_PAKET_UPGRADE_GROUP.forEach((slug) => {
-            if (slug === selected) addItem(slug);
-            else removeItem(slug);
-          });
+          replaceExclusiveGroup(selected, DJ_PAKET_UPGRADE_GROUP);
           syncPage(selected);
           document.dispatchEvent(new CustomEvent('merkliste-prefill'));
         });
