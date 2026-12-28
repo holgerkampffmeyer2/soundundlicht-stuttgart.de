@@ -9,6 +9,7 @@ import Testimonials from '../../components/Testimonials.astro';
 import RelatedLinks from '../../components/vermietung/RelatedLinks.astro';
 import BrandBadges from '../../components/vermietung/BrandBadges.astro';
 import KaraokeUpgradePath from '../../components/vermietung/KaraokeUpgradePath.astro';
+import PackageHighlights from '../../components/vermietung/PackageHighlights.astro';
 import { getCollection } from 'astro:content';
 import { getFaqsForPage } from '../../lib/faqUtils';
 import { serviceJsonLd, videoJsonLd, videoPublisherJsonLd, faqPageJsonLd, breadcrumbJsonLd } from '../../data/jsonLd';
@@ -122,25 +123,7 @@ const videoJsonLdData = structuredClone(videoJsonLd(
       </div>
     </section>
 
-  <!-- Package Highlights -->
-  <section class="section-padding bg-[var(--color-surface)]">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-12">
-        <span class="section-eyebrow">Highlights</span>
-        <h2 class="section-heading font-play text-3xl md:text-4xl font-bold mt-2 mb-4 justify-center">Die Besonderheiten des Karaoke-Pakets</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {packageFeatures.map((feature) => (
-          <div class="feature-card">
-            <div class="feature-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-            </div>
-            <p class="feature-card-text">{feature}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <PackageHighlights title="Die Besonderheiten des Karaoke-Pakets" features={packageFeatures} variantKey="karaoke-mic" />
 
   <!-- Demo Video -->
   <section class="section-padding bg-[var(--color-bg)]">
@@ -175,7 +158,7 @@ const videoJsonLdData = structuredClone(videoJsonLd(
     </div>
   </section>
 
-  <PackageContents title="Enthalten im Karaoke-Paket" items={packageItems} />
+  <PackageContents title="Enthalten im Karaoke-Paket" items={packageItems} variantKey="karaoke-mic" variantDetailPage="/vermietung/mikrofon-mischpult#mikrofon" />
 
   <!-- Technischer Hinweis: Yamaha MG6 + JBL Wireless Mics -->
   <section class="section-padding bg-[var(--color-bg)]" aria-labelledby="tech-hint-heading">

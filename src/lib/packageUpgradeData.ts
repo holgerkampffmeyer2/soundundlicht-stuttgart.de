@@ -1,3 +1,13 @@
+export interface PackageVariantDetail {
+  title: string;
+  price: string;
+  priceValue: number;
+  image: string;
+  highlight?: string;
+  contentName?: string;
+  contentDetailPage?: string;
+}
+
 export const KARAOKE_UPGRADE_GROUP = ['karaoke-paket', 'karaoke-paket-wireless'] as const;
 export type KaraokeUpgradeSlug = (typeof KARAOKE_UPGRADE_GROUP)[number];
 
@@ -6,18 +16,24 @@ export const KARAOKE_UPGRADE_PRODUCTS: Record<KaraokeUpgradeSlug, {
   price: string;
   priceValue: number;
   image: string;
+  highlight: string;
+  contentName: string;
 }> = {
   'karaoke-paket': {
     title: 'Karaoke-Paket – 2× Kabelmikrofon',
     price: 'ab 130€ / Tag',
     priceValue: 130,
     image: '/img/vermietung/karaoke-paket-hero.webp',
+    highlight: '2× Kabelmikrofon für Duette und Gesangseinlagen',
+    contentName: '2× Kabelmikrofon inklusive XLR-Kabel',
   },
   'karaoke-paket-wireless': {
     title: 'Karaoke-Paket – 2× Funkmikrofon',
     price: 'ab 140€ / Tag',
     priceValue: 140,
     image: '/img/vermietung/karaoke-paket-hero.webp',
+    highlight: '2× JBL Funkmikrofone für kabelloses Singen und Moderieren',
+    contentName: '2× JBL PartyBox Wireless Mics',
   },
 };
 
@@ -35,6 +51,8 @@ export const VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS: Record<VeranstaltungspaketUpg
   priceValue: number;
   image: string;
   sound: string;
+  highlight: string;
+  contentName: string;
 }> = {
   'veranstaltungspaket-icoa-tops': {
     title: 'Veranstaltungspaket – 2× ICOA 12 A',
@@ -42,6 +60,8 @@ export const VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS: Record<VeranstaltungspaketUpg
     priceValue: 180,
     image: '/img/vermietung/veranstaltungspaket.webp',
     sound: '2× LD Systems ICOA 12 A Topteile',
+    highlight: '2× LD Systems ICOA 12 A Topteile für klare Sprache und Musik',
+    contentName: '2× LD Systems ICOA 12 A Topteile',
   },
   'veranstaltungspaket-stuttgart': {
     title: 'Veranstaltungspaket – 2× LD Maui 28 G3',
@@ -49,6 +69,8 @@ export const VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS: Record<VeranstaltungspaketUpg
     priceValue: 200,
     image: '/img/vermietung/veranstaltungspaket.webp',
     sound: '2× LD Maui 28 G3 Säulensystem',
+    highlight: 'LD Maui 28 G3 Säulensystem für gleichmäßige Beschallung',
+    contentName: '2× LD Maui 28 G3 Säulensystem',
   },
   'veranstaltungspaket-icoa-21': {
     title: 'Veranstaltungspaket – 2× ICOA 12 A + 1× ICOA SUB 15 A',
@@ -56,6 +78,8 @@ export const VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS: Record<VeranstaltungspaketUpg
     priceValue: 220,
     image: '/img/vermietung/veranstaltungspaket.webp',
     sound: '2× LD Systems ICOA 12 A + 1× ICOA SUB 15 A',
+    highlight: '2× ICOA 12 A mit 1× ICOA SUB 15 A für mehr Bassreserve',
+    contentName: '2× LD Systems ICOA 12 A + 1× ICOA SUB 15 A',
   },
   'veranstaltungspaket-icoa-22': {
     title: 'Veranstaltungspaket – 2× ICOA 12 A + 2× ICOA SUB 15 A',
@@ -63,5 +87,7 @@ export const VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS: Record<VeranstaltungspaketUpg
     priceValue: 240,
     image: '/img/vermietung/veranstaltungspaket.webp',
     sound: '2× LD Systems ICOA 12 A + 2× ICOA SUB 15 A',
+    highlight: '2× ICOA 12 A mit 2× ICOA SUB 15 A für maximale Bassreserve',
+    contentName: '2× LD Systems ICOA 12 A + 2× ICOA SUB 15 A',
   },
 };

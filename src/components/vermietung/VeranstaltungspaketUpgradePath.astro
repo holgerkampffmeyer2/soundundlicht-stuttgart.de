@@ -58,6 +58,15 @@ const steps = [
         const product = VERANSTALTUNGSPAKET_UPGRADE_PRODUCTS[selectedSlug];
         document.querySelectorAll<HTMLElement>('[data-veranstaltung-package-price]').forEach((element) => { element.textContent = product.price; });
         document.querySelectorAll<HTMLElement>('[data-veranstaltung-package-sound]').forEach((element) => { element.textContent = product.sound; });
+        document.dispatchEvent(new CustomEvent('package-variant-changed', {
+          detail: {
+            slug: selectedSlug,
+            title: product.title,
+            price: product.price,
+            highlight: product.highlight,
+            contentName: product.contentName,
+          },
+        }));
         document.querySelectorAll<HTMLElement>('[data-product-slug]').forEach((element) => {
           if (element.dataset.productSlug === 'veranstaltungspaket-stuttgart' || (VERANSTALTUNGSPAKET_UPGRADE_GROUP as readonly string[]).includes(element.dataset.productSlug ?? '')) element.dataset.productSlug = selectedSlug;
         });

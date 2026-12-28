@@ -48,7 +48,7 @@ const steps = [
 
 <script>
   import { getCart, replaceExclusiveGroup } from '../../lib/merklisteStore';
-  import { DJ_PAKET_UPGRADE_GROUP, getSelectedDjPaketSlug } from '../../lib/djPaketeUpgrade';
+  import { DJ_PAKET_UPGRADE_GROUP, getSelectedDjPaketSlug, DJ_PAKET_UPGRADE_PRODUCTS } from '../../lib/djPaketeUpgrade';
   import type { DjPaketUpgradeSlug } from '../../lib/djPaketeUpgrade';
 
   function initDjPaketUpgrades() {
@@ -103,6 +103,17 @@ const steps = [
         document.querySelectorAll<HTMLElement>('[data-dj-package-sound]').forEach((element) => {
           if (sound) element.textContent = sound;
         });
+
+        const variant = DJ_PAKET_UPGRADE_PRODUCTS[selectedSlug];
+        document.dispatchEvent(new CustomEvent('package-variant-changed', {
+          detail: {
+            slug: selectedSlug,
+            title: variant.title,
+            price: variant.price,
+            highlight: variant.highlight,
+            contentName: variant.contentName,
+          },
+        }));
 
         document.querySelectorAll<HTMLElement>('[data-product-slug]').forEach((element) => {
           if (element.dataset.productSlug === 'djpaket-fildern' || DJ_PAKET_UPGRADE_GROUP.includes(element.dataset.productSlug as DjPaketUpgradeSlug)) {

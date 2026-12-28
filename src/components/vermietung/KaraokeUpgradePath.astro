@@ -56,9 +56,19 @@ const steps = [
         document.querySelectorAll<HTMLElement>('[data-karaoke-package-price]').forEach((element) => {
           element.textContent = KARAOKE_UPGRADE_PRODUCTS[selectedSlug].price;
         });
+        const variant = KARAOKE_UPGRADE_PRODUCTS[selectedSlug];
         document.querySelectorAll<HTMLElement>('[data-karaoke-package-mic]').forEach((element) => {
-          element.textContent = KARAOKE_UPGRADE_PRODUCTS[selectedSlug].title;
+          element.textContent = variant.title;
         });
+        document.dispatchEvent(new CustomEvent('package-variant-changed', {
+          detail: {
+            slug: selectedSlug,
+            title: variant.title,
+            price: variant.price,
+            highlight: variant.highlight,
+            contentName: variant.contentName,
+          },
+        }));
         document.querySelectorAll<HTMLElement>('[data-product-slug]').forEach((element) => {
           if (element.dataset.productSlug === 'karaoke-paket' || (KARAOKE_UPGRADE_GROUP as readonly string[]).includes(element.dataset.productSlug ?? '')) element.dataset.productSlug = selectedSlug;
         });

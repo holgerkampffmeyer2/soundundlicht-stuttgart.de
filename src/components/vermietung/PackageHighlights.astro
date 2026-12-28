@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  features: string[];
+  variantKey?: string;
+}
+
+const { title, features, variantKey } = Astro.props;
+---
+
+<section class="section-padding bg-[var(--color-surface)]" data-package-highlights>
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">Highlights</span>
+      <h2 class="font-play text-3xl md:text-4xl font-bold mt-4">{title}</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-package-feature-grid>
+      {features.map((feature, index) => (
+        <div class="bg-[var(--color-bg)] p-6 rounded-xl border border-[var(--color-border)] hover:border-[var(--color-secondary)] transition-all duration-300">
+          <div class="flex items-start gap-3">
+            <span class="text-[var(--color-secondary)] shrink-0 mt-0.5" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+            </span>
+            <p class="text-[var(--color-text)]" {...(variantKey && index === 1 ? { 'data-package-feature': variantKey } : {})}>{feature}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('package-variant-changed', (event) => {
+    const detail = (event as CustomEvent<{ highlight?: string }>).detail;
+    if (!detail || typeof detail.highlight !== 'string') return;
+
+    document.querySelectorAll<HTMLElement>('[data-package-feature]').forEach((element) => {
+      element.textContent = detail.highlight || '';
+    });
+  });
+</script>

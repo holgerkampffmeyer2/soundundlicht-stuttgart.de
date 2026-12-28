@@ -17,9 +17,11 @@ interface PackageItem {
 interface Props {
   title: string;
   items: PackageItem[];
+  variantKey?: string;
+  variantDetailPage?: string;
 }
 
-const { title, items } = Astro.props;
+const { title, items, variantKey, variantDetailPage } = Astro.props;
 
 const variantLabelClass = (variant: PackageItemVariant) =>
   `package-variant-label flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 cursor-pointer ${
@@ -45,7 +47,9 @@ const variantLabelClass = (variant: PackageItemVariant) =>
           {items.map((item, index) => (
             <tr class={index % 2 === 0 ? 'even' : 'odd'}>
               <td class="package-item-name">
-                {item.detailPage ? (
+                {index === 0 && variantKey ? (
+                  <a href={variantDetailPage || item.detailPage || '#'} class="text-[var(--color-secondary)] hover:underline" data-package-content={variantKey}>{item.name}</a>
+                ) : item.detailPage ? (
                   <a href={item.detailPage} class="text-[var(--color-secondary)] hover:underline">
                     {item.name}
                   </a>
@@ -94,6 +98,17 @@ const variantLabelClass = (variant: PackageItemVariant) =>
     </div>
   </div>
 </section>
+
+<script>
+  document.addEventListener('package-variant-changed', (event) => {
+    const detail = (event as CustomEvent<{ contentName?: string }>).detail;
+    if (!detail || typeof detail.contentName !== 'string') return;
+
+    document.querySelectorAll<HTMLElement>('[data-package-content]').forEach((element) => {
+      element.textContent = detail.contentName || '';
+    });
+  });
+</script>
 
 <style>
   .package-contents-container {
